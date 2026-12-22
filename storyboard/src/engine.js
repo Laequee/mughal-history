@@ -172,7 +172,7 @@ function nextView(sc){
  return v?want:null}
 const inView=(x,y,w)=>x>w[0]&&x<w[0]+w[2]&&y>w[1]&&y<w[1]+w[3];
 function yearTo(sc){const ya=yearOf(sc),yb=+sc.yr.slice(-4);let y=null;
- const hi=Math.max(ya,yb||ya)+1;for(let k=done-1;k>=0&&y==null;k--){const m=(String(steps[k].t).match(/\b1[4-8]\d\d\b/g)||[]).map(Number).find(n=>n>=ya-1&&n<=hi);if(m)y=m}
+ const hi=Math.max(ya,yb||ya)+1;for(let k=done-1;k>=0&&y==null;k--){if(steps[k].y){y=steps[k].y;break}const m=(String(steps[k].t).match(/\b1[4-8]\d\d\b/g)||[]).map(Number).find(n=>n>=ya-1&&n<=hi);if(m)y=m}
  if(y==null)y=yb>ya?Math.round(ya+(yb-ya)*done/steps.length):ya;
  $('year').textContent=y;$('head').style.left=pc(Math.min(Y1,y))+'%'}
 /* step back */
