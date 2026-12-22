@@ -1,5 +1,13 @@
 /* ---------- Cartoon cast: every face is built from the same parts ---------- */
 const C={
+babybabur:{n:'Baby Babur',d:'born 1483',role:'The future founder of the Mughal Empire',bio:'Zahir-ud-din Muhammad, born in Andijan on 14 February 1483. Tap him on the world map to open the chronicle.',skin:'#f1c9a2',hair:'#3a2618',baby:1,hc:'#3f6b8a',robe:'#f2e2b8',bg:'#f7d66e'},
+umarshaikh:{n:'Umar Shaikh Mirza',d:'1456–1494',role:'Babur\'s father, ruler of Fergana',bio:'A Timurid prince: short, stout and round-bearded, as his son remembered him. Generous and brave, always at war with his brothers. Died when his dovecote fell into a ravine at Akhsi.',skin:'#e0aa80',hair:'#2a1a10',beard:'round',mus:'thick',hat:'turban',hc:'#3f6b8a',robe:'#7a5a9a',bg:'#a8c6a0'},
+qutlugh:{n:'Qutlugh Nigar Khanum',d:'d. 1505',role:'Babur\'s mother',bio:'Daughter of Yunus Khan of Moghulistan, of the line of Genghis Khan. She followed her son through every exile and campaign until her death in Kabul.',skin:'#efc39a',hair:'#1a100a',fem:1,hat:'veil',hc:'#2e8a7a',robe:'#e9c46a',pearls:1,bg:'#d9c08a'},
+yunus:{n:'Yunus Khan',d:'c.1416–1487',role:'Babur\'s grandfather, khan of Moghulistan',bio:'A Mongol khan who was educated in Persian cities, and so was a bridge between the steppe and the towns. His daughters married into the Timurid princes.',skin:'#dcab80',hair:'#a8a39a',beard:'long',mus:'thin',hat:'kalpak',hc:'#b33a2a',robe:'#2e5d8a',old:1,bg:'#e2c46a'},
+aisan:{n:'Aisan Daulat Begum',d:'d. 1505',role:'Babur\'s grandmother',bio:'Yunus Khan\'s wife, famous for her shrewdness. She guided the eleven-year-old Babur through his first crisis, and he wrote that few women equalled her in judgement.',skin:'#e6b892',hair:'#c9c4bb',fem:1,old:1,hat:'veil',hc:'#6a4a8a',robe:'#efe6d0',bg:'#c9b6d9'},
+husayn:{n:'Sultan Husayn Bayqara',d:'1438–1506',role:'Timurid ruler of Herat',bio:'The last great Timurid ruler. His court at Herat, home to the poet Jami, Ali-Shir Nava\'i and the painter Bihzad, was the cultural capital of the Persian world.',skin:'#dfa97c',hair:'#4a3a2a',beard:'short',mus:'thick',hat:'turban',hc:'#f2efe6',plume:'#c0392b',robe:'#c0392b',bg:'#8fc49a'},
+shaybani:{n:'Muhammad Shaybani',d:'1451–1510',role:'Uzbek khan',bio:'Grandson of an Uzbek khan, he united the Uzbek clans and between 1500 and 1507 took Samarkand, Fergana and Herat, ending Timurid rule in Central Asia.',skin:'#d6a274',hair:'#1a110a',beard:'pointed',mus:'thick',hat:'kalpak',hc:'#5a3a22',robe:'#8a3a2a',mood:'stern',bg:'#f0b860'},
+bahlul:{n:'Bahlul Lodi',d:'d. 1489',role:'Sultan of Delhi',bio:'An Afghan noble who took Delhi in 1451 and founded the Lodi dynasty. He conquered the rival Sultanate of Jaunpur. His grandson Ibrahim lost Delhi to Babur.',skin:'#d29a6c',hair:'#8a8580',beard:'full',mus:'thick',hat:'afghan',hc:'#7a8a3a',robe:'#3a6a8a',bg:'#9fc9a0'},
 babur:{n:'Babur',d:'1483–1530',role:'Founder of the dynasty',bio:'Timurid prince from Fergana. Lost Samarkand three times, took Kabul, then won India at Panipat in 1526. His own memoir, the Baburnama, is frank and funny.',skin:'#e3b48a',hair:'#3a2618',beard:'short',mus:'thin',hat:'kalpak',hc:'#3f6b8a',robe:'#c9772f',bg:'#7fb8a4',halo:1},
 humayun:{n:'Humayun',d:'1508–1556',role:'Second emperor',bio:'Lost his father\'s empire to Sher Shah in 1540 and spent 15 years in exile. Took Delhi back in 1555 and died months later after a fall on his library stairs.',skin:'#e0ad83',hair:'#2e1d12',beard:'short',mus:'thin',hat:'taj',hc:'#f4f0e6',hc2:'#c23b2b',robe:'#5b7d3a',bg:'#d9b45a',halo:1},
 akbar:{n:'Akbar',d:'1542–1605',role:'Third emperor',bio:'Crowned at 13. Built the empire from Kabul to Bengal, ruled through alliances with the Rajputs, and argued religion with everyone at Fatehpur Sikri.',skin:'#d9a175',hair:'#2a1a10',beard:'',mus:'curl',hat:'akbar',hc:'#e58a2b',robe:'#f2efe6',pearls:1,bg:'#76b5c5',halo:1},
@@ -23,7 +31,12 @@ nadir:{n:'Nadir Shah',d:'1688–1747',role:'Ruler of Iran',bio:'Crushed the Mugh
 };
 /* who appears on each scene's map, and where */
 const CAST={
-overview:[],
+world:[['babybabur',73.4,42.9]],
+birth:[['babybabur',73.7,42.5],['umarshaikh',70.9,42.2],['qutlugh',74.6,39.3],['yunus',70.4,38.9]],
+timurids:[['husayn',57.9,37.4],['shaybani',66.6,44.4]],
+india1483:[['bahlul',84.6,31.6]],
+akhsi:[['babur',73.9,41.7],['aisan',74.9,39.6]],
+summary:[],
 fergana:[['babur',74.2,37.4]],
 kabul:[['babur',64.6,36.4]],
 panipat:[['babur',73.2,32.8],['ibrahim',80.2,29.6]],
@@ -44,7 +57,8 @@ const EMPERORS=['babur','humayun','akbar','jahangir','shahjahan','aurangzeb'];
 
 function darken(h,f){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=v=>Math.max(0,Math.min(255,Math.round(v*f)));return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 function fig(id){
- const o=C[id],sk=o.skin,sd=darken(sk,.8),hr=o.hair,st=o.mood==='stern',wo=o.mood==='worried';
+ const o=C[id];if(o.baby)return baby(id,o);
+ const sk=o.skin,sd=darken(sk,.8),hr=o.hair,st=o.mood==='stern',wo=o.mood==='worried';
  let s=`<clipPath id="cl-${id}"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="49" fill="#c99a2e"/><circle cx="50" cy="50" r="46" fill="${o.bg}"/><g clip-path="url(#cl-${id})">`;
  if(o.halo)s+=`<circle cx="50" cy="42" r="31" fill="#f7d66e" opacity=".9"/><circle cx="50" cy="42" r="31" fill="none" stroke="#e0a92e" stroke-width="2"/>`;
  if(o.fem)s+=`<ellipse cx="50" cy="44" rx="23" ry="26" fill="${hr}"/>`;
@@ -102,3 +116,19 @@ function fig(id){
  if(o.hat==='euro')s+=`<ellipse cx="50" cy="29" rx="29" ry="5.5" fill="${h}"/><path d="M34,29 Q33,10 50,9 Q67,10 66,29Z" fill="${h}"/><path d="M34,25 Q50,22 66,25" stroke="#7a1f1f" stroke-width="2.4" fill="none"/>`;
  return s+`</g><circle cx="50" cy="50" r="47.5" fill="none" stroke="#7a5a1e" stroke-width="2"/>`;
 }
+
+function baby(id,o){
+ const sk=o.skin,sd=darken(sk,.82),w=darken(o.robe,.8);
+ return `<clipPath id="cl-${id}"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="49" fill="#c99a2e"/><circle cx="50" cy="50" r="46" fill="${o.bg}"/><g clip-path="url(#cl-${id})">
+ <circle cx="50" cy="46" r="34" fill="#fff6c8" opacity=".7"/>
+ <path d="M14,104 Q10,66 50,60 Q90,66 86,104Z" fill="${o.robe}"/><path d="M20,82 Q50,70 80,82 M18,94 Q50,82 82,94" fill="none" stroke="${w}" stroke-width="2.4"/><circle cx="50" cy="76" r="3" fill="#c0392b"/>
+ <ellipse cx="28.5" cy="50" rx="4" ry="5.5" fill="${sk}"/><ellipse cx="71.5" cy="50" rx="4" ry="5.5" fill="${sk}"/>
+ <ellipse cx="50" cy="49" rx="22" ry="21" fill="${sk}"/>
+ <ellipse cx="42" cy="50" rx="4.4" ry="4.8" fill="#fff"/><circle cx="42.6" cy="50.8" r="3" fill="#24170e"/><circle cx="43.6" cy="49.6" r="1" fill="#fff"/>
+ <ellipse cx="58" cy="50" rx="4.4" ry="4.8" fill="#fff"/><circle cx="58.6" cy="50.8" r="3" fill="#24170e"/><circle cx="59.6" cy="49.6" r="1" fill="#fff"/>
+ <path d="M38,43.5 Q42,42 45.5,43.5 M54.5,43.5 Q58,42 62,43.5" fill="none" stroke="#8a6a4a" stroke-width="1.2" stroke-linecap="round"/>
+ <path d="M48.5,56 Q50,58 51.5,56" fill="none" stroke="${sd}" stroke-width="1.4" stroke-linecap="round"/>
+ <circle cx="36" cy="58" r="4.2" fill="#f08a7a" opacity=".45"/><circle cx="64" cy="58" r="4.2" fill="#f08a7a" opacity=".45"/>
+ <path d="M45,61.5 Q50,65.5 55,61.5" fill="none" stroke="#a8432f" stroke-width="1.6" stroke-linecap="round"/>
+ <path d="M29,40 Q29,19 50,18 Q71,19 71,40 Q50,32 29,40Z" fill="${o.hc}"/><path d="M30,36 Q50,28 70,36" fill="none" stroke="#e0b13d" stroke-width="2" stroke-dasharray="2.4 2"/><circle cx="50" cy="19" r="2.6" fill="#e0b13d"/>
+ </g><circle cx="50" cy="50" r="47.5" fill="none" stroke="#7a5a1e" stroke-width="2"/>`}

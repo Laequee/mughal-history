@@ -1,6 +1,6 @@
 import json, math, sys
 d=sys.argv[1]; out=sys.argv[2]
-L0,L1,B0,B1=44.0,108.0,0.0,47.0
+L0,L1,B0,B1=14.0,108.0,0.0,48.5
 K=math.cos(math.radians(24)); S=20
 def P(lon,lat): return ((lon-60)*K*S,(42-lat)*S)
 def clip(ring):
