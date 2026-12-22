@@ -43,7 +43,7 @@ function markSeen(id){seen.add(id);try{localStorage.setItem('mughal-seen',JSON.s
 /* the visible map minus the zoom buttons, the year and the pill */
 function safeView(sc){const v=visView(sc),k=v[2]/(svg.clientWidth||1),ph=innerWidth<=900;return [v[0]+(ph?14:70)*k,v[1]+(ph?14:74)*k,v[2]-(ph?28:86)*k,v[3]-(ph?96:170)*k]}
 /* a gold seal stamped on the chapter's last card */
-function sealLast(){setTimeout(()=>{const f=document.querySelector('#folios .folio:last-child');if(f&&!f.querySelector('.stamp'))f.insertAdjacentHTML('beforeend','<span class="stamp shamsa" aria-hidden="true"></span>')},RM?0:900)}
+function sealLast(){setTimeout(()=>{snd.sting('seal');const f=document.querySelector('#folios .folio:last-child');if(f&&!f.querySelector('.stamp'))f.insertAdjacentHTML('beforeend','<span class="stamp shamsa" aria-hidden="true"></span>')},RM?0:900)}
 function baseLayer(sc){
  pops=[];
  const u=vb(sc.view)[2]/640,v=visView(sc);let s='';
@@ -94,7 +94,7 @@ function paintDriver(){
  hint(D.t);idle();
  turning=false;
  if(kbd){const d=document.querySelector('#drv [data-drv]');(d||$('hint')).focus({preventScroll:true})}
- if(narrate){clearTimeout(narrT);const ms=done?Math.min(26000,3500+String(steps[done-1].t).length*42):3500;narrT=setTimeout(advance,ms);startProg(ms)}
+ if(narrate){const ms=done?Math.min(26000,3500+String(steps[done-1].t).length*42):3500;narrWait(ms)}
  }
 function hint(t){
  const h=$('hint'),sc=ALL[cur];h.hidden=false;h.classList.toggle('fin',!t&&cur>0);
@@ -105,7 +105,7 @@ function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{const h=$('hint');if(!
 
 /* the chronicle panel for a chapter */
 function folio(sc,k,isNew){const st=steps[k];const im=st.img&&IMG[st.img];
- return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
+ return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.taj&&typeof openTaj==='function'?`<button class="tajbtn" data-taj="1"><span class="shamsa" aria-hidden="true"></span><span><b>Enter the Taj Mahal</b><small>Explore the monument, up close</small></span></button>`:''}${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
 const SIDEX=id=>typeof SIDE!=='undefined'?SIDE[id]:null;
 const miniFig=(m,cls)=>`<button class="mini ${cls||''}" data-img="${esc(m.file)}" aria-label="View painting: ${esc(m.title)}"><span class="fr"><img src="img/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></span><span class="cc">${esc(m.caption||m.title)}${credit(m)}</span></button>`;
 function panel(sc,i){
@@ -156,6 +156,7 @@ function advance(){
  $('stp').querySelectorAll(`[data-k="${k}"] [data-b]`).forEach(a=>{const b=+a.dataset.b;setTimeout(()=>{try{a.beginElement()}catch(e){}},b*1000)});
  paintPanelSteps(k);
  yearTo(sc);
+ snd.say(sc.id+'-'+k);snd.sting('reveal');
  const after=()=>{if(ALL[cur]===sc&&done===k+1)paintDriver()};
  const nv=done===steps.length?(Math.abs(vb(sc.view)[2]-cam[2])>4||Math.abs(vb(sc.view)[0]-cam[0])>4?sc.view:null):nextView(sc);
  if(done===steps.length)sealLast();
@@ -210,13 +211,21 @@ const closeImg=()=>{$('lb').hidden=true};
 $('lbx').onclick=closeImg;$('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeImg()});
 function openSide(id){const s=SIDEX(id);if(!s)return;hidePop();const im=s.img&&IMG[s.img];
  $('sidein').innerHTML=`<div class="kick">A side story</div><h2 id="sideh">${esc(s.h)}</h2>${im?miniFig(im):''}${String(s.t).split(/\n\n+/).map((p,i)=>`<p${i?'':' class="drop"'}>${esc(p)}</p>`).join('')}${s.q?`<blockquote>“${esc(s.q)}”${s.qs?`<cite>${esc(s.qs)}</cite>`:''}</blockquote>`:''}<button class="begin" id="sideclose">Return to the story ›</button>`;
- const w=$('sidew');w.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('open')));$('sideclose').onclick=closeSide;setTimeout(()=>$('sideclose').focus({preventScroll:true}),RM?0:1000)}
-function closeSide(){const w=$('sidew');w.classList.remove('open');setTimeout(()=>{w.hidden=true},RM?0:700)}
+ const w=$('sidew');w.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('open')));$('sideclose').onclick=closeSide;snd.say('side-'+id);setTimeout(()=>$('sideclose').focus({preventScroll:true}),RM?0:1000)}
+function closeSide(){snd.hush();const w=$('sidew');w.classList.remove('open');setTimeout(()=>{w.hidden=true},RM?0:700)}
 $('sidew').addEventListener('click',e=>{if(e.target.id==='sidew')closeSide()});
 /* one click handler for the panel, the popups and the scrolls */
 document.addEventListener('click',e=>{
  const im=e.target.closest('[data-img]');if(im){e.preventDefault();openImg(im.dataset.img);return}
  const sd=e.target.closest('[data-side]');if(sd){openSide(sd.dataset.side);return}
+ const tj=e.target.closest('[data-taj]');if(tj){openTajOverlay();return}
  const ch=e.target.closest('.panel [data-c]');if(ch){const st=$('stage');showPop({t:'char',id:ch.dataset.c},st.clientWidth/2,st.clientHeight*0.25);return}
  const pl=e.target.closest('.panel .chip');if(pl){const st=$('stage');showPop({t:'pol',k:pl.dataset.pol},st.clientWidth/2,st.clientHeight*0.3)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden)return closeImg();if(!$('sidew').hidden)return closeSide();hidePop();if(!$('scrollw').hidden)closeScroll()}});
+
+/* ---------- the Taj Mahal, up close (taj.js) ---------- */
+function openTajOverlay(){if(typeof openTaj!=='function')return;hidePop();snd.hush();setNarrate(false);
+ const w=$('tajw');if(!$('tajcss')&&typeof TAJ_CSS!=='undefined'){const s=document.createElement('style');s.id='tajcss';s.textContent=TAJ_CSS;document.head.appendChild(s)}
+ w.innerHTML='';w.classList.toggle('rm',RM);w.hidden=false;try{openTaj(w)}catch(err){w.hidden=true;return}
+ snd.mood('architecture');w.addEventListener('taj:close',closeTajOverlay,{once:true})}
+function closeTajOverlay(){const w=$('tajw');w.hidden=true;w.innerHTML='';snd.mood(ALL[cur].id);const b=document.querySelector('[data-taj]');b&&b.focus({preventScroll:true})}

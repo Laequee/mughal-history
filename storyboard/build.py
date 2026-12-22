@@ -11,11 +11,14 @@ here = Path(__file__).resolve().parent
 src = here / "src"
 read = lambda name: (src / name).read_text(encoding="utf-8")
 opt = lambda p, default: p.read_text(encoding="utf-8") if p.exists() else default
-steps = opt(src / "steps.js", "const STEPS={},SIDE={};") + "\n" + opt(src / "stepimgs.js", "")
+steps = (opt(src / "steps.js", "const STEPS={},SIDE={};") + "\n" + opt(src / "stepimgs.js", "") + "\n" + opt(src / "arch.js", ""))
 imgs = opt(here / "img" / "manifest.json", "[]")
 script = (read("map.js").replace("__GEO__", read("geo.json")).replace("__DATA__", read("scenes.js"))
           .replace("__PRELUDE__", read("prelude.js")).replace("__CHARS__", read("characters.js"))
           .replace("__STEPS__", steps).replace("__IMGS__", imgs))
-page = read("head.html").replace("__CSS__", read("style.css")) + script + read("engine.js") + read("tail.js")
+voice = opt(here / "audio" / "voice" / "manifest.json", "{}")
+extras = "".join(opt(src / f, "") + "\n" for f in ("music.js", "taj.js", "art.js"))
+page = (read("head.html").replace("__CSS__", read("style.css")) + script + "const VOICE=" + voice + ";\n" + extras
+        + read("engine.js") + read("sound.js") + read("tail.js"))
 (here / "index.html").write_text(page, encoding="utf-8")
 print(f"wrote index.html ({len(page):,} chars)")

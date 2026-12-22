@@ -69,7 +69,8 @@ function go(i,instant,atEnd,atStep){
  $('pin').classList.add('out');
  setTimeout(()=>{panel(sc,i);paintPanelSteps(null);$('panel').scrollTop=0;$('pin').classList.remove('out')},instant?0:300);
  $('lay').innerHTML='';$('elab').innerHTML='';
- if(i>0&&!instant)chapterCard(sc,i);
+ if(i>0&&!instant){chapterCard(sc,i);snd.sting('chapter');snd.hush();setTimeout(()=>{if(ALL[cur]===sc&&!done)snd.say(sc.id+'-intro')},1400)}else snd.hush();
+ snd.mood(sc.id);
  $('ov').innerHTML=sc.id==='summary'?[['e1605','#93d46a'],['e1530','#5fb53a']].map(([k,c],j)=>`<path d="${dOf(R[k])}" fill="${c}" stroke="var(--green2)" stroke-width="1.8" class="rv" style="animation-delay:${.6+j*.5}s"/>`).join('')+`<path d="${dOf(R.e1760)}" fill="#2f6e1c" class="rv" style="animation-delay:1.6s"/>`:'';
  $('emp').setAttribute('fill-opacity',sc.id==='summary'?.55:.86);
  let gk=sc.ghost||(prev&&prev.id!=='world'&&prev.id!=='summary'?prev.emp[0]:null);if(gk===sc.emp[0])gk=null;
@@ -112,12 +113,12 @@ function retreatChapter(){go(cur-1,false,true)}
 
 /* ---------- opening: clouds over the desk, and the chronicle scroll ---------- */
 $('clouds').innerHTML=[[-6,2,300,40,'60px','-90vw'],[40,-6,280,52,'-70px','-60vw'],[72,4,300,46,'80px','90vw'],[-8,70,320,50,'90px','-90vw'],[30,80,300,58,'-60px','70vw'],[76,72,280,44,'-80px','90vw'],[46,40,170,38,'70px','80vw']].map(([l,tp,w,s,dx,out])=>`<div class="cloud" style="left:${l}%;top:${tp}%;--w:min(${w}px,${w/7}vw);--t:${s/4}s;--dx:${dx};--out:${out}"></div>`).join('');
-function openScroll(){hidePop();const w=$('scrollw');w.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('open')));setTimeout(()=>$('begin').focus({preventScroll:true}),RM?0:1200)}
-function closeScroll(then){const w=$('scrollw');w.classList.remove('open');setTimeout(()=>{w.hidden=true;then&&then()},RM?0:900)}
+function openScroll(){hidePop();snd.wake();snd.say('opening');const w=$('scrollw');w.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('open')));setTimeout(()=>$('begin').focus({preventScroll:true}),RM?0:1200)}
+function closeScroll(then){if(!then)snd.hush();const w=$('scrollw');w.classList.remove('open');setTimeout(()=>{w.hidden=true;then&&then()},RM?0:900)}
 $('scrollclose').onclick=()=>closeScroll();
 $('scrollw').addEventListener('click',e=>{if(e.target.id==='scrollw')closeScroll()});
-$('begin').onclick=()=>closeScroll(()=>{began=true;$('clouds').classList.add('part');setTimeout(()=>{$('clouds').hidden=true},1800);go(1)});
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||!$('lb').hidden||!$('sidew').hidden||!$('scrollw').hidden)return;
+$('begin').onclick=()=>closeScroll(()=>{snd.hush();began=true;$('clouds').classList.add('part');setTimeout(()=>{$('clouds').hidden=true},1800);go(1)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tajw').hidden){closeTajOverlay();return}if(e.target.closest('input,textarea')||!$('lb').hidden||!$('sidew').hidden||!$('scrollw').hidden||!$('tajw').hidden)return;
  if(e.key==='ArrowRight'){setNarrate(false);advance()}else if(e.key==='ArrowLeft'){setNarrate(false);retreat()}});
 addEventListener('hashchange',()=>{const k=ALL.findIndex(s=>'#'+s.id===location.hash);if(k>=0&&k!==cur){began=true;go(k)}});
 addEventListener('claude:export',e=>e.detail.setRows('#panel',ALL.slice(1).flatMap((s,i)=>stepsOf(s).map((st,k)=>({Chapter:i+1,Years:s.yr,Title:s.title,Step:k+1,Tap:st.on.split(':').slice(1).join(':'),Heading:st.h,Story:st.t,'Side story':st.side&&SIDEX(st.side)?SIDEX(st.side).h:''})))));

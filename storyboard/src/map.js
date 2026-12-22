@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const yearOf=s=>+s.yr.slice(0,4);
-const ALL=[world,...prelude,...scenes,summary];
+const ALL=[world,...prelude,...(typeof ARCH_SCENE!=='undefined'?(()=>{const s=scenes.slice();s.splice(s.findIndex(x=>x.id==='shahjahan')+1,0,ARCH_SCENE);return s})():scenes),summary];
 const NS=ALL.length-1;
 const tc=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\bOf\b/g,'of');
 const polName=k=>tc(POL1483[k].n+(POL1483[k].t?' '+POL1483[k].t:''));

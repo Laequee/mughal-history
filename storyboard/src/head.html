@@ -18,6 +18,8 @@ __CSS__
 <button id="prev" aria-label="Back one step">‹ Back</button>
 <button id="play" aria-label="Narrate automatically" aria-pressed="false"><span id="pl">▶ Narrate</span><i id="prog"></i></button>
 <button id="next" aria-label="Next step">Next ›</button>
+<button id="mus" class="ico" aria-label="Music" title="Music" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button>
+<button id="voi" class="ico" aria-label="Narrator voice" title="Narrator voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w1" d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2"/><path class="w2" d="M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 </div>
 </header>
 <main>
@@ -61,9 +63,11 @@ __CSS__
 <p>Through his father he was the fifth in descent from Timur. Through his mother he came of the line of Genghis Khan. He was heir to a small kingdom in a world of quarrelling cousins, at the edge of great empires.</p>
 <p>From this valley he would lose a kingdom, win another beyond the Hindu Kush, and at last found a dynasty in Hindustan that would endure for three hundred years.</p>
 <div class="seal" aria-hidden="true">ب</div>
+<div class="prefs"><button data-pref="music" aria-label="Music">♫ Music</button><button data-pref="voice" aria-label="Narrator voice">❝ Narrator</button></div>
 <button class="begin" id="begin">Start the Mughal story ›</button>
 <button class="skip" id="scrollclose">Close the scroll</button>
 </div></div><div class="rod"></div></div></div>
 <div class="scrollwrap side" id="sidew" hidden role="dialog" aria-modal="true" aria-labelledby="sideh"><div class="scroll2"><div class="rod"></div><div class="sheet"><div class="in" id="sidein"></div></div><div class="rod"></div></div></div>
+<div class="tajw" id="tajw" hidden role="dialog" aria-modal="true" aria-label="The Taj Mahal, up close"></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Painting"><button class="x" id="lbx" aria-label="Close">×</button><figure class="frame"><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
 <script>
