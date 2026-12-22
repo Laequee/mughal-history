@@ -54,7 +54,8 @@ function baseLayer(sc){
   s+=L.map(([a,b,tx,an],i)=>{const [x,y]=P(a,b);return `<g class="mk" style="animation-delay:${0.5+i*0.5}s">${label(x,y,tx,u*22,an,'font-weight="700"')}</g>`}).join('');
  }
  const sv=safeView(sc);s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,sv[0]+hw),sv[0]+sv[2]-hw);y=Math.min(Math.max(y,sv[1]+20*u),sv[1]+sv[3]);
-  return `<g class="rv" style="pointer-events:none">${label(x,y,r.n.toUpperCase(),u*19,'middle','font-family="Montserrat,sans-serif" font-weight="800" fill-opacity=".85"').replace('fill="var(--ink)"','fill="#5e3a22"')}</g>`}).join('');
+  const g=stageOf(sc),rk=g&&g.rk&&g.rk[r.n]!=null?g.rk[r.n]:null;
+  return `<g class="rv${rk!=null?' rk':''}"${rk!=null?` data-rk="${rk}"`:''} style="pointer-events:none">${label(x,y,r.n.toUpperCase(),u*19,'middle','font-family="Montserrat,sans-serif" font-weight="800" fill-opacity=".85"').replace('fill="var(--ink)"','fill="#5e3a22"')}</g>`}).join('');
  let t=0.2;
  if(!steps.some(st=>st.route))sc.routes.forEach(r=>{s+=route(r,u,t,false);t+=1.3});
  s+=sc.pl.filter(p=>!tg.has('place:'+p.n)&&!shown.has(p.n)).map((p,i)=>mark(p,u,v,0.4+i*0.25,sc)).join('');
@@ -118,7 +119,7 @@ function panel(sc,i){
  <div id="nextbox"></div>
  ${sc.polities?`<h3>Powers on the map</h3><div class="chips">${sc.polities.map(k=>`<button class="chip" data-pol="${k}" style="--c:${POL1483[k].c}">${esc(polName(k))}</button>`).join('')}</div>`:''}
  ${i===0?`<p class="dir" style="margin-top:14px">This is the world Babur was born into. The Safavids, often shown on maps of this period, only came to power in Persia in 1501. Tap any land to learn who ruled it.</p><button class="start" id="go">Open the chronicle ›</button>`:''}
- ${sc.id==='summary'?`<h3>The six great Mughals</h3><div class="cast six">${EMPERORS.map(id=>`<button data-c="${id}"><svg viewBox="-2 -6 104 110" aria-hidden="true"><use href="#c-${id}"/></svg><b>${esc(C[id].n.split(' ')[0])}</b><span>${esc(C[id].d)}</span></button>`).join('')}</div>`:''}
+ ${sc.id==='summary'?`<h3>The six great Mughals</h3><div class="cast six">${EMPERORS.map(id=>`<button data-c="${id}"><svg viewBox="-2 -6 104 110" aria-hidden="true"><use href="#c-${id}"/></svg><b>${esc(id==='shahjahan'?'Shah Jahan':C[id].n.split(' ')[0])}</b><span>${esc(C[id].d)}</span></button>`).join('')}</div>`:''}
  ${gal.length?`<h3>Paintings of this chapter</h3><div class="gal">${gal.map(m=>`<button data-img="${esc(m.file)}" aria-label="${esc(m.title)}"><img src="img/${esc(m.file)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
  ${i?`<details class="more"><summary>About this chapter</summary>
  ${cast.length?`<h3>People</h3><div class="cast">${cast.map(id=>castBtn(id)).join('')}</div>`:''}
@@ -155,7 +156,8 @@ function advance(){
  $('stp').insertAdjacentHTML('beforeend',stepLayer(sc,k,true));
  $('stp').querySelectorAll(`[data-k="${k}"] [data-b]`).forEach(a=>{const b=+a.dataset.b;setTimeout(()=>{try{a.beginElement()}catch(e){}},b*1000)});
  paintPanelSteps(k);
- yearTo(sc);
+ $('live').textContent=(st.h?st.h+'. ':'')+st.t;
+ yearTo(sc);stageStep(sc,k);
  snd.say(sc.id+'-'+k);snd.sting('reveal');
  const after=()=>{if(ALL[cur]===sc&&done===k+1)paintDriver()};
  const nv=done===steps.length?(Math.abs(vb(sc.view)[2]-cam[2])>4||Math.abs(vb(sc.view)[0]-cam[0])>4?sc.view:null):nextView(sc);
@@ -176,10 +178,24 @@ function yearTo(sc){const ya=yearOf(sc),yb=+sc.yr.slice(-4);let y=null;
  if(y==null)y=yb>ya?Math.round(ya+(yb-ya)*done/steps.length):ya;
  if(done>1){const pv=+$('year').textContent;if(pv>=ya&&pv<=hi&&y<pv)y=pv}$('year').textContent=y;$('head').style.left=pc(Math.min(Y1,y))+'%'}
 /* step back */
+/* the map changes with the story: a chapter opens on the old border; the turning-point step redraws it */
+const STAGE={kabul:{from:'kabul',at:4},panipat:{from:'kabul22',at:3},khanwa:{from:'e1526',at:2},humayun:{from:'e1530',at:4,rivalAt:2},
+ sur:{from:'kabul',at:5},akbar1:{from:'e1556',at:6},akbar2:{from:'e1568',at:3},jahangir:{from:'e1605',at:3},shahjahan:{from:'e1627',at:5},
+ deccan:{from:'e1658',at:1},decline:{from:'e1707',at:1,rivalAt:2,rk:{'Maratha Confederacy':2,'Durrani Empire':6,'Bengal under the EIC':5,'Hyderabad (Nizam)':1,'Awadh':1}}};
+const stageOf=sc=>STAGE[sc.id]&&R[STAGE[sc.id].from]?STAGE[sc.id]:null;
+/* border key and whether the rival shows, after n steps */
+function stageAt(sc,n){const g=stageOf(sc);return{emp:g&&n<=g.at?g.from:sc.emp[0],rival:!(g&&g.rivalAt!=null&&n<=g.rivalAt)}}
+function stageReveal(sc,n){const g=stageOf(sc);document.querySelectorAll('#lay [data-rk]').forEach(e=>e.classList.toggle('rkon',+e.dataset.rk<n))}
+function stageStep(sc,k){const g=stageOf(sc);if(!g)return;const u=vb(sc.view)[2]/640;
+ if(k===g.at){sc._k=sc.emp[0];setTimeout(()=>{if(ALL[cur]===sc)$('elab').innerHTML=empLabel(sc,u)},1500);const fs=shape.map(p=>p.slice()),ts=R[sc.emp[0]];const t0=performance.now(),D=RM?1:1800,sid=ALL[cur];(function f(now){if(ALL[cur]!==sid)return;let x=Math.min(1,(now-t0)/D);x=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;shape=fs.map((p,j)=>[p[0]+(ts[j][0]-p[0])*x,p[1]+(ts[j][1]-p[1])*x]);setEmp(shape,u);if(x<1)requestAnimationFrame(f)})(t0);
+  const gh=$('ghost');gh.setAttribute('d',dOf(R[g.from]));gh.style.opacity=.9}
+ if(g.rivalAt!=null&&k===g.rivalAt&&sc.rival)$('rival').style.opacity=1;
+ stageReveal(sc,k+1)}
 function retreat(){if(turning)return;hidePop();
  if(cur===0)return;
  if(done===0){go(cur-1,false,cur>1);return}
  done--;rebuildSteps();paintPanelSteps(null);paintDriver();yearTo(ALL[cur]);
+ {const sc=ALL[cur],s=stageAt(sc,done),u=vb(sc.view)[2]/640;if(stageOf(sc)){sc._k=s.emp;$('elab').innerHTML=empLabel(sc,u);shape=R[s.emp].map(p=>p.slice());setEmp(shape,u);if(sc.rival)$('rival').style.opacity=s.rival?1:0;stageReveal(sc,done)}}
  let v=null;for(let k=0;k<done;k++)if(steps[k].view)v=steps[k].view;fly(vb(v||ALL[cur].view),900);snap()}
 function fastForward(){const sc=ALL[cur];$('stp').insertAdjacentHTML('beforeend',stepLayer(sc,done,false));done++}
 function rebuildSteps(){const sc=ALL[cur];onMap=new Set();$('lay').innerHTML=`<g class="still">${baseLayer(sc)}</g>`;$('stp').innerHTML='';const n=done;done=0;while(done<n)fastForward()}

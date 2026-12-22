@@ -2,7 +2,7 @@
 --paper:#f1e6cc;--paper2:#e8d8b2;--ink:#2e1f12;--mute:#6a5540;--brown:#7a5a3a;--maroon:#7b1e2b;
 --sea:#7f93ad;--ripple:#a9b8ca;--coast:#5e4630;--river:#5f82a8;--mtn:#8a6a48;
 --green:#86cf4f;--green2:#3f8a25;--route:#8e2c1c;
---lapis:#18305c;--lapis2:#24457e;--crimson:#7b1e2b;--crimson2:#962a37;--gold:#c9a24a;--gold2:#ecd189;--goldd:#8a6a1f;
+--lapis:#18305c;--lapis2:#24457e;--crimson:#7b1e2b;--crimson2:#962a37;--gold:#c9a24a;--gold2:#ecd189;--goldd:#6f5414;
 --ivory:#f8f0dc;--wasli:#f1e5c8;--malachite:#2f7d5b;
 --serif:"EB Garamond",Georgia,serif;--cap:"Cinzel",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -104,7 +104,7 @@ main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);min-h
 .folio.dim:hover{opacity:1}
 .mini{margin:10px 0 8px;padding:0;border:0;background:none;display:block;width:100%;text-align:left;cursor:zoom-in;font:inherit;letter-spacing:0}
 .mini .fr{display:block;padding:6px;background:linear-gradient(135deg,#e9cf83,#b88a2c 45%,#f1d892 55%,#a67a22);box-shadow:0 0 0 1px var(--goldd),0 4px 10px rgba(60,30,5,.3)}
-.mini img{display:block;width:100%;max-height:300px;object-fit:cover;border:2px solid var(--crimson)}
+.mini img{display:block;width:100%;max-height:min(300px,34vh);object-fit:contain;background:#2b1d14;border:2px solid var(--crimson)}
 .mini .cc{display:block;font:italic 15px/1.35 var(--serif);color:var(--mute);margin-top:6px}
 .mini:hover .fr{filter:brightness(1.06)}
 .sidebtn{margin-top:10px;min-height:40px;font-size:14px;background:var(--lapis);color:var(--gold2);border-color:var(--gold);border-radius:20px;padding:0 14px}
@@ -250,7 +250,7 @@ svg .drvin{opacity:0;animation:fade .6s ease .2s forwards}
  .cap.new{animation:unfold .9s cubic-bezier(.3,.7,.2,1) both}
  .hint{bottom:10px;font-size:16px;min-height:50px}
  .chapcard{top:16%;padding:16px 22px}
- .year{top:auto;bottom:70px;right:12px;display:none}
+ .year{top:8px;right:10px;font-size:26px;display:block}
  footer{position:sticky;bottom:0}
  .tip{display:none}
 }
@@ -318,3 +318,11 @@ svg .drvin{opacity:0;animation:fade .6s ease .2s forwards}
 #map.baked.flying #baseimg,.stage.drag #map.baked #baseimg{display:inline}
 #map.flying #spot{display:none}#map.flying *{animation-play-state:paused!important}
 #elab,#plab{transition:opacity .5s}#map.zoomed #elab,#map.zoomed #plab{opacity:.18}
+#lay .rv.rk{visibility:hidden}#lay .rv.rk.rkon{visibility:visible}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* map targets: a gold keyboard ring instead of the browser's square */
+#map [data-drv]:focus{outline:none}
+#map [data-drv]:focus-visible .drvhit{stroke:#ffd45a;stroke-width:4;stroke-dasharray:6 4}
+/* phone: the chronicle's Start button stays in reach */
+@media(max-width:900px){#scrollw #begin{position:sticky;bottom:10px;z-index:2;box-shadow:0 0 0 3px var(--gold),0 6px 18px rgba(0,0,0,.45)}}

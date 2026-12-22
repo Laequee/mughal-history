@@ -81,6 +81,7 @@ function go(i,instant,atEnd,atStep){
  const tv=vb(wide),u=vb(sc.view)[2]/640;
  try{history.replaceState(null,'','#'+sc.id)}catch(e){}
  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',+d.dataset.i===i));
+ {const d=document.querySelector('.dot.on'),tr=d&&d.closest('footer');if(d&&tr&&tr.scrollWidth>tr.clientWidth+4)tr.scrollTo({left:d.offsetLeft-tr.clientWidth/2,behavior:RM?'auto':'smooth'})}
  $('head').style.left=pc(yearOf(sc))+'%';
  $('clouds').hidden=!(i===0&&!began);if(i!==0)$('clouds').classList.remove('part');
  $('plab').innerHTML='';$('drv').innerHTML='';$('stp').innerHTML='';$('cap').innerHTML='';$('hint').hidden=true;
@@ -92,18 +93,19 @@ function go(i,instant,atEnd,atStep){
  snd.mood(sc.id);
  $('ov').innerHTML=sc.id==='summary'?[['e1605','#93d46a'],['e1530','#5fb53a']].map(([k,c],j)=>`<path d="${dOf(R[k])}" fill="${c}" stroke="var(--green2)" stroke-width="1.8" class="rv" style="animation-delay:${.6+j*.5}s"/>`).join('')+`<path d="${dOf(R.e1760)}" fill="#2f6e1c" class="rv" style="animation-delay:1.6s"/>`:'';
  $('emp').setAttribute('fill-opacity',sc.id==='summary'?.55:.86);
- let gk=sc.ghost||(prev&&prev.id!=='world'&&prev.id!=='summary'?prev.emp[0]:null);if(gk===sc.emp[0])gk=null;
+ let gk=sc.ghost||(prev&&prev.id!=='world'&&prev.id!=='summary'?prev.emp[0]:null);if(gk===sc.emp[0])gk=null;{const g0=STAGE[sc.id];if(g0&&gk===g0.from&&!atEnd&&!((atStep||0)>g0.at))gk=null}
  $('ghost').setAttribute('d',gk&&i?dOf(R[gk]):'');$('ghost').setAttribute('stroke-width',u*2.4);$('ghost').setAttribute('stroke-dasharray',`${u*8} ${u*5}`);$('ghost').style.opacity=0;
  const rd=sc.rival?dOf(R[sc.rival])+(sc.rival==='maratha1680'?dOf(R.jinji):''):'';
  $('rival').style.opacity=0;
- const fs=shape.map(p=>p.slice()),ts=R[sc.emp[0]],y0=yearNow,y1=yearOf(sc);
+ const n0=i===0?0:atEnd?steps.length:(atStep||0),stg=stageAt(sc,n0);sc._k=stg.emp;
+ const fs=shape.map(p=>p.slice()),ts=R[stg.emp],y0=yearNow,y1=yearOf(sc);
  const dist=Math.hypot(cam[0]-tv[0],cam[1]-tv[1])+Math.abs(cam[2]-tv[2]);
  fly(tv,instant?0:Math.min(2200,900+dist*2.2),t=>{
   shape=fs.map((p,k)=>[p[0]+(ts[k][0]-p[0])*t,p[1]+(ts[k][1]-p[1])*t]);setEmp(shape,u);
   yearNow=Math.round(y0+(y1-y0)*t);$('year').textContent=yearNow;
  },()=>{
   shape=ts.map(p=>p.slice());setEmp(shape,u);yearNow=y1;
-  $('rival').setAttribute('d',rd);$('rival').setAttribute('fill',RIVC[sc.rival]||'none');$('rival').setAttribute('fill-opacity',.78);$('rival').setAttribute('stroke',sc.rival?darken(RIVC[sc.rival],.7):'none');$('rival').setAttribute('stroke-width',u*2);$('rival').style.opacity=1;
+  $('rival').setAttribute('d',rd);$('rival').setAttribute('fill',RIVC[sc.rival]||'none');$('rival').setAttribute('fill-opacity',.78);$('rival').setAttribute('stroke',sc.rival?darken(RIVC[sc.rival],.7):'none');$('rival').setAttribute('stroke-width',u*2);$('rival').style.opacity=stg.rival?1:0;
   $('ghost').style.opacity=gk&&i?.9:0;
   $('elab').innerHTML=empLabel(sc,u);
   const wv=sc.id==='world',vv=safeView(sc);
@@ -113,6 +115,7 @@ function go(i,instant,atEnd,atStep){
   $('lay').innerHTML=n?`<g class="still">${baseLayer(sc)}</g>`:baseLayer(sc);
   $('lay').querySelectorAll('[data-b]').forEach(a=>{const b=+a.dataset.b;setTimeout(()=>{try{a.beginElement()}catch(e){}},b*1000)});
   while(done<n)fastForward();
+  stageReveal(sc,n);
   paintPanelSteps(null);yearTo(sc);
   if(n){let v=null;for(let k=0;k<done;k++)if(steps[k].view)v=steps[k].view;if(v)fly(vb(v),800)}
   {const c=$('chapcard');if(c.classList.contains('on')){clearTimeout(cardT);cardT=setTimeout(()=>c.classList.remove('on'),RM?900:1300)}}

@@ -86,8 +86,8 @@ function token(id,lon,lat,u,delay,hint){const [x,y]=P(lon,lat),sz=u*(hint?64:78)
  <rect x="${x-tag/2}" y="${y+sz*.43}" width="${tag}" height="${u*24}" rx="${u*4}" fill="#f6ecd2" stroke="#7a5a3a" stroke-width="${u*1.4}"/>${label(x,y+sz*.43+u*17.5,C[id].n,u*17,'middle','font-weight="700" stroke-width="0"')}${hint?label(x,y-sz*.5-u*10,'Tap me to begin',u*17,'middle','font-weight="700"').replace('fill="var(--ink)"','fill="#7a2e2e"'):''}</g>`}
 function visView(sc){let v=vb(sc.view);const sw=svg.clientWidth,sh=svg.clientHeight;if(sw&&sh){const a=sw/sh;if(v[2]/v[3]<a){const nw=v[3]*a;v=[v[0]-(nw-v[2])/2,v[1],nw,v[3]]}else{const nh=v[2]/a;v=[v[0],v[1]-(nh-v[3])/2,v[2],nh]}}return v}
 function empLabel(sc,u){
- const k=sc.emp[0],txt=sc.elab!==undefined?sc.elab:(ELAB[sc.id==='summary'?'summary':k]??'MUGHAL EMPIRE');if(!txt)return '';
- let [x,y]=sc.elpos?P(...sc.elpos):ELPOS[sc.id]?P(...ELPOS[sc.id]):R[k].reduce((a,p)=>[a[0]+p[0]/N,a[1]+p[1]/N],[0,0]);
+ const k=sc._k||sc.emp[0],early=k!==sc.emp[0],txt=sc.elab!==undefined&&!early?sc.elab:(ELAB[sc.id==='summary'?'summary':k]??'MUGHAL EMPIRE');if(!txt)return '';
+ let [x,y]=early?R[k].reduce((a,p)=>[a[0]+p[0]/N,a[1]+p[1]/N],[0,0]):sc.elpos?P(...sc.elpos):ELPOS[sc.id]?P(...ELPOS[sc.id]):R[k].reduce((a,p)=>[a[0]+p[0]/N,a[1]+p[1]/N],[0,0]);
  const fs=u*(txt.length>8?30:26),words=txt.split(' ');
  return `<g class="rv" style="animation-delay:.2s">`+words.map((w,i)=>`<text x="${x.toFixed(1)}" y="${(y+(i-(words.length-1)/2)*fs*1.0).toFixed(1)}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="${(i?fs*.62:fs).toFixed(1)}" fill="#7a2e2e" stroke="#fff" stroke-width="${(fs/7).toFixed(1)}" paint-order="stroke" stroke-linejoin="round" letter-spacing="${i?fs*.08:0}">${esc(w)}</text>`).join('')+`</g>`;
 }

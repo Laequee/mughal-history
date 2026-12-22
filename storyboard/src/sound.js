@@ -49,3 +49,13 @@ function narrWait(ms){clearTimeout(narrT);
  if(snd.speaking()){const id=snd.id;startProg(Math.max(1500,(snd.audio.duration-snd.audio.currentTime||ms/1000)*1000+1200));snd.onend=()=>{if(narrate)narrT=setTimeout(advance,1200)};return}
  narrT=setTimeout(advance,ms);startProg(ms)}
 soundUI();
+
+/* dialogs keep the keyboard inside them, and give focus back when they close */
+const DLG=['titlep','scrollw','sidew','lb','tajw'];let lastFocus=null;
+document.addEventListener('focusin',e=>{if(!DLG.some(id=>!$(id).hidden&&$(id).contains(e.target)))lastFocus=e.target});
+addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=DLG.map($).find(x=>!x.hidden);if(!d)return;
+ const f=[...d.querySelectorAll('button,[href],[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+ const a=f[0],z=f[f.length-1];if(!d.contains(document.activeElement)){e.preventDefault();a.focus();return}
+ if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}},true);
+new MutationObserver(ms=>{for(const m of ms){const d=m.target;if(DLG.includes(d.id)&&d.hidden&&lastFocus&&document.contains(lastFocus)&&!document.activeElement?.closest?.('#'+DLG.join(',#'))){try{lastFocus.focus({preventScroll:true})}catch(e){}}}})
+ .observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
