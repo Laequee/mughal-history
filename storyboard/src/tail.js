@@ -123,6 +123,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tajw').hidden){closeTajO
 addEventListener('hashchange',()=>{const k=ALL.findIndex(s=>'#'+s.id===location.hash);if(k>=0&&k!==cur){began=true;go(k)}});
 addEventListener('claude:export',e=>e.detail.setRows('#panel',ALL.slice(1).flatMap((s,i)=>stepsOf(s).map((st,k)=>({Chapter:i+1,Years:s.yr,Title:s.title,Step:k+1,Tap:st.on.split(':').slice(1).join(':'),Heading:st.h,Story:st.t,'Side story':st.side&&SIDEX(st.side)?SIDEX(st.side).h:''})))));
 const start=d=>{const h=ALL.findIndex(s=>'#'+s.id===location.hash);const k=Number.isInteger(d?.i)?d.i:(h>=0?h:0);if(k>0)began=true;setEmp(shape,cam[2]/640);go(k,true,false,Number.isInteger(d?.k)?d.k:0)};
+/* the title page: shown on a fresh visit; its button is the first click that may start the music */
+$('tpgo').onclick=()=>{snd.wake();const t=$('titlep');t.classList.add('out');setTimeout(()=>{t.hidden=true},1150)};
+if(!location.hash&&!(window.claude?.hot?.data?.i>0)){$('titlep').hidden=false;setTimeout(()=>$('tpgo').focus({preventScroll:true}),300)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
