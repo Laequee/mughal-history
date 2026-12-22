@@ -62,7 +62,7 @@ function baseLayer(sc){
  return s}
 function route(r,u,t,march){const d='M'+r.map(([a,b])=>P(a,b).map(n=>n.toFixed(1)).join(',')).join('L');const dur=1.8;
  let s=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="${u*7}" stroke-linecap="round" stroke-linejoin="round" class="rt" pathLength="1" style="--d:${dur}s;animation-delay:${t}s"/><path class="rt" pathLength="1" d="${d}" fill="none" stroke="var(--route)" stroke-width="${u*3.4}" stroke-linecap="round" stroke-linejoin="round" style="--d:${dur}s;animation-delay:${t}s" marker-end="url(#arr)"/>`;
- if(march&&!RM)s+=`<g opacity="0"><set attributeName="opacity" to="1" begin="indefinite" data-b="${t}"/><animateMotion dur="${dur}s" fill="freeze" begin="indefinite" data-b="${t}" path="${d}" calcMode="spline" keyTimes="0;1" keySplines=".6 0 .4 1"/><set attributeName="opacity" to="0" begin="indefinite" data-b="${t+dur+0.4}"/><path d="M0,${u*6}V${-u*16}" stroke="#3b2a1a" stroke-width="${u*1.6}"/><path d="M0,${-u*16}L${u*13},${-u*12}L0,${-u*8}Z" fill="var(--crimson)" stroke="#fff" stroke-width="${u*.8}"/><circle r="${u*5}" fill="var(--route)" stroke="#fff" stroke-width="${u*1.6}"/></g>`;
+ if(march&&!RM)s+=`<g class="art-march" opacity="0"><set attributeName="opacity" to="1" begin="indefinite" data-b="${t}"/><animateMotion dur="${dur}s" fill="freeze" begin="indefinite" data-b="${t}" path="${d}" calcMode="spline" keyTimes="0;1" keySplines=".6 0 .4 1"/><set attributeName="opacity" to="0" begin="indefinite" data-b="${t+dur+0.4}"/>${artMarcher(ART_MARCH[ALL[cur]?.id]||'cavalry',u,P(...r[r.length-1])[0]<P(...r[0])[0]?-1:1)}</g>`;
  return s}
 /* what step k adds to the map */
 function stepLayer(sc,k,anim){

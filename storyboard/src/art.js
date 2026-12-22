@@ -7,14 +7,14 @@
 
    INTEGRATION (about 10 minutes)
    ------------------------------------------------------------------
-   1. build.py: load art.js BEFORE map.js (map.js runs the base map at load,
-      so ART_* must already exist). Change the `page =` line to:
-        page = read("head.html").replace("__CSS__", read("style.css")) + read("art.js") + script + read("engine.js") + read("tail.js")
-      head.html ends with "<script>" and map.js starts with "{", so art.js
-      lands at the top level of that same <script>; its consts are global.
-      art.js installs itself: at load it appends ART_DEFS to <svg id="map"><defs>
-      and ART_CSS to <head> (artInstall(), idempotent). Nothing to do in head.html
-      for that.
+   1. build.py: already done. `extras` appends art.js after map.js, inside the
+      same { } block as map.js/engine.js/tail.js. On load art.js installs itself:
+      ART_DEFS goes into <svg id="map"><defs>, ART_CSS into <head> (artInstall(),
+      idempotent; <use> refs made earlier by the base map resolve once it runs).
+      Because art.js runs AFTER map.js's top-level base-map code, that code may
+      call the function declarations (artSea, artIcon, artTitle: hoisted) but
+      must not read the consts (ART_SEAS, ART_MARCH...: temporal dead zone).
+      mark() and route() run later, so they can use everything.
 
    2. head.html, the two base-map glyphs (keep the ids so map.js keeps working):
         replace the whole  <g id="mtn">...</g>   with
@@ -27,7 +27,9 @@
       TREES.forEach line: make the middle tree of each clump a fruit tree:
         the second  <use href="#tree" x="${x+2}" ...>  ->  <use href="#tree2" x="${x+2}" ...>
       Seas: in the $('base').innerHTML template, right after ${rip}, insert
-        ${ART_SEAS.map(b=>artSea(...P(b[0],b[1]),...P(b[2],b[3]),1)).join('')}
+        ${[[61.5,21,71.2,9],[83.8,19,91.6,11]].map(b=>artSea(...P(b[0],b[1]),...P(b[2],b[3]),1)).join('')}
+      (lon/lat boxes for the Arabian Sea and Bay of Bengal, same as ART_SEAS;
+      written out because ART_SEAS is not yet defined when the base map runs).
       Compass: replace  ${compass(...P(56.5,12.5),70)}  with
         ${(([x,y])=>`<use href="#a-rose" x="${x-80}" y="${y-80}" width="160" height="160" opacity=".9"/>`)(P(56.5,12.5))}
       (compass() can then be deleted.)
@@ -48,14 +50,19 @@
       and would tip over (and ride upside down on westward legs). Without it
       the group stays upright; artMarcher(kind,u,dir) mirrors the figure with
       scale(-1,1) when dir<0 (route ends west of where it starts) so the horse
-      faces the way it travels. Also add class="art-march" to the outer <g>
-      (optional: it only adds the trotting bob from ART_CSS).
+      faces the way it travels. The figure is ~70u (character tokens are 78u)
+      and gets a gentle trotting bob from ART_CSS (.art-trot).
+      ART_MARCH picks cavalry / war elephant / foot soldiers per chapter; edit
+      it, or pass a kind ('cavalry','elephant','army') directly.
 
    6. Optional title: a cartouche anywhere on the base map, e.g.
         artTitle('HINDUSTAN',...P(79,35.2),300)
       returns the frame plus the lettering, centred at x,y, width in map units.
 
+   Also available: #ap-sea, a faint wave-hatch <pattern> for sea fills;
+   #a-palace (a plain palace; artIcon('palace',...)), #a-fort, #a-mosque.
    All ids/classes are prefixed a- / ag- / ap- / art- so nothing collides.
+   Checked in Chrome on #panipat, #akbar2, #shahjahan, #humayun with these steps applied.
    ====================================================================== */
 
 const ART_DEFS=(()=>{

@@ -57,7 +57,7 @@ const TYPES={alap:['alap',0],alapP:['palap',0],shimmer:['shim',0],gat:['gat',1],
 
 /* ---------- mixer channels: gain, reverb send, pan, filters ---------- */
 const CHANS={
- drone:{g:.2,send:.35,pan:0,f:[['lowpass',4200,.5]]},
+ drone:{g:.18,send:.35,pan:0,f:[['lowpass',4200,.5]]},
  sitar:{g:.3,send:.4,pan:-.22,f:[['highpass',110,.7],['peaking',1500,1.3,5],['lowpass',5200,.6]]},
  santoor:{g:.24,send:.55,pan:.25,f:[['highpass',150,.7],['lowpass',5000,.6]]},
  rabab:{g:.32,send:.35,pan:-.18,f:[['peaking',380,1,4],['lowpass',3200,.6]]},
@@ -297,7 +297,7 @@ function Graph(ctx){
  G.mute.connect(G.run);G.run.connect(G.vol);G.vol.connect(G.lim);G.lim.connect(ctx.destination);
  const st={G,ctx,kit:G.kit,ch:{},raga:RAGAS.yaman,dry:G.stBus,wet:G.stWet};
  st.ch.santoor=chan(st,{g:.3,send:.6,pan:.15,f:[['highpass',150,.7],['lowpass',5000,.6]]});
- st.ch.perc=chan(st,{g:.42,send:.25,pan:-.1,f:[['lowpass',4500,.6]]});
+ st.ch.perc=chan(st,{g:.2,send:.25,pan:-.1,f:[['lowpass',4500,.6]]});
  st.ch.bell=chan(st,{g:.16,send:.7,pan:0,f:[['lowpass',5000,.6]]});
  st.ch.tarb=chan(st,{g:.05,send:.9,pan:0,f:[['lowpass',3800,.6]]});
  G.st=st;return G}
@@ -305,7 +305,7 @@ function Graph(ctx){
 function sting(G,kind,t,moodName){
  const s=G.st,r=RAGAS[MOODS[moodName].raga];s.raga=r;const lad=[];for(let x=12;x<=28;x++)if(r.asc.includes(pc(x)))lad.push(x);
  if(kind==='chapter'){let tt=t;for(let i=0;i<9;i++){hit(s,tt,DR[i%2?'H':'L'],.22+.5*i/9);tt+=.14-i*.009}
-  hit(s,tt+.02,DR.L,.95);const run=lad.filter(x=>x<=24).slice(-5);run.forEach((p,i)=>pluck(s,'santoor',tt+.12+i*.075,p,.5+i*.07,false,t+2.4))}
+  hit(s,tt+.02,DR.L,.75);const run=lad.filter(x=>x<=24).slice(-5);run.forEach((p,i)=>pluck(s,'santoor',tt+.12+i*.075,p,.5+i*.07,false,t+2.4))}
  else if(kind==='seal'){const c=s.ctx,f=hz(-12),end=t+2.4;
   [[1,1,1.8],[1.48,.55,1.4],[2.01,.5,1.2],[2.53,.35,1],[3.1,.25,.8],[3.93,.15,.6],[4.62,.1,.5]].forEach(([q,a,d],i)=>{
    const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*q*(1+rr(-.002,.002));g.gain.setValueAtTime(0,t);

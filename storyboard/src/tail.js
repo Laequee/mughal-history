@@ -103,7 +103,7 @@ function go(i,instant,atEnd,atStep){
 }
 function snap(){try{window.claude?.hot?.snapshot?.(()=>({i:cur,k:done}))}catch(e){}}
 function startProg(ms){const p=$('prog');p.style.transition='none';p.style.width='0';void p.offsetWidth;p.style.transition=`width ${ms}ms linear`;p.style.width='100%'}
-function setNarrate(on){narrate=on;$('pl').textContent=on?'❚❚ Pause':'▶ Narrate';$('play').setAttribute('aria-pressed',on);clearTimeout(narrT);const p=$('prog');p.style.transition='none';p.style.width='0';
+function setNarrate(on){narrate=on;$('pl').innerHTML=on?'❚❚<span class="lbl"> Pause</span>':'▶<span class="lbl"> Narrate</span>';$('play').setAttribute('aria-pressed',on);clearTimeout(narrT);const p=$('prog');p.style.transition='none';p.style.width='0';
  if(on){if(cur===0){openScroll();return}narrT=setTimeout(advance,1500);startProg(1500)}}
 $('play').onclick=()=>setNarrate(!narrate);
 $('prev').onclick=()=>{setNarrate(false);retreat()};
