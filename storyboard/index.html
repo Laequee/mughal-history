@@ -66,9 +66,9 @@ main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);min-h
 @keyframes breathe{50%{box-shadow:0 0 0 7px rgba(236,209,137,.25),0 8px 20px rgba(40,20,5,.45)}}
 
 /* ----- chapter title card over the map ----- */
-.chapcard{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);z-index:4;pointer-events:none;opacity:0;transition:opacity .7s,transform .7s;text-align:center;min-width:min(440px,86%);
+.chapcard{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);z-index:4;pointer-events:none;cursor:pointer;opacity:0;transition:opacity .7s,transform .7s;text-align:center;min-width:min(440px,86%);
  padding:22px 40px 20px;background:radial-gradient(ellipse at center,#fbf3df,#efdfb8);border:2px solid var(--goldd);border-radius:6px;box-shadow:0 0 0 5px var(--ivory),0 0 0 7px var(--gold),0 0 0 11px var(--crimson),0 0 0 13px var(--gold),0 18px 40px rgba(0,0,0,.55)}
-.chapcard.on{opacity:1;transform:translate(-50%,0)}
+.chapcard.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .chapcard .cn{font:700 14px/1 var(--cap);letter-spacing:.3em;color:var(--goldd);text-transform:uppercase}
 .chapcard h2{font:700 clamp(24px,3vw,36px)/1.1 var(--cap);color:var(--crimson);margin:10px 0 8px}
 .chapcard .cy{font:italic 20px/1 var(--serif);color:var(--mute)}
@@ -110,7 +110,7 @@ main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);min-h
 .folio .fn{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--crimson);color:var(--gold2);font:700 14px/1 var(--cap);box-shadow:0 0 0 2px var(--gold)}
 .folio h4{font:700 19px/1.2 var(--cap);color:var(--crimson)}
 .folio p{margin:0;font-size:18px;line-height:1.55}
-.folio.dim{opacity:.72}
+.folio.dim{opacity:.86}
 .folio.dim:hover{opacity:1}
 .mini{margin:10px 0 8px;padding:0;border:0;background:none;display:block;width:100%;text-align:left;cursor:zoom-in;font:inherit;letter-spacing:0}
 .mini .fr{display:block;padding:6px;background:linear-gradient(135deg,#e9cf83,#b88a2c 45%,#f1d892 55%,#a67a22);box-shadow:0 0 0 1px var(--goldd),0 4px 10px rgba(60,30,5,.3)}
@@ -121,6 +121,13 @@ main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);min-h
 .sidebtn:hover{background:var(--lapis2)}
 .turn{display:block;margin:18px auto 6px;background:var(--crimson);color:#fbe9c0;border-color:var(--gold2);font-size:17px;padding:0 24px;min-height:50px;box-shadow:0 0 0 3px var(--gold)}
 .turn:hover{background:var(--crimson2)}
+.turn .k{display:block;font:700 13px/1 var(--cap);letter-spacing:.2em;color:#f3d68e;text-transform:uppercase;margin-bottom:5px}
+.turn b{display:block;font:italic 600 19px/1.2 var(--serif);letter-spacing:0}
+.turn{padding:10px 26px;max-width:100%}
+.next .ph{display:none}
+.folio .stamp{position:absolute;right:-10px;bottom:-12px;width:64px;height:64px;animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 3px 4px rgba(60,30,5,.45))}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-40deg)}to{opacity:1;transform:none}}
+.stage{border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42'%3E%3Crect width='42' height='42' fill='%2314275E'/%3E%3Crect x='1' y='1' width='40' height='40' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M0 21Q10.5 11 21 21T42 21' fill='none' stroke='%23E6C35C' stroke-width='1.6'/%3E%3Ccircle cx='21' cy='21' r='2.2' fill='%23D2382B'/%3E%3C/svg%3E") 14 round}
 .next{margin:14px 0 4px;padding:10px 12px;border:1px dashed var(--goldd);border-radius:6px;background:rgba(255,248,226,.7);font-size:17px;display:flex;gap:10px;align-items:center;cursor:pointer;width:100%;text-align:left;font-family:var(--serif);letter-spacing:0;font-weight:400;min-height:52px}
 .next b{color:var(--crimson)}
 .next .gl{font-size:22px;color:var(--gold);animation:tw 1.6s ease-in-out infinite}
@@ -234,12 +241,20 @@ svg .drvin{opacity:0;animation:fade .6s ease .2s forwards}
  .ctl button{padding:0 12px}
  #play{min-width:0}
  main{display:block}
- .stage{height:62vh;min-height:340px;margin:8px}
+ .stage{height:58vh;min-height:330px;margin:8px}
  .panel{overflow:visible;margin:8px}
  .zoom{display:none}
  footer{overflow-x:auto}
  .track{width:860px}
- .cap{display:block;position:absolute;left:8px;right:8px;top:8px;z-index:3;max-height:38%;overflow:auto;background:rgba(251,246,233,.96);border:1.5px solid var(--gold);box-shadow:0 0 0 3px var(--crimson),0 6px 16px rgba(0,0,0,.4);padding:10px 12px;font-size:16px;line-height:1.45}
+ .next .ph{display:inline}
+ header{flex-wrap:nowrap;padding:6px 10px;gap:8px}
+ header .shamsa.sm{display:none}
+ header h1{font-size:17px}
+ .ctl{gap:5px}
+ .ctl button{min-height:40px;padding:0 9px;font-size:13px;white-space:nowrap}
+ .stage{border-width:7px}
+ footer{position:static}
+ .cap{display:block;position:relative;margin:0 8px;z-index:3;background:rgba(251,246,233,.96);border:1.5px solid var(--gold);box-shadow:0 0 0 3px var(--crimson),0 6px 16px rgba(0,0,0,.4);padding:10px 12px;font-size:16px;line-height:1.45}
  .cap:empty{display:none}
  .cap h4{font:700 16px/1.2 var(--cap);color:var(--crimson);margin-bottom:3px}
  .cap.new{animation:unfold .9s cubic-bezier(.3,.7,.2,1) both}
@@ -293,10 +308,10 @@ svg .drvin{opacity:0;animation:fade .6s ease .2s forwards}
 <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Back to the chapter view" style="font-size:17px">⟲</button></div>
 <div class="year" id="year">1483</div>
 <div class="chapcard" id="chapcard" aria-hidden="true"></div>
-<div class="cap" id="cap" aria-live="polite"></div>
 <button class="hint" id="hint" hidden></button>
 <div class="pop" id="pop" hidden role="dialog" aria-live="polite"><button class="x" id="popx" aria-label="Close">×</button><div id="popc"></div></div>
 </div>
+<div class="cap" id="cap" aria-live="polite"></div>
 <section class="panel" id="panel" aria-live="polite"><div class="pin" id="pin"></div></section>
 </main>
 <footer>
@@ -354,7 +369,7 @@ ost:'Andijan, 14 February 1483',
 beats:['Inherits Fergana at 11 (1494)','Takes Samarkand in 1497 and again in 1500, holding it about 100 days the first time','Loses it to Muhammad Shaybani Khan in 1501','Crosses the Hindu Kush and takes Kabul in 1504'],
 ppl:['Babur','Umar Shaikh Mirza','Qutlugh Nigar Khanum','Shaybani Khan'],ref:'[00:03]'},
 {id:'kabul',yr:'1504–1525',ruler:'Babur',title:'Kabul, and the turn to India',view:[61,27.5,78.5,40.5],emp:['kabul22'],ghost:'fergana',
-rivals:[{n:'Uzbeks',at:[64.0,39.6]},{n:'Safavid Persia',at:[63.4,29.6]},{n:'Lodi Sultanate',at:[74.8,28.8]}],
+rivals:[{n:'Uzbeks',at:[64.0,39.6]},{n:'Safavid Persia',at:[63.4,29.6]},{n:'Lodi Sultanate',at:[75.6,27.2]}],
 pl:[{n:'Kabul',x:69.17,y:34.53,k:'k',a:'l'},{n:'Samarkand, 1511',x:66.96,y:39.65,k:'c'},{n:'Kandahar, 1522',x:65.71,y:31.61,k:'c',a:'l'},{n:'Bhera, 1519',x:72.9,y:32.48,k:'b'},{n:'Lahore, 1524',x:74.35,y:31.55,k:'c'}],
 routes:[[[69.3,34.4],[71.5,34.0],[72.9,32.6],[74.2,31.6]]],
 shot:'Kabul in snow, gardens laid out in terraces. A last failed try for Samarkand flashes past, then the camera tilts south-east and the first dashed raids push through the Khyber.',
@@ -390,7 +405,7 @@ ost:'1540: the Mughals are driven out of India',
 beats:['Brothers Kamran, Askari and Hindal each go their own way','Gujarat campaign (1535) won and then lost','Defeated at Chausa (1539) and Kannauj (1540)','Akbar born in exile at Umerkot, 15 October 1542','Shelters with Shah Tahmasp; retakes Kandahar and Kabul with Persian troops (1545)'],
 ppl:['Humayun','Sher Shah Suri','Kamran Mirza','Hamida Banu Begum','Shah Tahmasp'],ref:'[00:13]'},
 {id:'sur',yr:'1540–1556',ruler:'Humayun',title:'Sher Shah\'s interlude, and the return',view:[62,21,93,36.5],emp:['e1556'],rival:'sur',
-rivals:[{n:'Sur Empire, until 1555',at:[81.0,22.6]}],
+rivals:[{n:'Sur Empire',at:[82.5,25.0]}],
 pl:[{n:'Sasaram (tomb)',x:84.0,y:24.95,k:'t'},{n:'Kalinjar, 1545',x:80.48,y:25.0,k:'c',a:'l'},{n:'Sirhind, 1555',x:76.38,y:30.64,k:'b'},{n:'Delhi',x:77.21,y:28.65,k:'k'},{n:'Kabul',x:69.17,y:34.53,k:'c',a:'l'},{n:'Rohtas Fort',x:73.58,y:32.97,k:'c'}],
 routes:[[[69.3,34.4],[71.5,34.0],[74.3,31.6],[76.3,30.7],[77.1,28.8]]],
 shot:'A montage of Sher Shah\'s works: a silver rupiya, roadside sarais, the long road across the north. A gunpowder blast at Kalinjar. Then Humayun rides back in, and falls on the steps of his library.',
@@ -408,7 +423,7 @@ ost:'Second Battle of Panipat, 5 November 1556',
 beats:['Crowned at Kalanaur aged 13 (February 1556)','Hemu defeated at Panipat; Bairam Khan regent until 1560','Adham Khan thrown from the terrace at Agra (1562); Maham Anga dies soon after','Marriage alliance with the Kachhwahas of Amber (1562); pilgrim tax and jizya abolished','Chittor falls (1568): about 8,000 defenders, about 30,000 civilians killed'],
 ppl:['Akbar','Hemu','Bairam Khan','Maham Anga','Adham Khan','Harka Bai'],ref:'[00:22]'},
 {id:'akbar2',yr:'1570–1605',ruler:'Akbar',title:'An empire from Kabul to Bengal',view:[60,17.5,94,37.5],emp:['e1605'],ghost:'e1568',
-rivals:[{n:'Deccan sultanates',at:[77.2,16.8]},{n:'Vijayanagara remnant',at:[78.4,13.6]}],
+rivals:[{n:'Deccan sultanates',at:[77.2,16.8]},{n:'Vijayanagara',at:[78.6,12.2]}],
 pl:[{n:'Fatehpur Sikri',x:77.66,y:27.09,k:'k'},{n:'Gujarat, 1573',x:72.58,y:23.02,k:'c',a:'l'},{n:'Haldighati, 1576',x:73.69,y:24.89,k:'b'},{n:'Bengal, 1576',x:87.84,y:25.05,k:'b',dy:1.0},{n:'Kashmir, 1586',x:74.8,y:34.08,k:'c',a:'l'},{n:'Sindh, 1591',x:67.92,y:24.75,k:'c',a:'l'},{n:'Orissa, 1592',x:85.88,y:20.46,k:'c'},{n:'Kandahar, 1595',x:65.71,y:31.61,k:'c',a:'l'},{n:'Ahmadnagar, 1600',x:74.74,y:19.09,k:'b'},{n:'Asirgarh, 1601',x:76.29,y:21.47,k:'b'}],
 routes:[],
 shot:'Fast cuts, one per conquest, each turning a new region red. Between them the Buland Darwaza rises at Fatehpur Sikri. End on the full map, Kandahar to the Bay of Bengal.',
@@ -427,7 +442,7 @@ beats:['Ibadat Khana debates from 1575; Jesuits at court from 1580','Mahzar (157
 ppl:['Akbar','Abu\'l Fazl','Todar Mal','Birbal','Tansen','Badauni'],ref:'[00:33]'},
 {id:'jahangir',yr:'1605–1627',ruler:'Jahangir',title:'Jahangir, Nur Jahan and the chain of justice',view:[62,18,93,37],emp:['e1627'],ghost:'e1605',
 rivals:[{n:'Safavid Persia',at:[61.8,29.2]},{n:'Malik Ambar\'s Ahmadnagar',at:[76.2,17.4]}],
-pl:[{n:'Agra',x:78.01,y:27.18,k:'k'},{n:'Lahore: Guru Arjan, 1606',x:74.35,y:31.55,k:'c',dy:0.6},{n:'Udaipur: Mewar submits 1615',x:73.7,y:24.58,k:'c',a:'l'},{n:'Ajmer: Roe at court',x:74.64,y:26.45,k:'c',dy:1.0},{n:'Kangra, 1620',x:76.27,y:32.1,k:'b'},{n:'Kandahar lost, 1622',x:65.71,y:31.61,k:'b',a:'l'},{n:'Srinagar: Shalimar Bagh',x:74.8,y:34.08,k:'t'},{n:'Dhaka: Jahangirnagar',x:90.41,y:23.81,k:'c',a:'l'}],
+pl:[{n:'Agra',x:78.01,y:27.18,k:'k'},{n:'Lahore: Guru Arjan, 1606',x:74.35,y:31.55,k:'c',dy:0.6},{n:'Udaipur, 1615',x:73.7,y:24.58,k:'c',a:'l'},{n:'Ajmer: Roe at court',x:74.64,y:26.45,k:'c',dy:-0.6},{n:'Kangra, 1620',x:76.27,y:32.1,k:'b'},{n:'Kandahar lost, 1622',x:65.71,y:31.61,k:'b',a:'l'},{n:'Srinagar: Shalimar Bagh',x:74.8,y:34.08,k:'t'},{n:'Dhaka: Jahangirnagar',x:90.41,y:23.81,k:'c',a:'l'}],
 routes:[],
 shot:'A golden chain with sixty bells runs down from the Agra fort to the riverbank. A miniature painter adds a final hair to a bird. Nur Jahan\'s seal appears on the coins beside the emperor\'s name.',
 vo:'He loved painting, gardens, wine and the natural world, and wrote it all down himself. More and more, his wife Nur Jahan ruled for him.',
@@ -435,8 +450,8 @@ ost:'Tuzuk-i-Jahangiri: the emperor\'s own memoir',
 beats:['Prince Khusrau rebels (1606); Guru Arjan executed at Lahore','Marries Nur Jahan (1611); her family dominates the court','Mewar finally submits (1615); Sir Thomas Roe at court (1615–19)','Kandahar lost to Persia (1622); Khurram rebels (1622–26)','Mahabat Khan seizes the emperor (1626); dies 1627, buried at Shahdara, Lahore'],
 ppl:['Jahangir','Nur Jahan','Khusrau','Guru Arjan Dev','Thomas Roe','Mansur'],ref:'[00:41]'},
 {id:'shahjahan',yr:'1628–1658',ruler:'Shah Jahan',title:'Shah Jahan builds in marble',view:[62,15,93,37.5],emp:['e1658'],ghost:'e1627',
-rivals:[{n:'Bijapur',at:[74.6,16.0]},{n:'Golconda',at:[79.0,16.3]},{n:'Uzbeks',at:[68.6,36.9]}],
-pl:[{n:'Agra: Taj Mahal',x:78.04,y:27.17,k:'t'},{n:'Shahjahanabad, 1648',x:77.23,y:28.66,k:'k',a:'l'},{n:'Burhanpur: Mumtaz dies 1631',x:76.23,y:21.31,k:'c'},{n:'Daulatabad, 1633',x:75.21,y:19.94,k:'b',a:'l'},{n:'Balkh, 1646–47',x:66.9,y:36.76,k:'b'},{n:'Kandahar, lost 1649',x:65.71,y:31.61,k:'b',a:'l'}],
+rivals:[{n:'Bijapur',at:[74.6,16.0]},{n:'Golconda',at:[79.0,16.3]},{n:'Uzbeks',at:[65.0,37.2]}],
+pl:[{n:'Agra: Taj Mahal',x:78.04,y:27.17,k:'t'},{n:'Shahjahanabad, 1648',x:77.23,y:28.66,k:'k',a:'l'},{n:'Burhanpur: Mumtaz dies 1631',x:76.23,y:21.31,k:'c'},{n:'Daulatabad, 1633',x:75.21,y:19.94,k:'b'},{n:'Balkh, 1646–47',x:66.9,y:36.76,k:'b',a:'l'},{n:'Kandahar, lost 1649',x:65.71,y:31.61,k:'b',a:'l'}],
 routes:[[[71.0,34.0],[68.0,35.5],[67.0,36.6]]],
 shot:'Burhanpur, 1631: Mumtaz Mahal dies after her fourteenth child. Dissolve to white marble going up on the Yamuna. Then the Peacock Throne in the new Red Fort at Shahjahanabad.',
 vo:'He spent the empire\'s wealth on stone. The Taj Mahal, the Red Fort, the Jama Masjid. The wars in Central Asia gained nothing at all.',
@@ -463,7 +478,7 @@ beats:['Mir Jumla\'s Assam campaign (1662); Ahoms win at Saraighat (1671)','Shiv
 ppl:['Aurangzeb','Shivaji','Jai Singh I','Lachit Borphukan','Guru Tegh Bahadur','Durgadas Rathore'],ref:'[01:31]'},
 {id:'deccan',yr:'1681–1707',ruler:'Aurangzeb',title:'Twenty-six years in the Deccan',view:[64,9,94,36],emp:['e1707'],ghost:'e1658',
 rivals:[{n:'Marathas',at:[72.0,14.4]},{n:'Mysore',at:[76.1,12.4]},{n:'Ahoms',at:[92.2,27.4]}],
-pl:[{n:'Bijapur, 1686',x:75.71,y:16.83,k:'b',a:'l'},{n:'Golconda, 1687',x:78.4,y:17.38,k:'b'},{n:'Tulapur, 1689',x:74.0,y:18.67,k:'b',a:'l',dy:0.4},{n:'Jinji falls, 1698',x:79.4,y:12.25,k:'b'},{n:'Anandpur: Khalsa, 1699',x:76.5,y:31.24,k:'c',dy:-0.5},{n:'Sirhind, 1704',x:76.38,y:30.64,k:'b'},{n:'Ahmadnagar: dies 1707',x:74.74,y:19.09,k:'k'},{n:'Khuldabad: his grave',x:75.19,y:20.0,k:'t',dy:-0.7}],
+pl:[{n:'Bijapur, 1686',x:75.71,y:16.83,k:'b',a:'l'},{n:'Golconda, 1687',x:78.4,y:17.38,k:'b'},{n:'Tulapur, 1689',x:74.0,y:18.67,k:'b',a:'l',dy:0.4},{n:'Jinji falls, 1698',x:79.4,y:12.25,k:'b',dy:-0.8},{n:'Anandpur: Khalsa, 1699',x:76.5,y:31.24,k:'c',dy:-0.5},{n:'Sirhind, 1704',x:76.38,y:30.64,k:'b'},{n:'Ahmadnagar: dies 1707',x:74.74,y:19.09,k:'k'},{n:'Khuldabad: his grave',x:75.19,y:20.0,k:'t',dy:-0.7}],
 routes:[[[77.0,28.4],[76.3,24.0],[75.3,20.3]]],
 shot:'The emperor\'s tent city crawls south and never comes back. Fort after fort falls, and the Marathas simply move on to the next one. End on an old man\'s plain, open-air grave at Khuldabad.',
 vo:'He took Bijapur, Golconda and Jinji, and the map reached its greatest size. But he spent his last twenty-six years on campaign, and when he died the treasury was empty.',
@@ -471,8 +486,8 @@ ost:'1707: the empire at its greatest extent',
 beats:['Aurangzeb moves to the Deccan (1681) and never returns north','Bijapur (1686) and Golconda (1687) annexed','Sambhaji captured and executed at Tulapur (1689); Rajaram escapes to Jinji','Jinji falls (1698); Tarabai leads the Marathas','Guru Gobind Singh founds the Khalsa (1699) and writes the Zafarnama','Dies at Ahmadnagar, 3 March 1707'],
 ppl:['Aurangzeb','Sambhaji','Rajaram','Tarabai','Guru Gobind Singh','Abul Hasan Qutb Shah'],ref:'[01:33]'},
 {id:'decline',yr:'1707–1761',ruler:'Later Mughals',title:'The long fall',view:[60,8,95,37],emp:['e1760'],rival:'maratha1760',ghost:'e1707',
-rivals:[{n:'Durrani Empire',at:[63.0,32.6]},{n:'Maratha Confederacy',at:[76.4,21.0]},{n:'Hyderabad (Nizam)',at:[79.2,17.2]},{n:'Bengal under the EIC',at:[88.4,23.6]},{n:'Awadh',at:[81.6,27.0]},{n:'Mysore',at:[76.0,12.6]}],
-pl:[{n:'Delhi',x:77.21,y:28.65,k:'k',a:'l'},{n:'Karnal: Nadir Shah, 1739',x:76.99,y:29.69,k:'b',a:'l',dy:-0.6},{n:'Panipat, 1761',x:76.97,y:29.39,k:'b',dy:-0.9},{n:'Plassey, 1757',x:88.25,y:23.8,k:'b',dy:1.0}],
+rivals:[{n:'Durrani Empire',at:[63.0,32.6]},{n:'Maratha Confederacy',at:[76.4,21.0]},{n:'Hyderabad (Nizam)',at:[80.4,15.2]},{n:'Bengal under the EIC',at:[88.0,25.4]},{n:'Awadh',at:[81.6,27.0]},{n:'Mysore',at:[76.0,12.6]}],
+pl:[{n:'Delhi',x:77.21,y:28.65,k:'k',a:'l'},{n:'Karnal: Nadir Shah, 1739',x:76.99,y:29.69,k:'b',a:'l',dy:-0.6},{n:'Panipat, 1761',x:76.97,y:29.39,k:'b',dy:0.6},{n:'Plassey, 1757',x:88.25,y:23.8,k:'b',dy:1.0}],
 routes:[[[66.0,31.6],[71.0,32.8],[74.5,31.5],[76.9,29.7]]],
 shot:'Emperors change fast, like cards being dealt. Nadir Shah rides out of Delhi with the Peacock Throne and the Koh-i-Noor. The red on the map shrinks to a circle round Delhi while new colours fill the rest.',
 vo:'Within fifty years of Aurangzeb\'s death the emperor ruled little more than his own capital. The name lasted until 1857; the power did not.',
@@ -532,9 +547,9 @@ const world={id:'world',yr:'1483',ruler:'The world',title:'The world in 1483',vi
  beats:[],ppl:[],shot:'',ref:'[00:02]'};
 
 const prelude=[
-{id:'birth',yr:'1483',ruler:'Umar Shaikh Mirza',title:'A tiger is born in Andijan',view:[65.2,38.4,76.2,42.6],emp:['fergana'],elab:'FERGANA',elpos:[72.4,40.15],
+{id:'birth',yr:'1483',ruler:'Umar Shaikh Mirza',title:'A tiger is born in Andijan',view:[65.2,38.4,76.2,42.6],emp:['fergana'],elab:'FERGANA',elpos:[71.8,39.95],
  polities:['w_timurid','w_moghul','w_uzbek'],rivals:[],routes:[],
- pl:[{n:'Andijan: Babur born',x:72.34,y:40.78,k:'k',dy:-0.35},{n:'Akhsi',x:71.48,y:40.95,k:'c',a:'l'},{n:'Osh',x:72.8,y:40.53,k:'c',dy:0.35},{n:'Khujand',x:69.6,y:40.28,k:'c',a:'l'},{n:'Samarkand: uncle Ahmad',x:66.96,y:39.65,k:'k'},{n:'Tashkent',x:69.24,y:41.3,k:'c',a:'l'}],
+ pl:[{n:'Andijan: Babur born',x:72.34,y:40.78,k:'k',dy:-0.35},{n:'Akhsi',x:71.48,y:40.95,k:'c',a:'l'},{n:'Osh',x:72.8,y:40.53,k:'c',dy:-0.1},{n:'Khujand',x:69.6,y:40.28,k:'c',a:'l'},{n:'Samarkand: uncle Ahmad',x:66.96,y:39.65,k:'k'},{n:'Tashkent',x:69.24,y:41.3,k:'c',a:'l'}],
  shot:'Inside the fort of Andijan in winter. A midwife lifts the baby; outside, snow lies on the Fergana orchards. Two family trees grow out of the cradle, one reaching back to Timur, the other to Genghis Khan.',
  vo:'Babur was born on 14 February 1483. His father was a Timurid prince with a small kingdom; his mother was a Mongol princess of the line of Genghis Khan. Two of history\'s great conquering bloodlines met in one cradle.',
  ost:'Andijan, 14 February 1483 (6 Muharram 888)',
@@ -542,7 +557,7 @@ const prelude=[
  ppl:['Umar Shaikh Mirza','Qutlugh Nigar Khanum','Yunus Khan','Aisan Daulat Begum'],ref:'[00:03]'},
 {id:'timurids',yr:'1483–1494',ruler:'Umar Shaikh Mirza',title:'Timur\'s quarrelling heirs',view:[54,29.5,80,44.5],emp:['fergana'],elab:'FERGANA',elpos:[72.2,39.2],
  polities:['w_timurid','w_moghul','w_uzbek','w_aqq'],rivals:[],routes:[],
- pl:[{n:'Samarkand: Sultan Ahmad',x:66.96,y:39.65,k:'k',a:'l'},{n:'Bukhara',x:64.42,y:39.77,k:'c',a:'l',dy:-0.6},{n:'Hisar: Sultan Mahmud',x:68.55,y:38.53,k:'k'},{n:'Kabul: Ulugh Beg',x:69.17,y:34.53,k:'k'},{n:'Herat: Husayn Bayqara',x:62.2,y:34.35,k:'k',dy:1.0},{n:'Andijan',x:72.34,y:40.78,k:'c'}],
+ pl:[{n:'Samarkand: Sultan Ahmad',x:66.96,y:39.65,k:'k',a:'l'},{n:'Bukhara',x:64.42,y:39.77,k:'c',a:'l',dy:-1.0},{n:'Hisar: Sultan Mahmud',x:68.55,y:38.53,k:'k'},{n:'Kabul: Ulugh Beg',x:69.17,y:34.53,k:'k'},{n:'Herat: Husayn Bayqara',x:62.2,y:34.35,k:'k',dy:-0.7},{n:'Andijan',x:72.34,y:40.78,k:'c'}],
  shot:'A painted family tree of Timur unrolls across the map, and each branch lights up a city. Cut to Herat: poets and painters in a garden. Then the cold north, with Uzbek horsemen on the horizon.',
  vo:'Timur had conquered from Delhi to Anatolia, but eighty years after his death his empire was split among his descendants. Babur\'s father and uncles each held a piece, and spent their lives raiding one another.',
  ost:'One empire, many heirs',
@@ -556,10 +571,10 @@ const prelude=[
  ost:'Hindustan: rich and divided',
  beats:['Delhi: Bahlul Lodi, an Afghan, founder of the Lodi dynasty (r. 1451–1489)','Gujarat under Mahmud Begada; Malwa, Bengal and Sindh under their own sultans','Mewar and the Rajput clans hold the hills and deserts of Rajasthan','The Bahmani Sultanate rules the Deccan but is breaking up','Vijayanagara holds the far south','No single power is strong enough to stop an invader with guns'],
  ppl:['Bahlul Lodi','Mahmud Begada','Rana Raimal'],ref:'[00:06]'},
-{id:'akhsi',yr:'1494',ruler:'Babur',title:'The pigeon house falls',view:[65.2,38.4,76.2,42.6],emp:['fergana'],elab:'FERGANA',elpos:[72.4,40.15],
+{id:'akhsi',yr:'1494',ruler:'Babur',title:'The pigeon house falls',view:[65.2,38.4,76.2,42.6],emp:['fergana'],elab:'FERGANA',elpos:[71.8,39.95],
  polities:['w_timurid','w_moghul','w_uzbek'],rivals:[],
  routes:[[[67.1,39.7],[68.6,40.0],[69.6,40.3],[70.8,40.5]],[[69.3,41.2],[70.2,41.1],[71.3,41.0]]],
- pl:[{n:'Akhsi: father dies, June 1494',x:71.48,y:40.95,k:'b',a:'l',dy:-0.35},{n:'Andijan: Babur made ruler',x:72.34,y:40.78,k:'k',dy:0.35},{n:'Samarkand: uncle invades',x:66.96,y:39.65,k:'c'},{n:'Tashkent: uncle Mahmud Khan',x:69.24,y:41.3,k:'c',a:'l',dy:-0.3}],
+ pl:[{n:'Akhsi, June 1494',x:71.48,y:40.95,k:'b',a:'l',dy:0.4},{n:'Andijan: ruler at 11',x:72.34,y:40.78,k:'k',dy:-0.45},{n:'Samarkand: uncle invades',x:66.96,y:39.65,k:'c'},{n:'Tashkent: Mahmud Khan',x:69.24,y:41.3,k:'c',a:'l',dy:-0.7}],
  shot:'Dawn at Akhsi. Pigeons circle a wooden dovecote on the cliff edge, and the timbers crack. Cut to Andijan: an eleven-year-old on a cushion too big for him, with his grandmother standing behind.',
  vo:'In June 1494 Umar Shaikh was among his pigeons in a dovecote on the cliff edge of Akhsi fort when it collapsed into the ravine. Babur was eleven years old, and now he was a king.',
  ost:'"He flew, with his pigeons and their house, and became a falcon." (Baburnama)',
@@ -625,7 +640,7 @@ akbar2:[['akbar',84.8,30.6],['pratap',65.0,20.6]],
 akbar3:[['akbar',87.4,31.4],['abulfazl',71.2,28.4]],
 jahangir:[['jahangir',85.6,29.4],['nurjahan',85.6,19.2],['roe',68.8,21.8]],
 shahjahan:[['shahjahan',85.2,31.0],['mumtaz',66.8,21.4]],
-succession:[['aurangzeb',72.6,19.6],['dara',79.8,31.0]],
+succession:[['aurangzeb',72.6,19.6],['dara',75.8,31.4]],
 rebels:[['aurangzeb',90.2,30.6],['shivaji',69.6,18.8]],
 deccan:[['aurangzeb',88.0,17.0],['gobind',67.6,31.0]],
 decline:[['nadir',65.6,27.4]]
@@ -715,12 +730,12 @@ function baby(id,o){
    h heading, t text, view camera move, route [lon,lat] path, show existing scene places, side id into SIDE. */
 
 const CAST_ADD={
-akhsi:[['umarshaikh',70.3,42.0]],
-fergana:[['shaybani',62.6,40.9]],
-kabul:[['ibrahim',77.2,31.4]],
-khanwa:[['humayun',81.6,25.0]],
-succession:[['shahjahan',80.8,29.2]],
-summary:[['babur',62.5,37.6],['humayun',60.6,30.6],['akbar',61.6,23.0],['jahangir',64.4,15.8],['shahjahan',70.0,11.0],['aurangzeb',86.6,15.4]]
+akhsi:[['umarshaikh',67.6,42.2]],
+fergana:[['shaybani',64.6,38.9]],
+kabul:[['ibrahim',77.6,28.9]],
+khanwa:[['humayun',83.2,29.4]],
+succession:[['shahjahan',83.0,29.8]],
+summary:[['babur',62.5,37.6],['humayun',62.4,30.0],['akbar',61.6,23.0],['jahangir',64.4,15.8],['shahjahan',70.0,11.0],['aurangzeb',86.6,15.4]]
 };
 
 const STEPS={
@@ -757,10 +772,10 @@ india1483:[
 
 akhsi:[
  {on:'char:umarshaikh',h:'A fort above a ravine',t:"In the summer of 1494 Umar Shaikh was at Akhsi, a fort on the edge of a deep ravine above the Syr Darya. Two hostile armies were advancing on him. He spent the time as he liked best, among his pigeons."},
- {on:'place:Akhsi: father dies, June 1494',at:[71.48,40.95],h:'The dovecote falls',t:"On 8 June 1494 the bank beneath his dovecote gave way, and the king fell into the ravine with his birds and was killed. He was 39 by the lunar calendar. Babur, eleven years old, was in Andijan.",show:['Akhsi: father dies, June 1494'],side:'dovecote'},
- {on:'char:babur',h:'A king at eleven',t:"The news reached Andijan the next day. Babur rode for the citadel, and loyal nobles shut the gates and proclaimed him ruler. He was a boy in a small valley, with two uncles' armies already on the move.",show:['Andijan: Babur made ruler']},
+ {on:'place:Akhsi, June 1494',at:[71.48,40.95],h:'The dovecote falls',t:"On 8 June 1494 the bank beneath his dovecote gave way, and the king fell into the ravine with his birds and was killed. He was 39 by the lunar calendar. Babur, eleven years old, was in Andijan.",show:['Akhsi, June 1494'],side:'dovecote'},
+ {on:'char:babur',h:'A king at eleven',t:"The news reached Andijan the next day. Babur rode for the citadel, and loyal nobles shut the gates and proclaimed him ruler. He was a boy in a small valley, with two uncles' armies already on the move.",show:['Andijan: ruler at 11']},
  {on:'place:Samarkand: uncle invades',at:[66.96,39.65],h:'From the west',t:"From Samarkand, his uncle Sultan Ahmad Mirza marched up the valley to take Fergana for himself. Towns along the way opened their gates to him, and Babur's own nobles began to wonder which side to choose.",route:[[67.1,39.7],[68.6,40.0],[69.6,40.3],[70.8,40.5]],show:['Samarkand: uncle invades']},
- {on:'place:Tashkent: uncle Mahmud Khan',at:[69.24,41.3],h:'From the north',t:"From Tashkent, his Moghul uncle Sultan Mahmud Khan came down the north bank of the river and besieged Akhsi. Fergana was caught between two family armies.",route:[[69.3,41.2],[70.2,41.1],[71.3,41.0]],show:['Tashkent: uncle Mahmud Khan']},
+ {on:'place:Tashkent: Mahmud Khan',at:[69.24,41.3],h:'From the north',t:"From Tashkent, his Moghul uncle Sultan Mahmud Khan came down the north bank of the river and besieged Akhsi. Fergana was caught between two family armies.",route:[[69.3,41.2],[70.2,41.1],[71.3,41.0]],show:['Tashkent: Mahmud Khan']},
  {on:'char:aisan',h:'The grandmother holds firm',t:"Babur's grandmother Aisan Daulat Begum ran the council and kept the nobles loyal. Andijan held, the Samarkand army fell sick and turned back, and Sultan Ahmad died on the road home. The boy had survived his first test, and Samarkand now had a weak new ruler."}
 ],
 
@@ -769,7 +784,7 @@ fergana:[
  {on:'place:Samarkand',at:[66.96,39.65],h:'A hundred days',t:"He held Samarkand for about a hundred days. There was no plunder to share, his men drifted home, and while he lay ill his own nobles handed Andijan to his younger brother. He had lost both cities at once.",show:['Samarkand']},
  {on:'place:Andijan, born 1483',at:[72.34,40.78],h:'Homeless at fifteen',t:"For months he roamed the hills with a few hundred followers, too proud to beg and too poor to fight. He won Andijan back in 1499, but the real threat was now coming from the north.",show:['Andijan, born 1483']},
  {on:'char:shaybani',h:'Shaybani takes Samarkand',t:"In 1500 Muhammad Shaybani's Uzbeks took Samarkand. Babur crept back with about 240 men, scaled the walls at night and recaptured it. In April 1501 Shaybani crushed him at Sar-i-Pul and besieged the starving city. To get out, Babur had to leave his elder sister Khanzada with the Uzbek khan.",side:'khanzada'},
- {on:'place:Dikh-kat',at:[69.1,39.6],h:'A village in the hills',t:"In 1502 and 1503 Babur had no kingdom at all. He lodged with a headman in the mountain village of Dikh-kat, whose mother, aged 111, told stories of her relatives who had marched with Timur's army into India.",side:'oldwoman'},
+ {on:'place:Dikh-kat',at:[69.1,39.6],dy:0.6,h:'A village in the hills',t:"In 1502 and 1503 Babur had no kingdom at all. He lodged with a headman in the mountain village of Dikh-kat, whose mother, aged 111, told stories of her relatives who had marched with Timur's army into India.",side:'oldwoman'},
  {on:'place:Kabul, 1504',at:[69.17,34.53],h:'Over the Hindu Kush',t:"By 1504 Fergana was gone too. Babur took his mother, his followers and their families south over the Hindu Kush. In October 1504 Kabul surrendered to him without a real fight. At 21 he had a new kingdom, and it faced India.",route:[[67.1,39.4],[68.7,37.2],[69.1,34.8]],show:['Kabul, 1504']}
 ],
 
@@ -855,7 +870,7 @@ jahangir:[
  {on:'char:jahangir',h:'A golden chain',t:"Jahangir took the throne in Agra in late 1605. His first order, he wrote, was to hang a chain of justice with sixty bells from the fort down to the Yamuna, so anyone wronged could ring it and be heard by the emperor himself.",show:['Agra'],side:'chain'},
  {on:'place:Lahore: Guru Arjan, 1606',at:[74.35,31.55],h:'Rebellion and the Guru',t:"In April 1606 his son Khusrau rebelled and fled to the Punjab. Khusrau was caught, his followers impaled, and he was later partly blinded. Guru Arjan, the fifth Sikh Guru, who had blessed Khusrau, was arrested and tortured, and was executed on Jahangir's orders at Lahore in May 1606. Sikhs remember him as their first martyr Guru.",show:['Lahore: Guru Arjan, 1606']},
  {on:'char:nurjahan',h:'Light of the World',t:"In 1611 Jahangir married Mehr-un-Nisa, a widow of 34 from a Persian family, and named her Nur Jahan. She hunted, designed gardens and textiles, signed orders, and had coins struck in her name. Her father and brother became the most powerful men at court.",side:'nurjahan'},
- {on:'place:Udaipur: Mewar submits 1615',at:[73.7,24.58],h:'Mewar at last',t:"What Akbar never managed, Jahangir's son Prince Khurram achieved. In 1615 Rana Amar Singh, son of Maharana Pratap, made peace on generous terms. Khurram was the rising star, married to Nur Jahan's niece, Arjumand Banu.",show:['Udaipur: Mewar submits 1615']},
+ {on:'place:Udaipur, 1615',at:[73.7,24.58],h:'Mewar at last',t:"What Akbar never managed, Jahangir's son Prince Khurram achieved. In 1615 Rana Amar Singh, son of Maharana Pratap, made peace on generous terms. Khurram was the rising star, married to Nur Jahan's niece, Arjumand Banu.",show:['Udaipur, 1615']},
  {on:'char:roe',h:'An Englishman at court',t:"In January 1616 Sir Thomas Roe, ambassador of James I, was received by Jahangir at Ajmer. He stayed until 1619, seeking trading rights for the East India Company, and his journal describes a court of dazzling wealth, drinking and intrigue.",show:['Ajmer: Roe at court'],side:'roe'},
  {on:'place:Srinagar: Shalimar Bagh',at:[74.8,34.08],h:'Paradise in Kashmir',t:"Jahangir loved Kashmir and visited again and again. Around 1619 he laid out the Shalimar Bagh on Dal Lake. His painters, such as Mansur, recorded its flowers and birds with scientific precision, at his order.",show:['Srinagar: Shalimar Bagh','Kangra, 1620']},
  {on:'place:Kandahar lost, 1622',at:[65.71,31.61],h:'A son rebels',t:"In 1622 Shah Abbas of Persia took Kandahar. Ordered to retake it, Khurram rebelled instead and fought his father until 1626. In 1626 the general Mahabat Khan briefly seized the emperor himself. Jahangir, worn out by wine and opium, died in October 1627 on the road from Kashmir.",show:['Kandahar lost, 1622']}
@@ -904,7 +919,7 @@ deccan:[
 decline:[
  {on:'place:Delhi',at:[77.21,28.65],h:'Emperors like cards',t:"Aurangzeb's son Bahadur Shah I won the throne in 1707 but died in 1712. In the next seven years five more emperors were raised and removed by powerful nobles, chiefly the Sayyid brothers. In 1717 one of them, Farrukhsiyar, granted the East India Company duty-free trade in Bengal.",show:['Delhi']},
  {on:'place:Hyderabad',at:[78.47,17.38],h:'The governors go their own way',t:"Muhammad Shah, emperor from 1719, survived by letting go. In 1724 Nizam-ul-Mulk won the battle of Shakar Kheda and made the Deccan his own; his heirs ruled Hyderabad until 1948. Awadh and Bengal also became hereditary states, still sending the emperor polite letters and less money.",view:[64,12,94,32]},
- {on:'place:Pune: the Peshwas',at:[73.86,18.52],h:'The Marathas surge north',t:"Shahu, released in 1707, became Maratha king, and his Peshwas ran the state from Pune. In 1737 Baji Rao I raided to the outskirts of Delhi itself. Mughal power was draining away when a far deadlier enemy came through the passes."},
+ {on:'place:Pune: the Peshwas',at:[73.86,18.52],a:'l',h:'The Marathas surge north',t:"Shahu, released in 1707, became Maratha king, and his Peshwas ran the state from Pune. In 1737 Baji Rao I raided to the outskirts of Delhi itself. Mughal power was draining away when a far deadlier enemy came through the passes."},
  {on:'char:nadir',h:'Nadir Shah',t:"Nadir, a Turkmen soldier who had made himself Shah of Iran in 1736, took Kandahar in 1738 and then Kabul. Claiming the Mughals had sheltered his enemies, he crossed the Indus. The Mughal nobles could not agree on how to stop him.",view:[60,22,82,37],route:[[66.0,31.6],[69.2,34.5],[71.0,33.0],[74.5,31.5],[76.9,29.7]]},
  {on:'place:Karnal: Nadir Shah, 1739',at:[76.99,29.69],h:'Three hours at Karnal',t:"On 24 February 1739 Nadir destroyed the Mughal army at Karnal in a few hours. He entered Delhi in March. When rioters killed some of his soldiers, he ordered a massacre; estimates of the dead run from about 20,000 to 30,000. He left with the Peacock Throne and the Koh-i-Noor.",show:['Karnal: Nadir Shah, 1739'],side:'sack1739'},
  {on:'place:Plassey, 1757',at:[88.25,23.8],h:'A battle in a mango grove',t:"On 23 June 1757, at Plassey, Robert Clive's East India Company army defeated the Nawab of Bengal, Siraj-ud-Daula, helped by the treachery of the Nawab's commander Mir Jafar. After Buxar in 1764, the emperor Shah Alam II granted the Company Bengal's revenues in 1765.",view:[60,8,95,37],show:['Plassey, 1757']},
@@ -2134,7 +2149,7 @@ const RIVC={sur:'#e8553a',maratha1680:'#f0a030',maratha1760:'#f0a030'};
 const RIVN={sur:'Sur Empire',maratha1680:'Maratha kingdom of Shivaji',maratha1760:'Maratha Confederacy'};
 /* name written across the green land */
 const ELAB={fergana:'FERGANA',kabul:'KABUL',kabul22:'KABUL',e1760:'',summary:'MUGHAL EMPIRE'};
-const ELPOS={fergana:[72.3,39.5],kabul:[67.0,32.4],panipat:[74.6,30.0],khanwa:[73.4,31.6],sur:[69.8,32.0],akbar1:[73.2,28.6],akbar2:[70.8,29.4],akbar3:[81.5,22.6],jahangir:[81.5,21.3],shahjahan:[80.0,24.4],succession:[84.5,20.4],rebels:[80.0,23.2],deccan:[83.0,24.4],summary:[77.2,18.8]};
+const ELPOS={fergana:[72.3,39.5],kabul:[67.0,32.4],panipat:[74.6,30.0],khanwa:[73.4,31.6],sur:[69.8,32.0],akbar1:[73.2,28.6],akbar2:[72.6,28.0],akbar3:[81.5,22.6],jahangir:[81.5,21.3],shahjahan:[80.0,24.4],succession:[84.5,20.4],rebels:[80.0,23.2],deccan:[83.0,24.4],summary:[77.2,18.8]};
 
 /* ---------- parchment base map ---------- */
 $('landd').setAttribute('d',GEO.land);
@@ -2241,14 +2256,18 @@ function target(sc,st){
  const p=sc.pl.find(p=>p.n===key);
  if(p)return {kind:'place',key,p,at:[p.x,p.y],name:key};
  const at=st.at||[(sc.view[0]+sc.view[2])/2,(sc.view[1]+sc.view[3])/2];
- return {kind:'place',key,p:{n:key,x:at[0],y:at[1],k:st.k||'c',a:st.a},at,name:key}}
+ return {kind:'place',key,p:{n:key,x:at[0],y:at[1],k:st.k||'c',a:st.a,dy:st.dy},at,name:key}}
 const tkey=t=>t.kind+':'+t.key;
 
-let steps=[],done=0,narrate=false,narrT=null,idleT=null,onMap=new Set(),cardT=null;
+let turning=false,kbd=false,steps=[],done=0,narrate=false,narrT=null,idleT=null,onMap=new Set(),cardT=null;
 const seen=new Set(JSON.parse(localStorage.getItem('mughal-seen')||'[]'));
 function markSeen(id){seen.add(id);try{localStorage.setItem('mughal-seen',JSON.stringify([...seen]))}catch(e){}document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('done',seen.has(ALL[+d.dataset.i].id)))}
 
 /* the map layer for a chapter, before any step is opened */
+/* the visible map minus the zoom buttons, the year and the pill */
+function safeView(sc){const v=visView(sc),k=v[2]/(svg.clientWidth||1),ph=innerWidth<=900;return [v[0]+(ph?14:70)*k,v[1]+(ph?14:74)*k,v[2]-(ph?28:86)*k,v[3]-(ph?96:170)*k]}
+/* a gold seal stamped on the chapter's last card */
+function sealLast(){setTimeout(()=>{const f=document.querySelector('#folios .folio:last-child');if(f&&!f.querySelector('.stamp'))f.insertAdjacentHTML('beforeend','<span class="stamp shamsa" aria-hidden="true"></span>')},RM?0:900)}
 function baseLayer(sc){
  pops=[];
  const u=vb(sc.view)[2]/640,v=visView(sc);let s='';
@@ -2258,7 +2277,7 @@ function baseLayer(sc){
   const L=[[80.6,26.6,'1530: Babur','middle'],[80.6,21.8,'1605: Akbar','middle'],[78.2,13.6,'1707: Aurangzeb','middle'],[75.6,31.9,'1760: Delhi only','end']];
   s+=L.map(([a,b,tx,an],i)=>{const [x,y]=P(a,b);return `<g class="mk" style="animation-delay:${0.5+i*0.5}s">${label(x,y,tx,u*22,an,'font-weight="700"')}</g>`}).join('');
  }
- s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,v[0]+hw+6*u),v[0]+v[2]-hw-6*u);y=Math.min(Math.max(y,v[1]+24*u),v[1]+v[3]-8*u);
+ const sv=safeView(sc);s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,sv[0]+hw),sv[0]+sv[2]-hw);y=Math.min(Math.max(y,sv[1]+20*u),sv[1]+sv[3]);
   return `<g class="rv" style="pointer-events:none">${label(x,y,r.n.toUpperCase(),u*19,'middle','font-family="Montserrat,sans-serif" font-weight="800" fill-opacity=".85"').replace('fill="var(--ink)"','fill="#5e3a22"')}</g>`}).join('');
  let t=0.2;
  if(!steps.some(st=>st.route))sc.routes.forEach(r=>{s+=route(r,u,t,false);t+=1.3});
@@ -2297,7 +2316,9 @@ function paintDriver(){
   const spot=()=>setTimeout(()=>{if(ALL[cur]===sc)setSpot(D.x,D.y,D.r)},RM?0:500);
   if(out){const nx=cam[0]+(D.x-cx),ny=cam[1]+(D.y-cy);fly([nx,ny,cam[2],cam[3]],900,null,spot)}else spot()}
  hint(D.t);idle();
- if(narrate){clearTimeout(narrT);narrT=setTimeout(advance,done<steps.length?7000:9000);startProg(done<steps.length?7000:9000)}
+ turning=false;
+ if(kbd){const d=document.querySelector('#drv [data-drv]');(d||$('hint')).focus({preventScroll:true})}
+ if(narrate){clearTimeout(narrT);const ms=done?Math.min(26000,3500+String(steps[done-1].t).length*42):3500;narrT=setTimeout(advance,ms);startProg(ms)}
  }
 function hint(t){
  const h=$('hint'),sc=ALL[cur];h.hidden=false;h.classList.toggle('fin',!t&&cur>0);
@@ -2338,16 +2359,17 @@ function paintPanelSteps(newK){
  f.querySelectorAll('.folio').forEach((el,k)=>el.classList.toggle('dim',k<done-1));
  const pp=document.querySelectorAll('#pips i');pp.forEach((el,k)=>{el.classList.toggle('on',k<done);el.classList.toggle('now',k===done-1)});
  const sc=ALL[cur],nb=$('nextbox');
- if(done<steps.length){const t=target(sc,steps[done]);nb.innerHTML=`<button class="next" id="nextbtn"><span class="gl">✦</span><span>${done?'Next':'To begin'}, tap <b>${esc(t.name)}</b> on the map</span></button>`}
- else nb.innerHTML=ALL[cur+1]?`<button class="turn" id="turnbtn">Turn the page · ${esc(ALL[cur+1].title)} ›</button>`:`<button class="turn" id="turnbtn">Return to the beginning ›</button>`;
+ if(done<steps.length){const t=target(sc,steps[done]);nb.innerHTML=`<button class="next" id="nextbtn"><span class="gl">✦</span><span>${done?'Next':'To begin'}, tap <b>${esc(t.name)}</b> on the map <span class="ph">or here</span></span></button>`}
+ else nb.innerHTML=ALL[cur+1]?`<button class="turn" id="turnbtn"><span class="k">Turn the page ›</span><b>${esc(ALL[cur+1].title)}</b></button>`:`<button class="turn" id="turnbtn"><span class="k">The end</span><b>Return to the beginning</b></button>`;
  const nbtn=$('nextbtn')||$('turnbtn');if(nbtn)nbtn.onclick=()=>advance();
  if(newK!=null){const el=f.querySelector(`[data-k="${newK}"]`);if(el){const pn=$('panel');if(getComputedStyle(pn).overflowY==='auto')pn.scrollTo({top:el.offsetTop-80,behavior:RM?'auto':'smooth'})}}
  /* the newest line also shows over the map on phones */
- const cap=$('cap');if(done&&cur>0){const st=steps[done-1];cap.innerHTML=`<h4>${esc(st.h||'')}</h4>${esc(st.t)}`;if(newK!=null){cap.classList.remove('new');void cap.offsetWidth;cap.classList.add('new')}}else cap.innerHTML='';
+ const cap=$('cap');if(done&&cur>0){const st=steps[done-1];cap.innerHTML=`<h4>${esc(st.h||'')}</h4>${esc(st.t)}`;if(newK!=null&&innerWidth<=900){const r=$('stage').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-70,behavior:RM?'auto':'smooth'})}if(newK!=null){cap.classList.remove('new');void cap.offsetWidth;cap.classList.add('new')}}else cap.innerHTML='';
 }
 
 /* open the next step (or turn the page) */
 function advance(){
+ if(turning)return;
  hidePop();clearTimeout(narrT);
  if(cur===0){openScroll();return}
  if(done>=steps.length){if(cur<ALL.length-1)go(cur+1);else{setNarrate(false);go(1)}return}
@@ -2359,7 +2381,8 @@ function advance(){
  paintPanelSteps(k);
  yearTo(sc);
  const after=()=>{if(ALL[cur]===sc&&done===k+1)paintDriver()};
- const nv=nextView(sc);
+ const nv=done===steps.length?(Math.abs(vb(sc.view)[2]-cam[2])>4||Math.abs(vb(sc.view)[0]-cam[0])>4?sc.view:null):nextView(sc);
+ if(done===steps.length)sealLast();
  if(nv){fly(vb(nv),1300,null,()=>setTimeout(after,st.route?1400:500))}else setTimeout(after,st.route?2000:900);
  snap();
 }
@@ -2371,9 +2394,12 @@ function nextView(sc){
  const cv=vb(want);if(Math.abs(cv[0]-cam[0])+Math.abs(cv[1]-cam[1])+Math.abs(cv[2]-cam[2])<2)return null;
  return v?want:null}
 const inView=(x,y,w)=>x>w[0]&&x<w[0]+w[2]&&y>w[1]&&y<w[1]+w[3];
-function yearTo(sc){const ya=yearOf(sc),yb=+sc.yr.slice(-4);if(!(yb>ya))return;const y=Math.round(ya+(yb-ya)*done/steps.length);$('year').textContent=y;$('head').style.left=pc(y)+'%'}
+function yearTo(sc){const ya=yearOf(sc),yb=+sc.yr.slice(-4);let y=null;
+ const hi=Math.max(ya,yb||ya)+1;for(let k=done-1;k>=0&&y==null;k--){const m=(String(steps[k].t).match(/\b1[4-8]\d\d\b/g)||[]).map(Number).find(n=>n>=ya-1&&n<=hi);if(m)y=m}
+ if(y==null)y=yb>ya?Math.round(ya+(yb-ya)*done/steps.length):ya;
+ $('year').textContent=y;$('head').style.left=pc(Math.min(Y1,y))+'%'}
 /* step back */
-function retreat(){hidePop();
+function retreat(){if(turning)return;hidePop();
  if(cur===0)return;
  if(done===0){go(cur-1,false,cur>1);return}
  done--;rebuildSteps();paintPanelSteps(null);paintDriver();yearTo(ALL[cur]);
@@ -2465,7 +2491,9 @@ svg.addEventListener('click',e=>{if(moved>6)return;const r=stage.getBoundingClie
  if(e.target.id==='emp'&&cur>0){showPop({t:'emp',sc:ALL[cur]},x,y);return}
  if(e.target.id==='rival'&&ALL[cur].rival){showPop({t:'rival',k:ALL[cur].rival,sc:ALL[cur]},x,y);return}
  hidePop()});
-svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-drv]')){e.preventDefault();advance()}});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-drv]')){e.preventDefault();kbd=true;advance()}});
+addEventListener('pointerdown',()=>{kbd=false});
+$('chapcard').addEventListener('click',()=>$('chapcard').classList.remove('on'));
 $('hint').onclick=()=>advance();
 
 /* ---------- chapters ---------- */
@@ -2474,9 +2502,10 @@ setVB(cam);
 function setEmp(r,u){$('emp').setAttribute('d',dOf(r));$('emp').setAttribute('stroke-width',(u*2.6).toFixed(2))}
 function go(i,instant,atEnd,atStep){
  i=Math.max(0,Math.min(ALL.length-1,i));
- const sc=ALL[i],prev=cur>=0?ALL[cur]:null;cur=i;hidePop();hideSpot();clearTimeout(narrT);
+ const sc=ALL[i],prev=cur>=0?ALL[cur]:null;cur=i;hidePop();hideSpot();clearTimeout(narrT);turning=true;if(!$('scrollw').hidden&&i>0)closeScroll();
  steps=i===0?[{on:'char:babybabur',h:'',t:''}]:stepsOf(sc);done=0;onMap=new Set();
- const tv=vb(sc.view),u=tv[2]/640;
+ const wide=i===0&&svg.clientWidth<svg.clientHeight*1.1?[44,6,97,47.5]:sc.view;
+ const tv=vb(wide),u=vb(sc.view)[2]/640;
  try{history.replaceState(null,'','#'+sc.id)}catch(e){}
  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',+d.dataset.i===i));
  $('head').style.left=pc(yearOf(sc))+'%';
@@ -2503,16 +2532,16 @@ function go(i,instant,atEnd,atStep){
   $('rival').setAttribute('d',rd);$('rival').setAttribute('fill',RIVC[sc.rival]||'none');$('rival').setAttribute('fill-opacity',.78);$('rival').setAttribute('stroke',sc.rival?darken(RIVC[sc.rival],.7):'none');$('rival').setAttribute('stroke-width',u*2);$('rival').style.opacity=1;
   $('ghost').style.opacity=gk&&i?.9:0;
   $('elab').innerHTML=empLabel(sc,u);
-  const wv=sc.id==='world',vv=visView(sc);
-  $('plab').innerHTML=(sc.polities||[]).filter(k=>!(wv&&POL1483[k].s<.7)).map(k=>{const q=POL1483[k];let [x,y]=P(...q.at);const fs=u*(wv?19:30)*q.s,hw=q.n.length*fs*.36;x=Math.min(Math.max(x,vv[0]+hw+8*u),vv[0]+vv[2]-hw-8*u);y=Math.min(Math.max(y,vv[1]+fs*1.1),vv[1]+vv[3]-fs*1.2);return `<g class="rv">`+[[q.n,0,fs],[q.t,fs*.78,fs*.6]].filter(a=>a[0]).map(([w,dy,f])=>`<text x="${x.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="${f.toFixed(1)}" fill="#5a2e16" stroke="#fffaf0" stroke-width="${(f/6).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${esc(w)}</text>`).join('')+`</g>`}).join('');
-  if(i===0){pops=[];$('lay').innerHTML=castOf('world').map(([id,a,b])=>token(id,a,b,u,0.3,true)).join('');onMap.add('char:babybabur');hint(null);return}
+  const wv=sc.id==='world',vv=safeView(sc);
+  $('plab').innerHTML=(sc.polities||[]).filter(k=>!(wv&&POL1483[k].s<.7)).map(k=>{const q=POL1483[k];let [x,y]=P(...q.at);const fs=u*(wv?19:30)*q.s,hw=q.n.length*fs*.36;x=Math.min(Math.max(x,vv[0]+hw),vv[0]+vv[2]-hw);y=Math.min(Math.max(y,vv[1]+fs),vv[1]+vv[3]-fs*.8);return `<g class="rv">`+[[q.n,0,fs],[q.t,fs*.78,fs*.6]].filter(a=>a[0]).map(([w,dy,f])=>`<text x="${x.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="${f.toFixed(1)}" fill="#5a2e16" stroke="#fffaf0" stroke-width="${(f/6).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${esc(w)}</text>`).join('')+`</g>`}).join('');
+  if(i===0){pops=[];$('lay').innerHTML=castOf('world').map(([id,a,b])=>token(id,a,b,u,0.3,true)).join('');onMap.add('char:babybabur');hint(null);turning=false;return}
   const n=atEnd?steps.length:(atStep||0);
   $('lay').innerHTML=n?`<g class="still">${baseLayer(sc)}</g>`:baseLayer(sc);
   $('lay').querySelectorAll('[data-b]').forEach(a=>{const b=+a.dataset.b;setTimeout(()=>{try{a.beginElement()}catch(e){}},b*1000)});
   while(done<n)fastForward();
   paintPanelSteps(null);yearTo(sc);
   if(n){let v=null;for(let k=0;k<done;k++)if(steps[k].view)v=steps[k].view;if(v)fly(vb(v),800)}
-  setTimeout(()=>{if(ALL[cur]===sc)paintDriver()},instant||n?100:1300);
+  setTimeout(()=>{if(ALL[cur]===sc)paintDriver()},instant||n?100:500);
  });
  markSeen(sc.id);
  snap();

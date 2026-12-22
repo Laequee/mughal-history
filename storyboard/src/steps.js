@@ -3,12 +3,12 @@
    h heading, t text, view camera move, route [lon,lat] path, show existing scene places, side id into SIDE. */
 
 const CAST_ADD={
-akhsi:[['umarshaikh',70.3,42.0]],
-fergana:[['shaybani',62.6,40.9]],
-kabul:[['ibrahim',77.2,31.4]],
-khanwa:[['humayun',81.6,25.0]],
-succession:[['shahjahan',80.8,29.2]],
-summary:[['babur',62.5,37.6],['humayun',60.6,30.6],['akbar',61.6,23.0],['jahangir',64.4,15.8],['shahjahan',70.0,11.0],['aurangzeb',86.6,15.4]]
+akhsi:[['umarshaikh',67.6,42.2]],
+fergana:[['shaybani',64.6,38.9]],
+kabul:[['ibrahim',77.6,28.9]],
+khanwa:[['humayun',83.2,29.4]],
+succession:[['shahjahan',83.0,29.8]],
+summary:[['babur',62.5,37.6],['humayun',62.4,30.0],['akbar',61.6,23.0],['jahangir',64.4,15.8],['shahjahan',70.0,11.0],['aurangzeb',86.6,15.4]]
 };
 
 const STEPS={
@@ -45,10 +45,10 @@ india1483:[
 
 akhsi:[
  {on:'char:umarshaikh',h:'A fort above a ravine',t:"In the summer of 1494 Umar Shaikh was at Akhsi, a fort on the edge of a deep ravine above the Syr Darya. Two hostile armies were advancing on him. He spent the time as he liked best, among his pigeons."},
- {on:'place:Akhsi: father dies, June 1494',at:[71.48,40.95],h:'The dovecote falls',t:"On 8 June 1494 the bank beneath his dovecote gave way, and the king fell into the ravine with his birds and was killed. He was 39 by the lunar calendar. Babur, eleven years old, was in Andijan.",show:['Akhsi: father dies, June 1494'],side:'dovecote'},
- {on:'char:babur',h:'A king at eleven',t:"The news reached Andijan the next day. Babur rode for the citadel, and loyal nobles shut the gates and proclaimed him ruler. He was a boy in a small valley, with two uncles' armies already on the move.",show:['Andijan: Babur made ruler']},
+ {on:'place:Akhsi, June 1494',at:[71.48,40.95],h:'The dovecote falls',t:"On 8 June 1494 the bank beneath his dovecote gave way, and the king fell into the ravine with his birds and was killed. He was 39 by the lunar calendar. Babur, eleven years old, was in Andijan.",show:['Akhsi, June 1494'],side:'dovecote'},
+ {on:'char:babur',h:'A king at eleven',t:"The news reached Andijan the next day. Babur rode for the citadel, and loyal nobles shut the gates and proclaimed him ruler. He was a boy in a small valley, with two uncles' armies already on the move.",show:['Andijan: ruler at 11']},
  {on:'place:Samarkand: uncle invades',at:[66.96,39.65],h:'From the west',t:"From Samarkand, his uncle Sultan Ahmad Mirza marched up the valley to take Fergana for himself. Towns along the way opened their gates to him, and Babur's own nobles began to wonder which side to choose.",route:[[67.1,39.7],[68.6,40.0],[69.6,40.3],[70.8,40.5]],show:['Samarkand: uncle invades']},
- {on:'place:Tashkent: uncle Mahmud Khan',at:[69.24,41.3],h:'From the north',t:"From Tashkent, his Moghul uncle Sultan Mahmud Khan came down the north bank of the river and besieged Akhsi. Fergana was caught between two family armies.",route:[[69.3,41.2],[70.2,41.1],[71.3,41.0]],show:['Tashkent: uncle Mahmud Khan']},
+ {on:'place:Tashkent: Mahmud Khan',at:[69.24,41.3],h:'From the north',t:"From Tashkent, his Moghul uncle Sultan Mahmud Khan came down the north bank of the river and besieged Akhsi. Fergana was caught between two family armies.",route:[[69.3,41.2],[70.2,41.1],[71.3,41.0]],show:['Tashkent: Mahmud Khan']},
  {on:'char:aisan',h:'The grandmother holds firm',t:"Babur's grandmother Aisan Daulat Begum ran the council and kept the nobles loyal. Andijan held, the Samarkand army fell sick and turned back, and Sultan Ahmad died on the road home. The boy had survived his first test, and Samarkand now had a weak new ruler."}
 ],
 
@@ -57,7 +57,7 @@ fergana:[
  {on:'place:Samarkand',at:[66.96,39.65],h:'A hundred days',t:"He held Samarkand for about a hundred days. There was no plunder to share, his men drifted home, and while he lay ill his own nobles handed Andijan to his younger brother. He had lost both cities at once.",show:['Samarkand']},
  {on:'place:Andijan, born 1483',at:[72.34,40.78],h:'Homeless at fifteen',t:"For months he roamed the hills with a few hundred followers, too proud to beg and too poor to fight. He won Andijan back in 1499, but the real threat was now coming from the north.",show:['Andijan, born 1483']},
  {on:'char:shaybani',h:'Shaybani takes Samarkand',t:"In 1500 Muhammad Shaybani's Uzbeks took Samarkand. Babur crept back with about 240 men, scaled the walls at night and recaptured it. In April 1501 Shaybani crushed him at Sar-i-Pul and besieged the starving city. To get out, Babur had to leave his elder sister Khanzada with the Uzbek khan.",side:'khanzada'},
- {on:'place:Dikh-kat',at:[69.1,39.6],h:'A village in the hills',t:"In 1502 and 1503 Babur had no kingdom at all. He lodged with a headman in the mountain village of Dikh-kat, whose mother, aged 111, told stories of her relatives who had marched with Timur's army into India.",side:'oldwoman'},
+ {on:'place:Dikh-kat',at:[69.1,39.6],dy:0.6,h:'A village in the hills',t:"In 1502 and 1503 Babur had no kingdom at all. He lodged with a headman in the mountain village of Dikh-kat, whose mother, aged 111, told stories of her relatives who had marched with Timur's army into India.",side:'oldwoman'},
  {on:'place:Kabul, 1504',at:[69.17,34.53],h:'Over the Hindu Kush',t:"By 1504 Fergana was gone too. Babur took his mother, his followers and their families south over the Hindu Kush. In October 1504 Kabul surrendered to him without a real fight. At 21 he had a new kingdom, and it faced India.",route:[[67.1,39.4],[68.7,37.2],[69.1,34.8]],show:['Kabul, 1504']}
 ],
 
@@ -143,7 +143,7 @@ jahangir:[
  {on:'char:jahangir',h:'A golden chain',t:"Jahangir took the throne in Agra in late 1605. His first order, he wrote, was to hang a chain of justice with sixty bells from the fort down to the Yamuna, so anyone wronged could ring it and be heard by the emperor himself.",show:['Agra'],side:'chain'},
  {on:'place:Lahore: Guru Arjan, 1606',at:[74.35,31.55],h:'Rebellion and the Guru',t:"In April 1606 his son Khusrau rebelled and fled to the Punjab. Khusrau was caught, his followers impaled, and he was later partly blinded. Guru Arjan, the fifth Sikh Guru, who had blessed Khusrau, was arrested and tortured, and was executed on Jahangir's orders at Lahore in May 1606. Sikhs remember him as their first martyr Guru.",show:['Lahore: Guru Arjan, 1606']},
  {on:'char:nurjahan',h:'Light of the World',t:"In 1611 Jahangir married Mehr-un-Nisa, a widow of 34 from a Persian family, and named her Nur Jahan. She hunted, designed gardens and textiles, signed orders, and had coins struck in her name. Her father and brother became the most powerful men at court.",side:'nurjahan'},
- {on:'place:Udaipur: Mewar submits 1615',at:[73.7,24.58],h:'Mewar at last',t:"What Akbar never managed, Jahangir's son Prince Khurram achieved. In 1615 Rana Amar Singh, son of Maharana Pratap, made peace on generous terms. Khurram was the rising star, married to Nur Jahan's niece, Arjumand Banu.",show:['Udaipur: Mewar submits 1615']},
+ {on:'place:Udaipur, 1615',at:[73.7,24.58],h:'Mewar at last',t:"What Akbar never managed, Jahangir's son Prince Khurram achieved. In 1615 Rana Amar Singh, son of Maharana Pratap, made peace on generous terms. Khurram was the rising star, married to Nur Jahan's niece, Arjumand Banu.",show:['Udaipur, 1615']},
  {on:'char:roe',h:'An Englishman at court',t:"In January 1616 Sir Thomas Roe, ambassador of James I, was received by Jahangir at Ajmer. He stayed until 1619, seeking trading rights for the East India Company, and his journal describes a court of dazzling wealth, drinking and intrigue.",show:['Ajmer: Roe at court'],side:'roe'},
  {on:'place:Srinagar: Shalimar Bagh',at:[74.8,34.08],h:'Paradise in Kashmir',t:"Jahangir loved Kashmir and visited again and again. Around 1619 he laid out the Shalimar Bagh on Dal Lake. His painters, such as Mansur, recorded its flowers and birds with scientific precision, at his order.",show:['Srinagar: Shalimar Bagh','Kangra, 1620']},
  {on:'place:Kandahar lost, 1622',at:[65.71,31.61],h:'A son rebels',t:"In 1622 Shah Abbas of Persia took Kandahar. Ordered to retake it, Khurram rebelled instead and fought his father until 1626. In 1626 the general Mahabat Khan briefly seized the emperor himself. Jahangir, worn out by wine and opium, died in October 1627 on the road from Kashmir.",show:['Kandahar lost, 1622']}
@@ -192,7 +192,7 @@ deccan:[
 decline:[
  {on:'place:Delhi',at:[77.21,28.65],h:'Emperors like cards',t:"Aurangzeb's son Bahadur Shah I won the throne in 1707 but died in 1712. In the next seven years five more emperors were raised and removed by powerful nobles, chiefly the Sayyid brothers. In 1717 one of them, Farrukhsiyar, granted the East India Company duty-free trade in Bengal.",show:['Delhi']},
  {on:'place:Hyderabad',at:[78.47,17.38],h:'The governors go their own way',t:"Muhammad Shah, emperor from 1719, survived by letting go. In 1724 Nizam-ul-Mulk won the battle of Shakar Kheda and made the Deccan his own; his heirs ruled Hyderabad until 1948. Awadh and Bengal also became hereditary states, still sending the emperor polite letters and less money.",view:[64,12,94,32]},
- {on:'place:Pune: the Peshwas',at:[73.86,18.52],h:'The Marathas surge north',t:"Shahu, released in 1707, became Maratha king, and his Peshwas ran the state from Pune. In 1737 Baji Rao I raided to the outskirts of Delhi itself. Mughal power was draining away when a far deadlier enemy came through the passes."},
+ {on:'place:Pune: the Peshwas',at:[73.86,18.52],a:'l',h:'The Marathas surge north',t:"Shahu, released in 1707, became Maratha king, and his Peshwas ran the state from Pune. In 1737 Baji Rao I raided to the outskirts of Delhi itself. Mughal power was draining away when a far deadlier enemy came through the passes."},
  {on:'char:nadir',h:'Nadir Shah',t:"Nadir, a Turkmen soldier who had made himself Shah of Iran in 1736, took Kandahar in 1738 and then Kabul. Claiming the Mughals had sheltered his enemies, he crossed the Indus. The Mughal nobles could not agree on how to stop him.",view:[60,22,82,37],route:[[66.0,31.6],[69.2,34.5],[71.0,33.0],[74.5,31.5],[76.9,29.7]]},
  {on:'place:Karnal: Nadir Shah, 1739',at:[76.99,29.69],h:'Three hours at Karnal',t:"On 24 February 1739 Nadir destroyed the Mughal army at Karnal in a few hours. He entered Delhi in March. When rioters killed some of his soldiers, he ordered a massacre; estimates of the dead run from about 20,000 to 30,000. He left with the Peacock Throne and the Koh-i-Noor.",show:['Karnal: Nadir Shah, 1739'],side:'sack1739'},
  {on:'place:Plassey, 1757',at:[88.25,23.8],h:'A battle in a mango grove',t:"On 23 June 1757, at Plassey, Robert Clive's East India Company army defeated the Nawab of Bengal, Siraj-ud-Daula, helped by the treachery of the Nawab's commander Mir Jafar. After Buxar in 1764, the emperor Shah Alam II granted the Company Bengal's revenues in 1765.",view:[60,8,95,37],show:['Plassey, 1757']},

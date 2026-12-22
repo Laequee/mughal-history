@@ -45,7 +45,9 @@ svg.addEventListener('click',e=>{if(moved>6)return;const r=stage.getBoundingClie
  if(e.target.id==='emp'&&cur>0){showPop({t:'emp',sc:ALL[cur]},x,y);return}
  if(e.target.id==='rival'&&ALL[cur].rival){showPop({t:'rival',k:ALL[cur].rival,sc:ALL[cur]},x,y);return}
  hidePop()});
-svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-drv]')){e.preventDefault();advance()}});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-drv]')){e.preventDefault();kbd=true;advance()}});
+addEventListener('pointerdown',()=>{kbd=false});
+$('chapcard').addEventListener('click',()=>$('chapcard').classList.remove('on'));
 $('hint').onclick=()=>advance();
 
 /* ---------- chapters ---------- */
@@ -54,9 +56,10 @@ setVB(cam);
 function setEmp(r,u){$('emp').setAttribute('d',dOf(r));$('emp').setAttribute('stroke-width',(u*2.6).toFixed(2))}
 function go(i,instant,atEnd,atStep){
  i=Math.max(0,Math.min(ALL.length-1,i));
- const sc=ALL[i],prev=cur>=0?ALL[cur]:null;cur=i;hidePop();hideSpot();clearTimeout(narrT);
+ const sc=ALL[i],prev=cur>=0?ALL[cur]:null;cur=i;hidePop();hideSpot();clearTimeout(narrT);turning=true;if(!$('scrollw').hidden&&i>0)closeScroll();
  steps=i===0?[{on:'char:babybabur',h:'',t:''}]:stepsOf(sc);done=0;onMap=new Set();
- const tv=vb(sc.view),u=tv[2]/640;
+ const wide=i===0&&svg.clientWidth<svg.clientHeight*1.1?[44,6,97,47.5]:sc.view;
+ const tv=vb(wide),u=vb(sc.view)[2]/640;
  try{history.replaceState(null,'','#'+sc.id)}catch(e){}
  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',+d.dataset.i===i));
  $('head').style.left=pc(yearOf(sc))+'%';
@@ -83,16 +86,16 @@ function go(i,instant,atEnd,atStep){
   $('rival').setAttribute('d',rd);$('rival').setAttribute('fill',RIVC[sc.rival]||'none');$('rival').setAttribute('fill-opacity',.78);$('rival').setAttribute('stroke',sc.rival?darken(RIVC[sc.rival],.7):'none');$('rival').setAttribute('stroke-width',u*2);$('rival').style.opacity=1;
   $('ghost').style.opacity=gk&&i?.9:0;
   $('elab').innerHTML=empLabel(sc,u);
-  const wv=sc.id==='world',vv=visView(sc);
-  $('plab').innerHTML=(sc.polities||[]).filter(k=>!(wv&&POL1483[k].s<.7)).map(k=>{const q=POL1483[k];let [x,y]=P(...q.at);const fs=u*(wv?19:30)*q.s,hw=q.n.length*fs*.36;x=Math.min(Math.max(x,vv[0]+hw+8*u),vv[0]+vv[2]-hw-8*u);y=Math.min(Math.max(y,vv[1]+fs*1.1),vv[1]+vv[3]-fs*1.2);return `<g class="rv">`+[[q.n,0,fs],[q.t,fs*.78,fs*.6]].filter(a=>a[0]).map(([w,dy,f])=>`<text x="${x.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="${f.toFixed(1)}" fill="#5a2e16" stroke="#fffaf0" stroke-width="${(f/6).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${esc(w)}</text>`).join('')+`</g>`}).join('');
-  if(i===0){pops=[];$('lay').innerHTML=castOf('world').map(([id,a,b])=>token(id,a,b,u,0.3,true)).join('');onMap.add('char:babybabur');hint(null);return}
+  const wv=sc.id==='world',vv=safeView(sc);
+  $('plab').innerHTML=(sc.polities||[]).filter(k=>!(wv&&POL1483[k].s<.7)).map(k=>{const q=POL1483[k];let [x,y]=P(...q.at);const fs=u*(wv?19:30)*q.s,hw=q.n.length*fs*.36;x=Math.min(Math.max(x,vv[0]+hw),vv[0]+vv[2]-hw);y=Math.min(Math.max(y,vv[1]+fs),vv[1]+vv[3]-fs*.8);return `<g class="rv">`+[[q.n,0,fs],[q.t,fs*.78,fs*.6]].filter(a=>a[0]).map(([w,dy,f])=>`<text x="${x.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="${f.toFixed(1)}" fill="#5a2e16" stroke="#fffaf0" stroke-width="${(f/6).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${esc(w)}</text>`).join('')+`</g>`}).join('');
+  if(i===0){pops=[];$('lay').innerHTML=castOf('world').map(([id,a,b])=>token(id,a,b,u,0.3,true)).join('');onMap.add('char:babybabur');hint(null);turning=false;return}
   const n=atEnd?steps.length:(atStep||0);
   $('lay').innerHTML=n?`<g class="still">${baseLayer(sc)}</g>`:baseLayer(sc);
   $('lay').querySelectorAll('[data-b]').forEach(a=>{const b=+a.dataset.b;setTimeout(()=>{try{a.beginElement()}catch(e){}},b*1000)});
   while(done<n)fastForward();
   paintPanelSteps(null);yearTo(sc);
   if(n){let v=null;for(let k=0;k<done;k++)if(steps[k].view)v=steps[k].view;if(v)fly(vb(v),800)}
-  setTimeout(()=>{if(ALL[cur]===sc)paintDriver()},instant||n?100:1300);
+  setTimeout(()=>{if(ALL[cur]===sc)paintDriver()},instant||n?100:500);
  });
  markSeen(sc.id);
  snap();

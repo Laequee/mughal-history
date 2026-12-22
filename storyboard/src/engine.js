@@ -32,14 +32,18 @@ function target(sc,st){
  const p=sc.pl.find(p=>p.n===key);
  if(p)return {kind:'place',key,p,at:[p.x,p.y],name:key};
  const at=st.at||[(sc.view[0]+sc.view[2])/2,(sc.view[1]+sc.view[3])/2];
- return {kind:'place',key,p:{n:key,x:at[0],y:at[1],k:st.k||'c',a:st.a},at,name:key}}
+ return {kind:'place',key,p:{n:key,x:at[0],y:at[1],k:st.k||'c',a:st.a,dy:st.dy},at,name:key}}
 const tkey=t=>t.kind+':'+t.key;
 
-let steps=[],done=0,narrate=false,narrT=null,idleT=null,onMap=new Set(),cardT=null;
+let turning=false,kbd=false,steps=[],done=0,narrate=false,narrT=null,idleT=null,onMap=new Set(),cardT=null;
 const seen=new Set(JSON.parse(localStorage.getItem('mughal-seen')||'[]'));
 function markSeen(id){seen.add(id);try{localStorage.setItem('mughal-seen',JSON.stringify([...seen]))}catch(e){}document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('done',seen.has(ALL[+d.dataset.i].id)))}
 
 /* the map layer for a chapter, before any step is opened */
+/* the visible map minus the zoom buttons, the year and the pill */
+function safeView(sc){const v=visView(sc),k=v[2]/(svg.clientWidth||1),ph=innerWidth<=900;return [v[0]+(ph?14:70)*k,v[1]+(ph?14:74)*k,v[2]-(ph?28:86)*k,v[3]-(ph?96:170)*k]}
+/* a gold seal stamped on the chapter's last card */
+function sealLast(){setTimeout(()=>{const f=document.querySelector('#folios .folio:last-child');if(f&&!f.querySelector('.stamp'))f.insertAdjacentHTML('beforeend','<span class="stamp shamsa" aria-hidden="true"></span>')},RM?0:900)}
 function baseLayer(sc){
  pops=[];
  const u=vb(sc.view)[2]/640,v=visView(sc);let s='';
@@ -49,7 +53,7 @@ function baseLayer(sc){
   const L=[[80.6,26.6,'1530: Babur','middle'],[80.6,21.8,'1605: Akbar','middle'],[78.2,13.6,'1707: Aurangzeb','middle'],[75.6,31.9,'1760: Delhi only','end']];
   s+=L.map(([a,b,tx,an],i)=>{const [x,y]=P(a,b);return `<g class="mk" style="animation-delay:${0.5+i*0.5}s">${label(x,y,tx,u*22,an,'font-weight="700"')}</g>`}).join('');
  }
- s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,v[0]+hw+6*u),v[0]+v[2]-hw-6*u);y=Math.min(Math.max(y,v[1]+24*u),v[1]+v[3]-8*u);
+ const sv=safeView(sc);s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,sv[0]+hw),sv[0]+sv[2]-hw);y=Math.min(Math.max(y,sv[1]+20*u),sv[1]+sv[3]);
   return `<g class="rv" style="pointer-events:none">${label(x,y,r.n.toUpperCase(),u*19,'middle','font-family="Montserrat,sans-serif" font-weight="800" fill-opacity=".85"').replace('fill="var(--ink)"','fill="#5e3a22"')}</g>`}).join('');
  let t=0.2;
  if(!steps.some(st=>st.route))sc.routes.forEach(r=>{s+=route(r,u,t,false);t+=1.3});
@@ -88,7 +92,9 @@ function paintDriver(){
   const spot=()=>setTimeout(()=>{if(ALL[cur]===sc)setSpot(D.x,D.y,D.r)},RM?0:500);
   if(out){const nx=cam[0]+(D.x-cx),ny=cam[1]+(D.y-cy);fly([nx,ny,cam[2],cam[3]],900,null,spot)}else spot()}
  hint(D.t);idle();
- if(narrate){clearTimeout(narrT);narrT=setTimeout(advance,done<steps.length?7000:9000);startProg(done<steps.length?7000:9000)}
+ turning=false;
+ if(kbd){const d=document.querySelector('#drv [data-drv]');(d||$('hint')).focus({preventScroll:true})}
+ if(narrate){clearTimeout(narrT);const ms=done?Math.min(26000,3500+String(steps[done-1].t).length*42):3500;narrT=setTimeout(advance,ms);startProg(ms)}
  }
 function hint(t){
  const h=$('hint'),sc=ALL[cur];h.hidden=false;h.classList.toggle('fin',!t&&cur>0);
@@ -129,16 +135,17 @@ function paintPanelSteps(newK){
  f.querySelectorAll('.folio').forEach((el,k)=>el.classList.toggle('dim',k<done-1));
  const pp=document.querySelectorAll('#pips i');pp.forEach((el,k)=>{el.classList.toggle('on',k<done);el.classList.toggle('now',k===done-1)});
  const sc=ALL[cur],nb=$('nextbox');
- if(done<steps.length){const t=target(sc,steps[done]);nb.innerHTML=`<button class="next" id="nextbtn"><span class="gl">✦</span><span>${done?'Next':'To begin'}, tap <b>${esc(t.name)}</b> on the map</span></button>`}
- else nb.innerHTML=ALL[cur+1]?`<button class="turn" id="turnbtn">Turn the page · ${esc(ALL[cur+1].title)} ›</button>`:`<button class="turn" id="turnbtn">Return to the beginning ›</button>`;
+ if(done<steps.length){const t=target(sc,steps[done]);nb.innerHTML=`<button class="next" id="nextbtn"><span class="gl">✦</span><span>${done?'Next':'To begin'}, tap <b>${esc(t.name)}</b> on the map <span class="ph">or here</span></span></button>`}
+ else nb.innerHTML=ALL[cur+1]?`<button class="turn" id="turnbtn"><span class="k">Turn the page ›</span><b>${esc(ALL[cur+1].title)}</b></button>`:`<button class="turn" id="turnbtn"><span class="k">The end</span><b>Return to the beginning</b></button>`;
  const nbtn=$('nextbtn')||$('turnbtn');if(nbtn)nbtn.onclick=()=>advance();
  if(newK!=null){const el=f.querySelector(`[data-k="${newK}"]`);if(el){const pn=$('panel');if(getComputedStyle(pn).overflowY==='auto')pn.scrollTo({top:el.offsetTop-80,behavior:RM?'auto':'smooth'})}}
  /* the newest line also shows over the map on phones */
- const cap=$('cap');if(done&&cur>0){const st=steps[done-1];cap.innerHTML=`<h4>${esc(st.h||'')}</h4>${esc(st.t)}`;if(newK!=null){cap.classList.remove('new');void cap.offsetWidth;cap.classList.add('new')}}else cap.innerHTML='';
+ const cap=$('cap');if(done&&cur>0){const st=steps[done-1];cap.innerHTML=`<h4>${esc(st.h||'')}</h4>${esc(st.t)}`;if(newK!=null&&innerWidth<=900){const r=$('stage').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-70,behavior:RM?'auto':'smooth'})}if(newK!=null){cap.classList.remove('new');void cap.offsetWidth;cap.classList.add('new')}}else cap.innerHTML='';
 }
 
 /* open the next step (or turn the page) */
 function advance(){
+ if(turning)return;
  hidePop();clearTimeout(narrT);
  if(cur===0){openScroll();return}
  if(done>=steps.length){if(cur<ALL.length-1)go(cur+1);else{setNarrate(false);go(1)}return}
@@ -150,7 +157,8 @@ function advance(){
  paintPanelSteps(k);
  yearTo(sc);
  const after=()=>{if(ALL[cur]===sc&&done===k+1)paintDriver()};
- const nv=nextView(sc);
+ const nv=done===steps.length?(Math.abs(vb(sc.view)[2]-cam[2])>4||Math.abs(vb(sc.view)[0]-cam[0])>4?sc.view:null):nextView(sc);
+ if(done===steps.length)sealLast();
  if(nv){fly(vb(nv),1300,null,()=>setTimeout(after,st.route?1400:500))}else setTimeout(after,st.route?2000:900);
  snap();
 }
@@ -162,9 +170,12 @@ function nextView(sc){
  const cv=vb(want);if(Math.abs(cv[0]-cam[0])+Math.abs(cv[1]-cam[1])+Math.abs(cv[2]-cam[2])<2)return null;
  return v?want:null}
 const inView=(x,y,w)=>x>w[0]&&x<w[0]+w[2]&&y>w[1]&&y<w[1]+w[3];
-function yearTo(sc){const ya=yearOf(sc),yb=+sc.yr.slice(-4);if(!(yb>ya))return;const y=Math.round(ya+(yb-ya)*done/steps.length);$('year').textContent=y;$('head').style.left=pc(y)+'%'}
+function yearTo(sc){const ya=yearOf(sc),yb=+sc.yr.slice(-4);let y=null;
+ const hi=Math.max(ya,yb||ya)+1;for(let k=done-1;k>=0&&y==null;k--){const m=(String(steps[k].t).match(/\b1[4-8]\d\d\b/g)||[]).map(Number).find(n=>n>=ya-1&&n<=hi);if(m)y=m}
+ if(y==null)y=yb>ya?Math.round(ya+(yb-ya)*done/steps.length):ya;
+ $('year').textContent=y;$('head').style.left=pc(Math.min(Y1,y))+'%'}
 /* step back */
-function retreat(){hidePop();
+function retreat(){if(turning)return;hidePop();
  if(cur===0)return;
  if(done===0){go(cur-1,false,cur>1);return}
  done--;rebuildSteps();paintPanelSteps(null);paintDriver();yearTo(ALL[cur]);

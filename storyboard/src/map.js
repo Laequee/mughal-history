@@ -21,7 +21,7 @@ const RIVC={sur:'#e8553a',maratha1680:'#f0a030',maratha1760:'#f0a030'};
 const RIVN={sur:'Sur Empire',maratha1680:'Maratha kingdom of Shivaji',maratha1760:'Maratha Confederacy'};
 /* name written across the green land */
 const ELAB={fergana:'FERGANA',kabul:'KABUL',kabul22:'KABUL',e1760:'',summary:'MUGHAL EMPIRE'};
-const ELPOS={fergana:[72.3,39.5],kabul:[67.0,32.4],panipat:[74.6,30.0],khanwa:[73.4,31.6],sur:[69.8,32.0],akbar1:[73.2,28.6],akbar2:[70.8,29.4],akbar3:[81.5,22.6],jahangir:[81.5,21.3],shahjahan:[80.0,24.4],succession:[84.5,20.4],rebels:[80.0,23.2],deccan:[83.0,24.4],summary:[77.2,18.8]};
+const ELPOS={fergana:[72.3,39.5],kabul:[67.0,32.4],panipat:[74.6,30.0],khanwa:[73.4,31.6],sur:[69.8,32.0],akbar1:[73.2,28.6],akbar2:[72.6,28.0],akbar3:[81.5,22.6],jahangir:[81.5,21.3],shahjahan:[80.0,24.4],succession:[84.5,20.4],rebels:[80.0,23.2],deccan:[83.0,24.4],summary:[77.2,18.8]};
 
 /* ---------- parchment base map ---------- */
 $('landd').setAttribute('d',GEO.land);

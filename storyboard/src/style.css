@@ -56,9 +56,9 @@ main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);min-h
 @keyframes breathe{50%{box-shadow:0 0 0 7px rgba(236,209,137,.25),0 8px 20px rgba(40,20,5,.45)}}
 
 /* ----- chapter title card over the map ----- */
-.chapcard{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);z-index:4;pointer-events:none;opacity:0;transition:opacity .7s,transform .7s;text-align:center;min-width:min(440px,86%);
+.chapcard{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);z-index:4;pointer-events:none;cursor:pointer;opacity:0;transition:opacity .7s,transform .7s;text-align:center;min-width:min(440px,86%);
  padding:22px 40px 20px;background:radial-gradient(ellipse at center,#fbf3df,#efdfb8);border:2px solid var(--goldd);border-radius:6px;box-shadow:0 0 0 5px var(--ivory),0 0 0 7px var(--gold),0 0 0 11px var(--crimson),0 0 0 13px var(--gold),0 18px 40px rgba(0,0,0,.55)}
-.chapcard.on{opacity:1;transform:translate(-50%,0)}
+.chapcard.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .chapcard .cn{font:700 14px/1 var(--cap);letter-spacing:.3em;color:var(--goldd);text-transform:uppercase}
 .chapcard h2{font:700 clamp(24px,3vw,36px)/1.1 var(--cap);color:var(--crimson);margin:10px 0 8px}
 .chapcard .cy{font:italic 20px/1 var(--serif);color:var(--mute)}
@@ -100,7 +100,7 @@ main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);min-h
 .folio .fn{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--crimson);color:var(--gold2);font:700 14px/1 var(--cap);box-shadow:0 0 0 2px var(--gold)}
 .folio h4{font:700 19px/1.2 var(--cap);color:var(--crimson)}
 .folio p{margin:0;font-size:18px;line-height:1.55}
-.folio.dim{opacity:.72}
+.folio.dim{opacity:.86}
 .folio.dim:hover{opacity:1}
 .mini{margin:10px 0 8px;padding:0;border:0;background:none;display:block;width:100%;text-align:left;cursor:zoom-in;font:inherit;letter-spacing:0}
 .mini .fr{display:block;padding:6px;background:linear-gradient(135deg,#e9cf83,#b88a2c 45%,#f1d892 55%,#a67a22);box-shadow:0 0 0 1px var(--goldd),0 4px 10px rgba(60,30,5,.3)}
@@ -111,6 +111,13 @@ main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);min-h
 .sidebtn:hover{background:var(--lapis2)}
 .turn{display:block;margin:18px auto 6px;background:var(--crimson);color:#fbe9c0;border-color:var(--gold2);font-size:17px;padding:0 24px;min-height:50px;box-shadow:0 0 0 3px var(--gold)}
 .turn:hover{background:var(--crimson2)}
+.turn .k{display:block;font:700 13px/1 var(--cap);letter-spacing:.2em;color:#f3d68e;text-transform:uppercase;margin-bottom:5px}
+.turn b{display:block;font:italic 600 19px/1.2 var(--serif);letter-spacing:0}
+.turn{padding:10px 26px;max-width:100%}
+.next .ph{display:none}
+.folio .stamp{position:absolute;right:-10px;bottom:-12px;width:64px;height:64px;animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 3px 4px rgba(60,30,5,.45))}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-40deg)}to{opacity:1;transform:none}}
+.stage{border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42'%3E%3Crect width='42' height='42' fill='%2314275E'/%3E%3Crect x='1' y='1' width='40' height='40' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cpath d='M0 21Q10.5 11 21 21T42 21' fill='none' stroke='%23E6C35C' stroke-width='1.6'/%3E%3Ccircle cx='21' cy='21' r='2.2' fill='%23D2382B'/%3E%3C/svg%3E") 14 round}
 .next{margin:14px 0 4px;padding:10px 12px;border:1px dashed var(--goldd);border-radius:6px;background:rgba(255,248,226,.7);font-size:17px;display:flex;gap:10px;align-items:center;cursor:pointer;width:100%;text-align:left;font-family:var(--serif);letter-spacing:0;font-weight:400;min-height:52px}
 .next b{color:var(--crimson)}
 .next .gl{font-size:22px;color:var(--gold);animation:tw 1.6s ease-in-out infinite}
@@ -224,12 +231,20 @@ svg .drvin{opacity:0;animation:fade .6s ease .2s forwards}
  .ctl button{padding:0 12px}
  #play{min-width:0}
  main{display:block}
- .stage{height:62vh;min-height:340px;margin:8px}
+ .stage{height:58vh;min-height:330px;margin:8px}
  .panel{overflow:visible;margin:8px}
  .zoom{display:none}
  footer{overflow-x:auto}
  .track{width:860px}
- .cap{display:block;position:absolute;left:8px;right:8px;top:8px;z-index:3;max-height:38%;overflow:auto;background:rgba(251,246,233,.96);border:1.5px solid var(--gold);box-shadow:0 0 0 3px var(--crimson),0 6px 16px rgba(0,0,0,.4);padding:10px 12px;font-size:16px;line-height:1.45}
+ .next .ph{display:inline}
+ header{flex-wrap:nowrap;padding:6px 10px;gap:8px}
+ header .shamsa.sm{display:none}
+ header h1{font-size:17px}
+ .ctl{gap:5px}
+ .ctl button{min-height:40px;padding:0 9px;font-size:13px;white-space:nowrap}
+ .stage{border-width:7px}
+ footer{position:static}
+ .cap{display:block;position:relative;margin:0 8px;z-index:3;background:rgba(251,246,233,.96);border:1.5px solid var(--gold);box-shadow:0 0 0 3px var(--crimson),0 6px 16px rgba(0,0,0,.4);padding:10px 12px;font-size:16px;line-height:1.45}
  .cap:empty{display:none}
  .cap h4{font:700 16px/1.2 var(--cap);color:var(--crimson);margin-bottom:3px}
  .cap.new{animation:unfold .9s cubic-bezier(.3,.7,.2,1) both}

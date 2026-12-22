@@ -48,9 +48,9 @@ const world={id:'world',yr:'1483',ruler:'The world',title:'The world in 1483',vi
  beats:[],ppl:[],shot:'',ref:'[00:02]'};
 
 const prelude=[
-{id:'birth',yr:'1483',ruler:'Umar Shaikh Mirza',title:'A tiger is born in Andijan',view:[65.2,38.4,76.2,42.6],emp:['fergana'],elab:'FERGANA',elpos:[72.4,40.15],
+{id:'birth',yr:'1483',ruler:'Umar Shaikh Mirza',title:'A tiger is born in Andijan',view:[65.2,38.4,76.2,42.6],emp:['fergana'],elab:'FERGANA',elpos:[71.8,39.95],
  polities:['w_timurid','w_moghul','w_uzbek'],rivals:[],routes:[],
- pl:[{n:'Andijan: Babur born',x:72.34,y:40.78,k:'k',dy:-0.35},{n:'Akhsi',x:71.48,y:40.95,k:'c',a:'l'},{n:'Osh',x:72.8,y:40.53,k:'c',dy:0.35},{n:'Khujand',x:69.6,y:40.28,k:'c',a:'l'},{n:'Samarkand: uncle Ahmad',x:66.96,y:39.65,k:'k'},{n:'Tashkent',x:69.24,y:41.3,k:'c',a:'l'}],
+ pl:[{n:'Andijan: Babur born',x:72.34,y:40.78,k:'k',dy:-0.35},{n:'Akhsi',x:71.48,y:40.95,k:'c',a:'l'},{n:'Osh',x:72.8,y:40.53,k:'c',dy:-0.1},{n:'Khujand',x:69.6,y:40.28,k:'c',a:'l'},{n:'Samarkand: uncle Ahmad',x:66.96,y:39.65,k:'k'},{n:'Tashkent',x:69.24,y:41.3,k:'c',a:'l'}],
  shot:'Inside the fort of Andijan in winter. A midwife lifts the baby; outside, snow lies on the Fergana orchards. Two family trees grow out of the cradle, one reaching back to Timur, the other to Genghis Khan.',
  vo:'Babur was born on 14 February 1483. His father was a Timurid prince with a small kingdom; his mother was a Mongol princess of the line of Genghis Khan. Two of history\'s great conquering bloodlines met in one cradle.',
  ost:'Andijan, 14 February 1483 (6 Muharram 888)',
@@ -58,7 +58,7 @@ const prelude=[
  ppl:['Umar Shaikh Mirza','Qutlugh Nigar Khanum','Yunus Khan','Aisan Daulat Begum'],ref:'[00:03]'},
 {id:'timurids',yr:'1483–1494',ruler:'Umar Shaikh Mirza',title:'Timur\'s quarrelling heirs',view:[54,29.5,80,44.5],emp:['fergana'],elab:'FERGANA',elpos:[72.2,39.2],
  polities:['w_timurid','w_moghul','w_uzbek','w_aqq'],rivals:[],routes:[],
- pl:[{n:'Samarkand: Sultan Ahmad',x:66.96,y:39.65,k:'k',a:'l'},{n:'Bukhara',x:64.42,y:39.77,k:'c',a:'l',dy:-0.6},{n:'Hisar: Sultan Mahmud',x:68.55,y:38.53,k:'k'},{n:'Kabul: Ulugh Beg',x:69.17,y:34.53,k:'k'},{n:'Herat: Husayn Bayqara',x:62.2,y:34.35,k:'k',dy:1.0},{n:'Andijan',x:72.34,y:40.78,k:'c'}],
+ pl:[{n:'Samarkand: Sultan Ahmad',x:66.96,y:39.65,k:'k',a:'l'},{n:'Bukhara',x:64.42,y:39.77,k:'c',a:'l',dy:-1.0},{n:'Hisar: Sultan Mahmud',x:68.55,y:38.53,k:'k'},{n:'Kabul: Ulugh Beg',x:69.17,y:34.53,k:'k'},{n:'Herat: Husayn Bayqara',x:62.2,y:34.35,k:'k',dy:-0.7},{n:'Andijan',x:72.34,y:40.78,k:'c'}],
  shot:'A painted family tree of Timur unrolls across the map, and each branch lights up a city. Cut to Herat: poets and painters in a garden. Then the cold north, with Uzbek horsemen on the horizon.',
  vo:'Timur had conquered from Delhi to Anatolia, but eighty years after his death his empire was split among his descendants. Babur\'s father and uncles each held a piece, and spent their lives raiding one another.',
  ost:'One empire, many heirs',
@@ -72,10 +72,10 @@ const prelude=[
  ost:'Hindustan: rich and divided',
  beats:['Delhi: Bahlul Lodi, an Afghan, founder of the Lodi dynasty (r. 1451–1489)','Gujarat under Mahmud Begada; Malwa, Bengal and Sindh under their own sultans','Mewar and the Rajput clans hold the hills and deserts of Rajasthan','The Bahmani Sultanate rules the Deccan but is breaking up','Vijayanagara holds the far south','No single power is strong enough to stop an invader with guns'],
  ppl:['Bahlul Lodi','Mahmud Begada','Rana Raimal'],ref:'[00:06]'},
-{id:'akhsi',yr:'1494',ruler:'Babur',title:'The pigeon house falls',view:[65.2,38.4,76.2,42.6],emp:['fergana'],elab:'FERGANA',elpos:[72.4,40.15],
+{id:'akhsi',yr:'1494',ruler:'Babur',title:'The pigeon house falls',view:[65.2,38.4,76.2,42.6],emp:['fergana'],elab:'FERGANA',elpos:[71.8,39.95],
  polities:['w_timurid','w_moghul','w_uzbek'],rivals:[],
  routes:[[[67.1,39.7],[68.6,40.0],[69.6,40.3],[70.8,40.5]],[[69.3,41.2],[70.2,41.1],[71.3,41.0]]],
- pl:[{n:'Akhsi: father dies, June 1494',x:71.48,y:40.95,k:'b',a:'l',dy:-0.35},{n:'Andijan: Babur made ruler',x:72.34,y:40.78,k:'k',dy:0.35},{n:'Samarkand: uncle invades',x:66.96,y:39.65,k:'c'},{n:'Tashkent: uncle Mahmud Khan',x:69.24,y:41.3,k:'c',a:'l',dy:-0.3}],
+ pl:[{n:'Akhsi, June 1494',x:71.48,y:40.95,k:'b',a:'l',dy:0.4},{n:'Andijan: ruler at 11',x:72.34,y:40.78,k:'k',dy:-0.45},{n:'Samarkand: uncle invades',x:66.96,y:39.65,k:'c'},{n:'Tashkent: Mahmud Khan',x:69.24,y:41.3,k:'c',a:'l',dy:-0.7}],
  shot:'Dawn at Akhsi. Pigeons circle a wooden dovecote on the cliff edge, and the timbers crack. Cut to Andijan: an eleven-year-old on a cushion too big for him, with his grandmother standing behind.',
  vo:'In June 1494 Umar Shaikh was among his pigeons in a dovecote on the cliff edge of Akhsi fort when it collapsed into the ravine. Babur was eleven years old, and now he was a king.',
  ost:'"He flew, with his pigeons and their house, and became a falcon." (Baburnama)',

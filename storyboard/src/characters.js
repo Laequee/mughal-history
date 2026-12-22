@@ -48,7 +48,7 @@ akbar2:[['akbar',84.8,30.6],['pratap',65.0,20.6]],
 akbar3:[['akbar',87.4,31.4],['abulfazl',71.2,28.4]],
 jahangir:[['jahangir',85.6,29.4],['nurjahan',85.6,19.2],['roe',68.8,21.8]],
 shahjahan:[['shahjahan',85.2,31.0],['mumtaz',66.8,21.4]],
-succession:[['aurangzeb',72.6,19.6],['dara',79.8,31.0]],
+succession:[['aurangzeb',72.6,19.6],['dara',75.8,31.4]],
 rebels:[['aurangzeb',90.2,30.6],['shivaji',69.6,18.8]],
 deccan:[['aurangzeb',88.0,17.0],['gobind',67.6,31.0]],
 decline:[['nadir',65.6,27.4]]
