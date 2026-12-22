@@ -1,0 +1,1139 @@
+[
+ {
+  "file": "martellus-world-map.jpg",
+  "title": "World map by Henricus Martellus, Florence",
+  "artist": "Henricus Martellus",
+  "date": "c. 1489-92",
+  "source": "Insularium Illustratum (manuscript)",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Martellus_world_map.jpg",
+  "w": 900,
+  "h": 623,
+  "scenes": [
+   "world"
+  ],
+  "chars": [],
+  "caption": "The world as Europeans imagined it around Babur's birth: no Americas yet, and India still a hazy peninsula."
+ },
+ {
+  "file": "princes-house-of-timur.jpg",
+  "title": "Princes of the House of Timur: Mughal rulers and princes feasting in a garden pavilion",
+  "artist": "Abd al-Samad (attrib.)",
+  "date": "c. 1550-55",
+  "source": "British Museum 1913,0208,0.1",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Princes_of_the_House_of_Timur.jpg",
+  "w": 853,
+  "h": 900,
+  "scenes": [
+   "timurids",
+   "world"
+  ],
+  "chars": [
+   "babur",
+   "humayun"
+  ],
+  "caption": "The earliest known Mughal painting shows Timur's descendants, Babur and Humayun among them, gathered as one great family."
+ },
+ {
+  "file": "gur-e-amir.jpg",
+  "title": "Gur-e Amir, the mausoleum of Timur in Samarkand",
+  "artist": "Willard84 (photo)",
+  "date": "photo 2016",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:ShrineofAmirTimur.jpg",
+  "w": 900,
+  "h": 600,
+  "scenes": [
+   "timurids",
+   "birth",
+   "fergana"
+  ],
+  "chars": [],
+  "caption": "Timur's ribbed blue dome in Samarkand: the ancestor Babur measured himself against all his life."
+ },
+ {
+  "file": "umar-shaikh.jpg",
+  "title": "Umar Shaikh Mirza, Babur's father (detail)",
+  "artist": "Abd al-Samad (attrib.)",
+  "date": "c. 1550-55",
+  "source": "Princes of the House of Timur, British Museum 1913,0208,0.1",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Umar_Shayk_Mirza_II,_in_The_Princes_of_the_House_of_Timur,_1550-1555_(British_Museum,_1913,0208,0.1).jpg",
+  "w": 533,
+  "h": 900,
+  "scenes": [
+   "birth",
+   "akhsi"
+  ],
+  "chars": [
+   "umarshaikh"
+  ],
+  "caption": "Umar Shaikh Mirza, ruler of Fergana and Babur's father, as later imagined by the Mughal court."
+ },
+ {
+  "file": "babur-andijan-gate.jpg",
+  "title": "Young Babur and his retainers approach the Mirza's Gate of Andijan fort, 1494",
+  "date": "1598",
+  "source": "Baburnama of 1598, National Museum, New Delhi",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Babur_with_his_retainers_getting_near_the_Mirza%E2%80%99s_Gate_of_the_Andijan_Fort_(1493-94)._Baburnama_of_1598_(Babur_detail).jpg",
+  "w": 707,
+  "h": 900,
+  "scenes": [
+   "birth",
+   "akhsi"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "Andijan, Babur's birthplace and capital of Fergana, where the boy-king rushed to secure the fort in 1494."
+ },
+ {
+  "file": "babur-enthroned-1494.jpg",
+  "title": "The accession of Babur in 1494",
+  "date": "c. 1590-93",
+  "source": "Baburnama, British Library Or. 3714",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:1494-Babur_enthroned.png",
+  "w": 525,
+  "h": 900,
+  "scenes": [
+   "akhsi"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "At just eleven, Babur takes his father's throne after Umar Shaikh's fatal fall from a dovecote at Akhsi."
+ },
+ {
+  "file": "babur-grandmother.jpg",
+  "title": "Babur seeks the advice of his grandmother Aisan Daulat Begum",
+  "artist": "Sanvalah (probably)",
+  "date": "c. 1590",
+  "source": "Baburnama, formerly British Library; Read Mughal Album",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Babur_Seeks_His_Grandmothers_Advice.jpg",
+  "w": 580,
+  "h": 900,
+  "scenes": [
+   "akhsi",
+   "fergana"
+  ],
+  "chars": [
+   "babur",
+   "aisan"
+  ],
+  "caption": "Babur's grandmother Aisan Daulat was his shrewdest adviser: he wrote that few women matched her judgement."
+ },
+ {
+  "file": "babur-samarkand-1497.jpg",
+  "title": "Babur rides into Samarkand, 1497",
+  "date": "c. 1590",
+  "source": "Baburnama, British Library Or. 3714",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Babur_rides_into_Samarkand_(1497).jpg",
+  "w": 543,
+  "h": 900,
+  "scenes": [
+   "fergana"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "Aged fourteen, Babur rides into Timur's Samarkand, a prize he would win and lose three times."
+ },
+ {
+  "file": "babur-akhsi-defence.jpg",
+  "title": "Babur attempts to defend Akhsi",
+  "date": "c. 1589",
+  "source": "First illustrated Baburnama",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Babur_attempts_to_defend_Akhsi._First_illustrated_Baburnama,_1589.jpg",
+  "w": 587,
+  "h": 900,
+  "scenes": [
+   "fergana",
+   "akhsi"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "Hemmed in at Akhsi, the fortress where his father died, Babur fought on as his Fergana slipped away."
+ },
+ {
+  "file": "babur-shaybani-combat.jpg",
+  "title": "Babur (on horseback) in combat with Shaybani Khan (on foot)",
+  "artist": "Haydar Kashmiri",
+  "date": "c. 1589",
+  "source": "First illustrated Baburnama",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Hand_combat_between_Shaibaq_Khan_(on_foot)_and_Babur_(on_horse)_in_May_1509._Artist_Haydar_Kashmiri,_Mughal_period._First_Baburnama,_circa_1589.jpg",
+  "w": 667,
+  "h": 900,
+  "scenes": [
+   "fergana",
+   "timurids"
+  ],
+  "chars": [
+   "babur",
+   "shaybani"
+  ],
+  "caption": "A Mughal painter imagines Babur face to face with Shaybani Khan, the Uzbek who drove him from Samarkand."
+ },
+ {
+  "file": "shaybani-khan.jpg",
+  "title": "Portrait of Muhammad Shaybani Khan",
+  "artist": "Bihzad (attrib.)",
+  "date": "c. 1507",
+  "source": "Academy of Arts of Uzbekistan",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Muhammad_Shaybani.jpg",
+  "w": 766,
+  "h": 900,
+  "scenes": [
+   "timurids",
+   "fergana"
+  ],
+  "chars": [
+   "shaybani"
+  ],
+  "caption": "Muhammad Shaybani Khan, the Uzbek conqueror who swept away the Timurid princes, Babur included."
+ },
+ {
+  "file": "husayn-bayqara.jpg",
+  "title": "Sultan Husayn Mirza Bayqara of Herat, aged about 50",
+  "artist": "After Bihzad",
+  "date": "c. 1500-25 (copy of an original of c. 1490)",
+  "source": "Harvard Art Museums",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sultan_Husayn_Mirza_Bayqara_at_the_age_of_about_50_years._1500%E2%80%9325_copy_from_Behz%C4%81d%27s_original_of_about_1490.jpg",
+  "w": 561,
+  "h": 900,
+  "scenes": [
+   "timurids"
+  ],
+  "chars": [
+   "husayn"
+  ],
+  "caption": "Husayn Bayqara, the elder Timurid whose Herat glittered with poets and painters, drawn after the master Bihzad."
+ },
+ {
+  "file": "babur-herat-1506.jpg",
+  "title": "Babur visits the royal ladies at Husayn Bayqara's college in Herat, 1506",
+  "artist": "Khizr Chela",
+  "date": "c. 1590",
+  "source": "Baburnama, British Library Or. 3714",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Babur_visiting_the_Begums_at_Herat_in_Sultan_Husain_Baiqara_Mirza%E2%80%99s_college_at_his_mausoleum_(1506)_(Khizr_Chela).jpg",
+  "w": 548,
+  "h": 900,
+  "scenes": [
+   "timurids",
+   "kabul"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "In 1506 Babur toured dazzling Herat just as Husayn Bayqara died, weeks before the Uzbeks took it."
+ },
+ {
+  "file": "babur-kabul-1504.jpg",
+  "title": "Babur at the capture of Kabul in 1504",
+  "date": "c. 1586-90",
+  "source": "Akbarnama, Freer Gallery of Art F1945.27",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Babur_at_the_Capture_of_Kabul_in_910_H_(A.D._1504)_from_an_Akbarnama.jpg",
+  "w": 584,
+  "h": 900,
+  "scenes": [
+   "kabul"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "Kabul, taken in 1504, gave the landless prince a kingdom and a base for the next twenty years."
+ },
+ {
+  "file": "babur-garden-of-fidelity.jpg",
+  "title": "Babur supervises the laying out of the Garden of Fidelity (Bagh-i Wafa)",
+  "artist": "Bishandas and Nanha",
+  "date": "c. 1590",
+  "source": "Baburnama, Victoria and Albert Museum",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Babur_supervising_the_laying_out_of_the_Garden_of_Fidelity-right-large.jpg",
+  "w": 601,
+  "h": 900,
+  "scenes": [
+   "kabul"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "Babur loved gardens: here he directs the planting of his Bagh-i Wafa, with its orange trees and running water."
+ },
+ {
+  "file": "humayun-birth-celebration.jpg",
+  "title": "Babur celebrates the birth of Humayun in the Chahar Bagh of Kabul, 1508",
+  "artist": "Sur Gujarati",
+  "date": "c. 1590-93",
+  "source": "Baburnama, British Library Or. 3714",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:1508-Babur_celebrates_the_birth_of_Humayun_in_the_Chahar_Bagh_of_Kabul.jpg",
+  "w": 527,
+  "h": 900,
+  "scenes": [
+   "kabul"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "In 1508 Kabul feasted in a garden to celebrate the birth of Babur's heir, Humayun."
+ },
+ {
+  "file": "babur-portrait.jpg",
+  "title": "Portrait of Babur (detail from Babur and Humayun with courtiers)",
+  "date": "c. 1640-50",
+  "source": "Late Shah Jahan Album",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Humayun_and_Babur_(Late_Shah_Jahan_Album)_Babur_detail.jpg",
+  "w": 578,
+  "h": 900,
+  "scenes": [
+   "kabul",
+   "panipat",
+   "summary"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "Babur, founder of the Mughal dynasty, as his great-great-grandson's painters pictured him."
+ },
+ {
+  "file": "panipat-1526.jpg",
+  "title": "The First Battle of Panipat, 20 April 1526",
+  "date": "c. 1598",
+  "source": "Baburnama of 1598",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Panipat.jpg",
+  "w": 546,
+  "h": 900,
+  "scenes": [
+   "panipat"
+  ],
+  "chars": [
+   "babur"
+  ],
+  "caption": "At Panipat Babur's guns and flanking cavalry broke Sultan Ibrahim Lodi's much larger army in a single morning."
+ },
+ {
+  "file": "ibrahim-lodi.jpg",
+  "title": "Sultan Ibrahim Lodi at the Battle of Panipat (detail)",
+  "date": "c. 1590",
+  "source": "Baburnama",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Ibrahim_Lodi_at_the_Battle_of_Panipat_(1526).jpg",
+  "w": 522,
+  "h": 738,
+  "scenes": [
+   "panipat",
+   "india1483"
+  ],
+  "chars": [
+   "ibrahim"
+  ],
+  "caption": "Ibrahim Lodi, last sultan of Delhi, who died fighting at Panipat."
+ },
+ {
+  "file": "khanwa-1527.jpg",
+  "title": "Babur's army fights Rana Sanga at Khanwa, 1527, with bombards and field guns",
+  "date": "c. 1590",
+  "source": "Baburnama, British Library Or. 3714",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Babur%E2%80%99s_army_in_battle_against_the_army_of_Rana_Sanga_at.jpg",
+  "w": 538,
+  "h": 900,
+  "scenes": [
+   "khanwa"
+  ],
+  "chars": [
+   "babur",
+   "sanga"
+  ],
+  "caption": "At Khanwa in 1527 Babur's cannon and matchlocks held off the Rajput confederacy led by Rana Sanga of Mewar."
+ },
+ {
+  "file": "babur-names-humayun.jpg",
+  "title": "Babur makes Humayun his successor, 1530",
+  "artist": "La'l (attrib.)",
+  "date": "1602-03",
+  "source": "Akbarnama, British Library",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Lal_(attr.)_Babur_makes_Humayun_his_successor_in_1530._Akbarnama,_1602-3,_f._53r,_British_Library,_London.jpg",
+  "w": 470,
+  "h": 900,
+  "scenes": [
+   "humayun"
+  ],
+  "chars": [
+   "babur",
+   "humayun"
+  ],
+  "caption": "Dying in 1530, Babur names Humayun as his heir."
+ },
+ {
+  "file": "humayun-portrait.jpg",
+  "title": "Humayun seated in a landscape",
+  "artist": "Payag",
+  "date": "c. 1650",
+  "source": "Late Shah Jahan Album",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Humayun_Seated_in_a_Landscape,_from_the_Late_Shah_Jahan_Album,_c.1650_(wc,_ink_%26_gold_on_paper)_Payag.jpg",
+  "w": 626,
+  "h": 900,
+  "scenes": [
+   "humayun"
+  ],
+  "chars": [
+   "humayun"
+  ],
+  "caption": "Humayun, the second emperor, who lost India to Sher Shah and won it back fifteen years later."
+ },
+ {
+  "file": "humayun-tahmasp.jpg",
+  "title": "Shah Tahmasp of Persia greets the exiled Humayun",
+  "artist": "Sanvala (attrib.)",
+  "date": "c. 1602-03",
+  "source": "Akbarnama",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Shah_Tahmasp_and_Humayun.jpeg",
+  "w": 540,
+  "h": 900,
+  "scenes": [
+   "humayun"
+  ],
+  "chars": [
+   "humayun"
+  ],
+  "caption": "Homeless after 1540, Humayun found refuge at the Persian court of Shah Tahmasp, who lent him troops."
+ },
+ {
+  "file": "sher-shah.jpg",
+  "title": "Sher Shah Suri",
+  "date": "c. 1570-90",
+  "source": "Tarikh-i Khandan-i Timuriya, Khuda Bakhsh Library, Patna",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Sher_Shah_Suri_(cropped).jpg",
+  "w": 651,
+  "h": 900,
+  "scenes": [
+   "sur",
+   "humayun"
+  ],
+  "chars": [
+   "shersha"
+  ],
+  "caption": "Sher Shah Suri, the Afghan who drove out Humayun and in five years reformed roads, revenue and coinage."
+ },
+ {
+  "file": "sher-shah-rupee.jpg",
+  "title": "Silver rupiya of Sher Shah Suri",
+  "artist": "Drnsreedhar1959 (photo)",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Silver_rupee_coin_of_Sher_Shah_Suri.jpg",
+  "w": 500,
+  "h": 237,
+  "scenes": [
+   "sur"
+  ],
+  "chars": [],
+  "caption": "Sher Shah's standard silver rupiya, ancestor of the rupee still used today."
+ },
+ {
+  "file": "sher-shah-tomb.jpg",
+  "title": "Tomb of Sher Shah Suri, Sasaram",
+  "artist": "Nandanupadhyay (photo)",
+  "date": "photo 2012",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sher_Shah_Suri_Tomb.jpg",
+  "w": 900,
+  "h": 600,
+  "scenes": [
+   "sur"
+  ],
+  "chars": [],
+  "caption": "Sher Shah's tomb rises from an artificial lake at Sasaram, his home town in Bihar."
+ },
+ {
+  "file": "humayun-tomb.jpg",
+  "title": "Humayun's Tomb, Delhi",
+  "artist": "kuldip das (photo)",
+  "date": "photo 2017",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Humayun%27s_Tomb_from_the_southeast_side.jpg",
+  "w": 900,
+  "h": 600,
+  "scenes": [
+   "akbar1",
+   "humayun"
+  ],
+  "chars": [],
+  "caption": "Humayun's garden tomb in Delhi, completed around 1570, set the pattern that led to the Taj Mahal."
+ },
+ {
+  "file": "hemu-captured.jpg",
+  "title": "Hemu is captured after the Second Battle of Panipat, 1556",
+  "artist": "Shankar",
+  "date": "c. 1603",
+  "source": "Akbarnama, Chester Beatty Library In 03.18",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Hemu_gefangen._CBL_In_3.18.png",
+  "w": 499,
+  "h": 900,
+  "scenes": [
+   "akbar1"
+  ],
+  "chars": [
+   "hemu"
+  ],
+  "caption": "Struck in the eye by an arrow, Hemu was captured on his elephant and Akbar's cause was saved at Panipat."
+ },
+ {
+  "file": "bairam-khan.jpg",
+  "title": "Bairam Khan in 1556 (detail)",
+  "date": "c. 1589",
+  "source": "Akbarnama",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Bairam_Khan_in_1556.jpg",
+  "w": 457,
+  "h": 900,
+  "scenes": [
+   "akbar1"
+  ],
+  "chars": [
+   "bairam"
+  ],
+  "caption": "Bairam Khan, regent for the teenage Akbar, who steered the empire through its shaky first years."
+ },
+ {
+  "file": "akbar-portrait.jpg",
+  "title": "Akbar with a lion and a calf",
+  "artist": "Govardhan",
+  "date": "c. 1630",
+  "source": "Shah Jahan Album, Metropolitan Museum of Art 55.121.10.22",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Govardhan._Akbar_With_Lion_and_Calf_ca._1630,_Metmuseum.jpg",
+  "w": 598,
+  "h": 900,
+  "scenes": [
+   "akbar2",
+   "akbar3"
+  ],
+  "chars": [
+   "akbar"
+  ],
+  "caption": "Akbar between a lion and a calf, a symbol of the peace of his reign, painted after his death."
+ },
+ {
+  "file": "akbar-hawai.jpg",
+  "title": "Akbar rides the rampaging elephant Hawa'i across a bridge of boats",
+  "artist": "Basawan (composition)",
+  "date": "c. 1590-95",
+  "source": "Akbarnama, Victoria and Albert Museum IS.2:22-1896",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Akbar_domptant_l%27%C3%A9l%C3%A9phant_Hawai.jpg",
+  "w": 560,
+  "h": 900,
+  "scenes": [
+   "akbar1",
+   "akbar2"
+  ],
+  "chars": [
+   "akbar"
+  ],
+  "caption": "Nineteen-year-old Akbar rides the maddened elephant Hawa'i as the bridge of boats collapses beneath it."
+ },
+ {
+  "file": "chittor-siege.jpg",
+  "title": "Akbar shoots Jaimal at the siege of Chittor, 1568",
+  "date": "c. 1590-95",
+  "source": "Akbarnama, Victoria and Albert Museum",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Akbar_shoots_Jaimal_at_the_siege_of_Chitor.jpg",
+  "w": 602,
+  "h": 900,
+  "scenes": [
+   "akbar2"
+  ],
+  "chars": [
+   "akbar"
+  ],
+  "caption": "At Chittor in 1568 Akbar himself shot the Rajput commander Jaimal, and the fortress fell."
+ },
+ {
+  "file": "haldighati.jpg",
+  "title": "The Battle of Haldighati, 1576",
+  "artist": "Chokha",
+  "date": "1822",
+  "source": "Rajasthani painting, Devgarh",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Chokha,_Battle_of_Haldighati,_painted_1822.jpg",
+  "w": 900,
+  "h": 601,
+  "scenes": [
+   "akbar2"
+  ],
+  "chars": [
+   "pratap"
+  ],
+  "caption": "A Rajput painter's view of Haldighati, where Maharana Pratap of Mewar fought Akbar's army in 1576."
+ },
+ {
+  "file": "fatehpur-construction.jpg",
+  "title": "Akbar inspects the building of Fatehpur Sikri",
+  "artist": "Balchand",
+  "date": "c. 1603-05",
+  "source": "Akbarnama, Chester Beatty Library",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Balchand._Akbar_inspecting_construction_for_his_new_capital_Fatehpur_Sikri,_Akbarnama,_1603-5,_Chester_Beatty_Library.jpg",
+  "w": 533,
+  "h": 900,
+  "scenes": [
+   "akbar2"
+  ],
+  "chars": [
+   "akbar"
+  ],
+  "caption": "Akbar watches masons raise his new red-sandstone capital, Fatehpur Sikri."
+ },
+ {
+  "file": "buland-darwaza.jpg",
+  "title": "Buland Darwaza, Fatehpur Sikri",
+  "artist": "Marcin Białek (photo)",
+  "date": "photo 2010",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg",
+  "w": 900,
+  "h": 777,
+  "scenes": [
+   "akbar2",
+   "akbar3"
+  ],
+  "chars": [],
+  "caption": "The 54-metre Buland Darwaza, Akbar's 'Lofty Gate', celebrated his conquest of Gujarat."
+ },
+ {
+  "file": "ibadat-khana.jpg",
+  "title": "Akbar holds a religious debate in the Ibadat Khana, with two Jesuit priests",
+  "artist": "Narsingh",
+  "date": "c. 1600-03",
+  "source": "Akbarnama, Chester Beatty Library In 03.263b",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Akbar_and_the_Jesuits._Miniature_from_Akbarnama_by_Narsingh_(CBL_In_03.263b).jpg",
+  "w": 528,
+  "h": 900,
+  "scenes": [
+   "akbar2"
+  ],
+  "chars": [
+   "akbar"
+  ],
+  "caption": "In his House of Worship Akbar heard Muslim scholars, Hindus, Jains, Zoroastrians and Jesuits argue: the root of 'peace with all'."
+ },
+ {
+  "file": "akbar-surat.jpg",
+  "title": "Akbar's triumphal entry into Surat, 1573",
+  "artist": "Farrukh Beg",
+  "date": "c. 1590-95",
+  "source": "Akbarnama, Victoria and Albert Museum",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Farrukh_Beg._Akbar%27s_Triumphal_Entry_into_Surat._Akbarnama,_1590-95,_Victoria_and_Albert_Museum,_London.jpg",
+  "w": 565,
+  "h": 900,
+  "scenes": [
+   "akbar3"
+  ],
+  "chars": [
+   "akbar"
+  ],
+  "caption": "Gujarat's conquest gave Akbar Surat, the port that linked his empire to the sea and to Mecca."
+ },
+ {
+  "file": "abul-fazl-akbarnama.jpg",
+  "title": "Abu'l Fazl presents the Akbarnama to Akbar",
+  "artist": "Govardhan",
+  "date": "c. 1603-05",
+  "source": "Akbarnama",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:AbulFazlPresentingAkbarnama.jpg",
+  "w": 525,
+  "h": 900,
+  "scenes": [
+   "akbar3"
+  ],
+  "chars": [
+   "abulfazl",
+   "akbar"
+  ],
+  "caption": "Abu'l Fazl, Akbar's friend and chronicler, hands over the Akbarnama, the official history of the reign."
+ },
+ {
+  "file": "jahangir-portrait.jpg",
+  "title": "Emperor Jahangir",
+  "artist": "Abu'l Hasan",
+  "date": "c. 1617",
+  "source": "Wikimedia Commons (via Bonhams)",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Jahangircrop.jpeg",
+  "w": 673,
+  "h": 900,
+  "scenes": [
+   "jahangir"
+  ],
+  "chars": [
+   "jahangir"
+  ],
+  "caption": "Jahangir, Akbar's son, connoisseur of painting and nature, who ruled from 1605 to 1627."
+ },
+ {
+  "file": "jahangir-sufi-shaikh.jpg",
+  "title": "Jahangir preferring a Sufi shaikh to kings",
+  "artist": "Bichitr",
+  "date": "c. 1615-18",
+  "source": "St. Petersburg Album, Freer Gallery of Art",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Bichitr_-_Jahangir_Preferring_a_Sufi_Shaikh_to_Kings,_from_the_St._Petersburg_album_-_Google_Art_Project.jpg",
+  "w": 618,
+  "h": 900,
+  "scenes": [
+   "jahangir"
+  ],
+  "chars": [
+   "jahangir"
+  ],
+  "caption": "Enthroned on an hourglass, Jahangir hands a book to a Sufi, ignoring an Ottoman sultan and England's James I below."
+ },
+ {
+  "file": "jahangir-weighs-khurram.jpg",
+  "title": "Jahangir weighs Prince Khurram against gold and silver",
+  "artist": "Manohar (attrib.)",
+  "date": "c. 1615",
+  "source": "Jahangirnama, British Museum",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Manohar._Emperor_Jahangir_Weighs_Prince_Khurram._Page_from_Tuzuk-i_Jahangiri._1610-1615,_British_Museum,_London.jpg",
+  "w": 626,
+  "h": 900,
+  "scenes": [
+   "jahangir"
+  ],
+  "chars": [
+   "jahangir",
+   "shahjahan"
+  ],
+  "caption": "On his birthday Prince Khurram, the future Shah Jahan, is weighed against gold, which is then given away to the poor."
+ },
+ {
+  "file": "jahangir-roe.jpg",
+  "title": "Jahangir invests a courtier with a robe of honour, watched by Sir Thomas Roe",
+  "date": "c. 1616",
+  "source": "British Museum",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Jahangir_investing_a_courtier_with_a_robe_of_honour_watched_by_Sir_Thomas_Roe,_English_ambassador_to_the_court_of_Jahangir_at_Agra_from_1615-18,_and_others.jpg",
+  "w": 549,
+  "h": 859,
+  "scenes": [
+   "jahangir"
+  ],
+  "chars": [
+   "jahangir",
+   "roe"
+  ],
+  "caption": "A Mughal painter caught the English ambassador Sir Thomas Roe in the crowd at Jahangir's court."
+ },
+ {
+  "file": "thomas-roe.jpg",
+  "title": "Sir Thomas Roe",
+  "artist": "Michiel Jansz. van Mierevelt",
+  "date": "17th century",
+  "source": "National Portrait Gallery, London",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Sir_Thomas_Roe_by_Michiel_Jansz._van_Miereveldt.jpg",
+  "w": 737,
+  "h": 900,
+  "scenes": [
+   "jahangir"
+  ],
+  "chars": [
+   "roe"
+  ],
+  "caption": "Sir Thomas Roe, James I's ambassador, who spent 1615-19 at Jahangir's court seeking trade rights for the East India Company."
+ },
+ {
+  "file": "nur-jahan.jpg",
+  "title": "Nur Jahan holding a portrait of Emperor Jahangir",
+  "date": "c. 1627 (borders added 1800s)",
+  "source": "Cleveland Museum of Art",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Nur_Jahan_holding_a_portrait_of_Emperor_Jahangir,_about_1627.jpg",
+  "w": 676,
+  "h": 900,
+  "scenes": [
+   "jahangir"
+  ],
+  "chars": [
+   "nurjahan"
+  ],
+  "caption": "Identified as Nur Jahan, the empress who issued coins in her own name, holding a portrait of her husband."
+ },
+ {
+  "file": "nur-jahan-feast.jpg",
+  "title": "Jahangir and Prince Khurram entertained by Nur Jahan",
+  "date": "c. 1624",
+  "source": "Freer Gallery of Art",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Jahangir_and_Prince_Khurram_feasted_by_Nur_Jahan_-_Google_Art_Project.jpg",
+  "w": 611,
+  "h": 900,
+  "scenes": [
+   "jahangir"
+  ],
+  "chars": [
+   "jahangir",
+   "nurjahan",
+   "shahjahan"
+  ],
+  "caption": "Nur Jahan hosts her husband Jahangir and his son Khurram, a rare Mughal picture of a powerful empress at court."
+ },
+ {
+  "file": "shah-jahan-peacock-throne.jpg",
+  "title": "Shah Jahan on the Peacock Throne",
+  "artist": "Govardhan (attrib.)",
+  "date": "c. 1635",
+  "source": "Wikimedia Commons",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Shah_Jahan_on_The_Peacock_Throne.jpg",
+  "w": 608,
+  "h": 900,
+  "scenes": [
+   "shahjahan"
+  ],
+  "chars": [
+   "shahjahan"
+  ],
+  "caption": "Shah Jahan on his jewelled Peacock Throne, which took seven years to make."
+ },
+ {
+  "file": "shah-jahan-dara.jpg",
+  "title": "Shah Jahan and his eldest son Dara Shikoh",
+  "artist": "Govardhan",
+  "date": "c. 1638",
+  "source": "Victoria and Albert Museum",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Govardhan._Shah_Jahan_and_Dara_Shikoh_ca._1638._Victoria_and_Albert_Museum.jpg",
+  "w": 556,
+  "h": 900,
+  "scenes": [
+   "shahjahan",
+   "succession"
+  ],
+  "chars": [
+   "shahjahan",
+   "dara"
+  ],
+  "caption": "Shah Jahan with Dara Shikoh, the favourite son he hoped would succeed him."
+ },
+ {
+  "file": "mumtaz-mahal.jpg",
+  "title": "Miniature on ivory traditionally identified as Mumtaz Mahal",
+  "source": "Lahore Museum",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Mumtaz_Mahal_on_Ivory_(cropped).jpg",
+  "w": 653,
+  "h": 900,
+  "scenes": [
+   "shahjahan"
+  ],
+  "chars": [
+   "mumtaz"
+  ],
+  "caption": "No verified portrait of Mumtaz Mahal survives; this ivory miniature is a later, imagined likeness."
+ },
+ {
+  "file": "taj-mahal.jpg",
+  "title": "The Taj Mahal, Agra",
+  "artist": "Yann; edited by Jim Carter (photo)",
+  "date": "photo 2010",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+  "w": 900,
+  "h": 592,
+  "scenes": [
+   "shahjahan",
+   "summary"
+  ],
+  "chars": [],
+  "caption": "The Taj Mahal, Shah Jahan's tomb for Mumtaz Mahal, built by some 20,000 workers between 1632 and about 1653."
+ },
+ {
+  "file": "red-fort.jpg",
+  "title": "The Red Fort, Delhi",
+  "artist": "PerSona77 (photo)",
+  "date": "photo 2010",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Delhi_fort.jpg",
+  "w": 900,
+  "h": 413,
+  "scenes": [
+   "shahjahan"
+  ],
+  "chars": [],
+  "caption": "The Red Fort of Shahjahanabad, Shah Jahan's new Delhi, finished in 1648."
+ },
+ {
+  "file": "dara-shikoh.jpg",
+  "title": "Dara Shikoh with the Sufis Mian Mir and Mulla Shah",
+  "date": "c. 1635",
+  "source": "Freer Gallery of Art",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Dara_Shikoh_With_Mian_Mir_And_Mulla_Shah_(cropped).jpg",
+  "w": 561,
+  "h": 900,
+  "scenes": [
+   "succession"
+  ],
+  "chars": [
+   "dara"
+  ],
+  "caption": "Dara Shikoh, scholar-prince and Sufi disciple, who translated the Upanishads into Persian."
+ },
+ {
+  "file": "samugarh.jpg",
+  "title": "The Battle of Samugarh, 1658",
+  "artist": "Payag (attrib.)",
+  "date": "c. 1658",
+  "source": "Harvard Art Museums 1999.298",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Battle_of_Samugarh.jpg",
+  "w": 900,
+  "h": 660,
+  "scenes": [
+   "succession"
+  ],
+  "chars": [
+   "dara",
+   "aurangzeb"
+  ],
+  "caption": "At Samugarh in 1658 Dara climbed down from his elephant, his troops thought him dead, and the throne passed to Aurangzeb."
+ },
+ {
+  "file": "aurangzeb-elephant.jpg",
+  "title": "Prince Aurangzeb faces the maddened elephant Sudhakar, 1633",
+  "artist": "Govardhan (attrib.)",
+  "date": "c. 1635",
+  "source": "Padshahnama, Royal Collection, Windsor",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Prince_Awrangzeb_facing_a_maddened_elephant_named_Sudhakar_(7_June_1633).jpg",
+  "w": 900,
+  "h": 574,
+  "scenes": [
+   "shahjahan",
+   "succession"
+  ],
+  "chars": [
+   "aurangzeb"
+  ],
+  "caption": "Fourteen-year-old Aurangzeb stood his ground against a charging war elephant, winning his father's praise."
+ },
+ {
+  "file": "aurangzeb-portrait.jpg",
+  "title": "Emperor Aurangzeb in a shaft of light",
+  "artist": "Hunhar (attrib.)",
+  "date": "c. 1660",
+  "source": "St. Petersburg Album, Freer Gallery of Art",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Hunhar._Emperor_Aurangzeb_in_a_Shaft_of_Light._The_St._Petersburg_Album_ca._1660_Freer_Gallery_of_Art,_Washington.jpg",
+  "w": 585,
+  "h": 900,
+  "scenes": [
+   "rebels",
+   "succession"
+  ],
+  "chars": [
+   "aurangzeb"
+  ],
+  "caption": "Aurangzeb, who seized the throne in 1658 and ruled for 49 years, the empire's largest extent and its overstretch."
+ },
+ {
+  "file": "shivaji.jpg",
+  "title": "Portrait of Shivaji",
+  "date": "1680-87",
+  "source": "British Museum",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Shivaji_British_Museum.jpg",
+  "w": 639,
+  "h": 900,
+  "scenes": [
+   "rebels",
+   "deccan"
+  ],
+  "chars": [
+   "shivaji"
+  ],
+  "caption": "Shivaji, the Maratha king who escaped Aurangzeb's custody at Agra and was crowned Chhatrapati in 1674."
+ },
+ {
+  "file": "gobind-singh.jpg",
+  "title": "Guru Gobind Singh (detail)",
+  "date": "c. 1690s-1700s",
+  "source": "Anandpuri Hazuri Bir codex of the Dasam Granth",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Painting_of_Guru_Gobind_Singh,_found_within_the_Anandpuri_Hazuri_Bir_codex_of_the_Dasam_Granth,_ca.1690%27s%E2%80%931700%27s_(detail).jpg",
+  "w": 900,
+  "h": 900,
+  "scenes": [
+   "rebels"
+  ],
+  "chars": [
+   "gobind"
+  ],
+  "caption": "Guru Gobind Singh, tenth Sikh Guru, who founded the Khalsa in 1699 and defied Aurangzeb."
+ },
+ {
+  "file": "sambhaji.jpg",
+  "title": "Maharaja Sambhaji",
+  "date": "late 17th century",
+  "source": "British Library",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Sambhaji_painting_late_17th_century.png",
+  "w": 585,
+  "h": 900,
+  "scenes": [
+   "deccan"
+  ],
+  "chars": [],
+  "caption": "Sambhaji, Shivaji's son, kept up the fight against Aurangzeb until his capture and execution in 1689."
+ },
+ {
+  "file": "golconda-siege.jpg",
+  "title": "Emperor Aurangzeb at the siege of Golconda, 1687",
+  "date": "c. 1750",
+  "source": "Anne S.K. Brown Military Collection, Brown University",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Emperor_Aurangzeb_at_the_Siege_of_Golconda,_1687.png",
+  "w": 668,
+  "h": 900,
+  "scenes": [
+   "deccan"
+  ],
+  "chars": [
+   "aurangzeb"
+  ],
+  "caption": "The aged Aurangzeb, carried in a litter, directs the eight-month siege of Golconda in 1687."
+ },
+ {
+  "file": "nadir-shah.jpg",
+  "title": "Nadir Shah of Persia",
+  "date": "c. 1740",
+  "source": "British Library",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Contemporary_portrait_of_Nader_Shah._Artist_unknown,_created_in_ca._1740_in_Iran_(cropped).jpg",
+  "w": 634,
+  "h": 800,
+  "scenes": [
+   "decline"
+  ],
+  "chars": [
+   "nadir"
+  ],
+  "caption": "Nadir Shah, who sacked Delhi in 1739 and carried off the Peacock Throne and the Koh-i-Noor."
+ },
+ {
+  "file": "karnal-1739.jpg",
+  "title": "Mural of the Battle of Karnal (1739), Chehel Sotoun palace, Isfahan",
+  "artist": "Amir Pashaei (photo)",
+  "date": "photo 2019",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_painting_in_Chehel_Sotoun2.jpg",
+  "w": 900,
+  "h": 789,
+  "scenes": [
+   "decline"
+  ],
+  "chars": [
+   "nadir"
+  ],
+  "caption": "A Persian palace mural celebrates Karnal, where Nadir Shah crushed the Mughal army in three hours."
+ },
+ {
+  "file": "panipat-1761.jpg",
+  "title": "The Third Battle of Panipat, 13 January 1761",
+  "date": "c. 1770",
+  "source": "British Library",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Third_battle_of_Panipat_13_January_1761.jpg",
+  "w": 900,
+  "h": 703,
+  "scenes": [
+   "decline"
+  ],
+  "chars": [],
+  "caption": "At the third battle of Panipat in 1761 Ahmad Shah Durrani's Afghans destroyed the Maratha army."
+ },
+ {
+  "file": "india-1700-map.jpg",
+  "title": "Map of India in 1700, showing the Mughal Empire and European trading posts",
+  "artist": "Charles Joppen",
+  "date": "1907",
+  "source": "Joppen, A Historical Atlas of India (1907)",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Joppen1907India1700a.jpg",
+  "w": 630,
+  "h": 900,
+  "scenes": [
+   "summary",
+   "deccan"
+  ],
+  "chars": [],
+  "caption": "By 1700 the empire stretched almost to the southern tip of India, its greatest extent, just before it began to fall apart."
+ },
+ {
+  "file": "vijayanagara-hampi.jpg",
+  "title": "Virupaksha temple complex, Hampi (Vijayanagara)",
+  "artist": "Dineshkannambadi (photo)",
+  "date": "photo 2012",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:View_of_the_Virupaksha_temple_complex_from_Hemakuta_hill.JPG",
+  "w": 900,
+  "h": 600,
+  "scenes": [
+   "india1483"
+  ],
+  "chars": [],
+  "caption": "Hampi, capital of Vijayanagara, the great Hindu empire of the south in 1483."
+ },
+ {
+  "file": "lodi-gardens.jpg",
+  "title": "Lodi-era tombs in Lodi Gardens, Delhi",
+  "artist": "Amaninder (photo)",
+  "date": "photo 2013",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lodhi_Gardens_on_a_sunny_day.jpg",
+  "w": 900,
+  "h": 594,
+  "scenes": [
+   "india1483"
+  ],
+  "chars": [],
+  "caption": "Delhi's Lodi Gardens hold tombs of the Afghan sultans who ruled north India when Babur was born."
+ }
+]

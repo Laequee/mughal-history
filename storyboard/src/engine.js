@@ -8,7 +8,8 @@ const IMG={};(typeof IMGS!=='undefined'?IMGS:[]).forEach(m=>IMG[m.file]=m);
 const imgFor=(f)=>IMG[f]?`img/${f}`:'';
 const castOf=id=>[...(CAST[id]||[]),...((typeof CAST_ADD!=='undefined'&&CAST_ADD[id])||[])];
 /* portraits of characters, from the image manifest */
-const PORTRAIT={};(typeof IMGS!=='undefined'?IMGS:[]).forEach(m=>(m.chars||[]).forEach(c=>{if(!PORTRAIT[c]||m.portrait)PORTRAIT[c]=m.file}));
+const PORTRAIT=typeof PORTRAITS!=='undefined'?PORTRAITS:{};
+const credit=m=>/^CC/.test(m.license||'')?`<span class="cr">Photo: ${esc(m.artist||'Wikimedia Commons')}, ${esc(m.license)}</span>`:'';
 function shamsa(cx,cy,r,n){n=n||16;const Q=(a,R)=>(cx+R*Math.cos(a)).toFixed(1)+' '+(cy+R*Math.sin(a)).toFixed(1);let star='',rays='',pet='';
  for(let i=0;i<2*n;i++)star+=(i?'L':'M')+Q(Math.PI*i/n,i%2?r*.7:r);
  for(let i=0;i<4*n;i++)rays+='M'+Q(Math.PI*i/(2*n),r*1.02)+'L'+Q(Math.PI*i/(2*n),r*(i%2?1.18:1.32));
@@ -73,25 +74,26 @@ function driverLayer(sc){
   const t=target(sc,steps[done]),[x,y]=P(...t.at),r=(t.kind==='char'?u*46:u*22);
   let body='';if(!onMap.has(tkey(t)))body=t.kind==='char'?token(t.id,t.at[0],t.at[1],u,0):mark(t.p,u,v,0,sc);
   return {html:`<g class="drvin"><circle class="glowb" cx="${x}" cy="${y}" r="${r*1.5}" fill="url(#glow)"/><g class="halo" style="opacity:.9">${t.kind==='char'?shamsa(x,y,r*1.08,12):rays(x,y,r*1.3,u)}</g><circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffe9a3" stroke-width="${u*4}"/></g><g class="drvbody">${body}</g><circle class="drvhit" data-drv="1" cx="${x}" cy="${y}" r="${Math.max(r*1.15,u*30)}" fill="transparent" role="button" tabindex="0" aria-label="Unfold the story: ${esc(t.name)}"/>`,x,y,r,t}}
- /* chapter complete: a gold seal to turn the page */
- const last=target(sc,steps[steps.length-1]);const vv=v;let [x,y]=P(...last.at);x=Math.min(Math.max(x+u*90,vv[0]+u*70),vv[0]+vv[2]-u*70);y=Math.min(Math.max(y-u*60,vv[1]+u*80),vv[1]+vv[3]-u*90);const r=u*34;
- const nx=ALL[cur+1];
- return {html:`<g class="drvin"><circle class="glowb" cx="${x}" cy="${y}" r="${r*2}" fill="url(#glow)"/><g class="halo">${shamsa(x,y,r,16)}</g><text x="${x}" y="${y+u*6}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${u*15}" fill="#F3D98B">${nx?ROMAN(cur+1):'FIN'}</text>${label(x,y+r*1.55+u*14,nx?'Turn the page':'The end',u*18,'middle','font-weight="700" font-family="Cinzel,serif"').replace('fill="var(--ink)"','fill="#7b1e2b"')}</g><circle class="drvhit" data-drv="1" cx="${x}" cy="${y}" r="${r*1.5}" fill="transparent" role="button" tabindex="0" aria-label="${nx?'Next chapter':'The end'}"/>`,x,y,r:r*1.6,t:null}}
-
+ return {html:'',t:null}}
 function setSpot(x,y,r){const sp=$('spot'),R=cam[2]*2.2;sp.setAttribute('cx',x);sp.setAttribute('cy',y);sp.setAttribute('r',R);
  const a=Math.min(.5,(r*1.25)/R),b=Math.min(.8,(r*3.2)/R);$('sp1').setAttribute('offset',a.toFixed(3));$('sp2').setAttribute('offset',b.toFixed(3));sp.style.opacity=1}
 const hideSpot=()=>{$('spot').style.opacity=0};
 
 function paintDriver(){
  const sc=ALL[cur];const D=driverLayer(sc);$('drv').innerHTML=D.html;
- if(cur>0)setTimeout(()=>{if(ALL[cur]===sc)setSpot(D.x,D.y,D.r)},RM?0:700);
+ if(cur>0&&D.t){
+  /* keep the glowing target in sight: pan to it if it sits outside the visible map */
+  const r=svg.getBoundingClientRect(),s=scaleNow(),vw=r.width*s,vh=r.height*s,cx=cam[0]+cam[2]/2,cy=cam[1]+cam[3]/2,m=D.r*1.4;
+  const out=D.x<cx-vw/2+m||D.x>cx+vw/2-m||D.y<cy-vh/2+m||D.y>cy+vh/2-m*1.6;
+  const spot=()=>setTimeout(()=>{if(ALL[cur]===sc)setSpot(D.x,D.y,D.r)},RM?0:500);
+  if(out){const nx=cam[0]+(D.x-cx),ny=cam[1]+(D.y-cy);fly([nx,ny,cam[2],cam[3]],900,null,spot)}else spot()}
  hint(D.t);idle();
  if(narrate){clearTimeout(narrT);narrT=setTimeout(advance,done<steps.length?7000:9000);startProg(done<steps.length?7000:9000)}
  }
 function hint(t){
- const h=$('hint'),sc=ALL[cur];h.hidden=false;h.classList.toggle('seal',!t&&cur>0);
+ const h=$('hint'),sc=ALL[cur];h.hidden=false;h.classList.toggle('fin',!t&&cur>0);
  if(cur===0){h.innerHTML=`<span class="ic"><svg viewBox="-2 -6 104 110"><use href="#c-babybabur"/></svg></span><span><span class="go">Begin</span>Tap <b>baby Babur</b> to open the chronicle</span>`;return}
- if(!t){const nx=ALL[cur+1];h.innerHTML=`<span class="ic pl">✦</span><span><span class="go">Chapter complete</span>${nx?`Turn the page: <b>${esc(nx.title)}</b>`:'<b>The end</b> · return to the beginning'}</span>`;return}
+ if(!t){const nx=ALL[cur+1];h.innerHTML=`<span class="shamsa" style="width:46px;height:46px"></span><span><span class="go">Chapter complete</span>${nx?`Turn the page: <b>${esc(nx.title)}</b>`:'<b>The end</b> · return to the beginning'}</span>`;return}
  h.innerHTML=`${t.kind==='char'?`<span class="ic"><svg viewBox="-2 -6 104 110"><use href="#c-${t.id}"/></svg></span>`:`<span class="ic pl">${t.p.k==='b'?'⚔':t.p.k==='k'?'♛':t.p.k==='t'?'⌂':'◉'}</span>`}<span><span class="go">${done?'Next':'Begin the chapter'}</span>Tap <b>${esc(t.name)}</b> on the map</span>`}
 function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{const h=$('hint');if(!h.hidden){h.animate&&h.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:700,iterations:2})}},9000)}
 
@@ -99,7 +101,7 @@ function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{const h=$('hint');if(!
 function folio(sc,k,isNew){const st=steps[k];const im=st.img&&IMG[st.img];
  return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
 const SIDEX=id=>typeof SIDE!=='undefined'?SIDE[id]:null;
-const miniFig=(m,cls)=>`<button class="mini ${cls||''}" data-img="${esc(m.file)}" aria-label="View painting: ${esc(m.title)}"><span class="fr"><img src="img/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></span><span class="cc">${esc(m.caption||m.title)}</span></button>`;
+const miniFig=(m,cls)=>`<button class="mini ${cls||''}" data-img="${esc(m.file)}" aria-label="View painting: ${esc(m.title)}"><span class="fr"><img src="img/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></span><span class="cc">${esc(m.caption||m.title)}${credit(m)}</span></button>`;
 function panel(sc,i){
  const p=$('pin'),cast=castOf(sc.id).map(c=>c[0]);
  const gal=(typeof IMGS!=='undefined'?IMGS:[]).filter(m=>(m.scenes||[]).includes(sc.id));
@@ -117,7 +119,7 @@ function panel(sc,i){
  ${sc.beats.length?`<h3>In short</h3><ol>${sc.beats.map(b=>`<li>${esc(b)}</li>`).join('')}</ol>`:''}
  ${sc.ppl.length?`<h3>Also in the story</h3><p class="dir">${sc.ppl.map(esc).join(' · ')}</p>`:''}
  <p class="dir">Source video: ${esc(sc.ref)}. Green is Mughal land at this moment; the dashed green line is the border one chapter earlier. ✕ marks a battle, a gold crown a capital, a white dome a tomb or shrine. Borders are drawn by hand to show the general shape.</p></details>`:''}
- ${i===NS?`<p class="credit">Paintings are public-domain or openly licensed works, mostly from Wikimedia Commons; tap any painting for its source.</p>`:''}`;
+ ${i===NS?`<details class="more"><summary>Picture credits</summary><p class="dir">Paintings and photographs are public-domain or openly licensed works from Wikimedia Commons. Tap any picture for its full source.</p><ul class="credits">${IMGS.map(m=>`<li><button class="lnk" data-img="${esc(m.file)}">${esc(m.title)}</button>: ${[m.artist,m.date,m.license].filter(Boolean).map(esc).join(', ')}${m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">source</a>`:''}</li>`).join('')}</ul></details>`:''}`;
  if(i===0)$('go').onclick=openScroll;
 }
 function castBtn(id){return `<button data-c="${id}"><svg viewBox="-2 -6 104 110" aria-hidden="true"><use href="#c-${id}"/></svg><div><b>${esc(C[id].n)}</b><span>${esc(C[id].d)} · ${esc(C[id].role)}</span></div></button>`}

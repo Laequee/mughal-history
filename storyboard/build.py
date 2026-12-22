@@ -11,7 +11,7 @@ here = Path(__file__).resolve().parent
 src = here / "src"
 read = lambda name: (src / name).read_text(encoding="utf-8")
 opt = lambda p, default: p.read_text(encoding="utf-8") if p.exists() else default
-steps = opt(src / "steps.js", "const STEPS={},SIDE={};")
+steps = opt(src / "steps.js", "const STEPS={},SIDE={};") + "\n" + opt(src / "stepimgs.js", "")
 imgs = opt(here / "img" / "manifest.json", "[]")
 script = (read("map.js").replace("__GEO__", read("geo.json")).replace("__DATA__", read("scenes.js"))
           .replace("__PRELUDE__", read("prelude.js")).replace("__CHARS__", read("characters.js"))
