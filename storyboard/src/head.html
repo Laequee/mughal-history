@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Great Mughals storyboard</title>
+<meta name="claude:search" content="An illuminated, click-driven story journey through the Mughal Empire from Babur's birth in 1483 to 1761, on a parchment map with original Mughal paintings">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&family=Montserrat:wght@800;900&family=Noto+Nastaliq+Urdu:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="shamsa sm" aria-hidden="true"></span><div><h1>The Great Mughals</h1><div class="sub">An illuminated journey · 1483–1761</div></div></div>
+<div class="ctl">
+<button id="prev" aria-label="Back one step">‹ Back</button>
+<button id="play" aria-label="Narrate automatically" aria-pressed="false"><span id="pl">▶ Narrate</span><i id="prog"></i></button>
+<button id="next" aria-label="Next step">Next ›</button>
+</div>
+</header>
+<main>
+<div class="stage" id="stage">
+<svg id="map" role="img" aria-label="Parchment map of the Mughal world. The story moves on when you tap the glowing person or place." preserveAspectRatio="xMidYMid meet">
+<defs><clipPath id="landclip"><path id="landd"/></clipPath>
+<marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--route)"/></marker>
+<g id="mtn"><path d="M-8,3 L-2.5,-7 L0.5,-2 L4,-6.5 L9,3Z" fill="#efe2c4" stroke="#8a6a48" stroke-width="1.1" stroke-linejoin="round"/><path d="M-2.5,-7 L-1.2,1.5 M-4.5,-3 L-3.6,1.8 M4,-6.5 L4.6,1.5" stroke="#8a6a48" stroke-width=".7"/></g>
+<g id="tree"><path d="M0,-1 V3.5" stroke="#8a6a48" stroke-width="1"/><circle cy="-4" r="3.4" fill="#e9dbb8" stroke="#8a6a48" stroke-width="1"/></g>
+<radialGradient id="spotg"><stop id="sp0" offset="0" stop-color="#1b0f05" stop-opacity="0"/><stop id="sp1" offset=".05" stop-color="#1b0f05" stop-opacity="0"/><stop id="sp2" offset=".14" stop-color="#1b0f05" stop-opacity=".34"/><stop offset="1" stop-color="#1b0f05" stop-opacity=".42"/></radialGradient>
+<radialGradient id="glow"><stop offset=".45" stop-color="#ffe9a3" stop-opacity=".95"/><stop offset=".7" stop-color="#f2c14e" stop-opacity=".45"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+<linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D98B"/><stop offset=".45" stop-color="#C9A227"/><stop offset=".55" stop-color="#8A6418"/><stop offset="1" stop-color="#E6C35C"/></linearGradient>
+<g id="chars"></g>
+</defs>
+<g id="base"></g>
+<g clip-path="url(#landclip)"><g id="pol"></g><g id="ov"></g><path id="rival" class="hit" stroke-linejoin="round" style="transition:opacity .8s"/><path id="ghost" fill="none" stroke="var(--green2)" style="transition:opacity .8s;pointer-events:none"/><path id="emp" class="hit" fill="var(--green)" fill-opacity=".86" stroke="var(--green2)" stroke-linejoin="round"/></g>
+<g id="plab" style="pointer-events:none"></g><g id="elab" style="pointer-events:none"></g>
+<g id="lay"></g><g id="stp"></g>
+<circle id="spot" r="0" fill="url(#spotg)" style="pointer-events:none"/>
+<g id="drv"></g>
+</svg>
+<div class="clouds" id="clouds" hidden></div>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Back to the chapter view" style="font-size:17px">⟲</button></div>
+<div class="year" id="year">1483</div>
+<div class="chapcard" id="chapcard" aria-hidden="true"></div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<button class="hint" id="hint" hidden></button>
+<div class="pop" id="pop" hidden role="dialog" aria-live="polite"><button class="x" id="popx" aria-label="Close">×</button><div id="popc"></div></div>
+</div>
+<section class="panel" id="panel" aria-live="polite"><div class="pin" id="pin"></div></section>
+</main>
+<footer>
+<div class="track" id="track"></div>
+<div class="tip">Tap the glowing person or place to unfold the story · drag or pinch the map · tap a dot to jump to a chapter</div>
+</footer>
+<div class="scrollwrap" id="scrollw" hidden role="dialog" aria-modal="true" aria-labelledby="sct"><div class="scroll2"><div class="rod"></div><div class="sheet"><div class="in" id="scrollin">
+<div class="nast" lang="fa" dir="rtl">ظهیرالدین محمد بابر</div>
+<h2 id="sct">The Chronicle of Babur</h2>
+<p class="drop">Here begins the tale of Zahir-ud-din Muhammad, called Babur, the Tiger.</p>
+<p>He was born in the town of Andijan, in the valley of Fergana, on the sixth day of Muharram in the year 888 of the Hijra: the fourteenth of February, 1483.</p>
+<p>Through his father he was the fifth in descent from Timur. Through his mother he came of the line of Genghis Khan. He was heir to a small kingdom in a world of quarrelling cousins, at the edge of great empires.</p>
+<p>From this valley he would lose a kingdom, win another beyond the Hindu Kush, and at last found a dynasty in Hindustan that would endure for three hundred years.</p>
+<div class="seal" aria-hidden="true">ب</div>
+<button class="begin" id="begin">Start the Mughal story ›</button>
+<button class="skip" id="scrollclose">Close the scroll</button>
+</div></div><div class="rod"></div></div></div>
+<div class="scrollwrap side" id="sidew" hidden role="dialog" aria-modal="true" aria-labelledby="sideh"><div class="scroll2"><div class="rod"></div><div class="sheet"><div class="in" id="sidein"></div></div><div class="rod"></div></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Painting"><button class="x" id="lbx" aria-label="Close">×</button><figure class="frame"><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+<script>
