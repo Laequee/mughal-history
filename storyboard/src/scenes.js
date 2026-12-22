@@ -142,7 +142,7 @@ rivals:[{n:'Marathas',at:[72.0,14.4]},{n:'Mysore',at:[76.1,12.4]},{n:'Ahoms',at:
 pl:[{n:'Bijapur, 1686',x:75.71,y:16.83,k:'b',a:'l'},{n:'Golconda, 1687',x:78.4,y:17.38,k:'b'},{n:'Tulapur, 1689',x:74.0,y:18.67,k:'b',a:'l',dy:0.4},{n:'Jinji falls, 1698',x:79.4,y:12.25,k:'b',dy:-0.8},{n:'Anandpur: Khalsa, 1699',x:76.5,y:31.24,k:'c',dy:-0.5},{n:'Sirhind, 1704',x:76.38,y:30.64,k:'b'},{n:'Ahmadnagar: dies 1707',x:74.74,y:19.09,k:'k'},{n:'Khuldabad: his grave',x:75.19,y:20.0,k:'t',dy:-0.7}],
 routes:[[[77.0,28.4],[76.3,24.0],[75.3,20.3]]],
 shot:'The emperor\'s tent city crawls south and never comes back. Fort after fort falls, and the Marathas simply move on to the next one. End on an old man\'s plain, open-air grave at Khuldabad.',
-vo:'He took Bijapur, Golconda and Jinji, and the map reached its greatest size. But he spent his last twenty-six years on campaign, and when he died the treasury was empty.',
+vo:'He took Bijapur, Golconda and Jinji, and the map reached its greatest size. But he spent his last twenty-six years on campaign, and he left an empire stretched to breaking.',
 ost:'1707: the empire at its greatest extent',
 beats:['Aurangzeb moves to the Deccan (1681) and never returns north','Bijapur (1686) and Golconda (1687) annexed','Sambhaji captured and executed at Tulapur (1689); Rajaram escapes to Jinji','Jinji falls (1698); Tarabai leads the Marathas','Guru Gobind Singh founds the Khalsa (1699) and writes the Zafarnama','Dies at Ahmadnagar, 3 March 1707'],
 ppl:['Aurangzeb','Sambhaji','Rajaram','Tarabai','Guru Gobind Singh','Abul Hasan Qutb Shah'],ref:'[01:33]'},

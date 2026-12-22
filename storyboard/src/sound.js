@@ -19,8 +19,8 @@ const snd={
  /* the narrator */
  say(id,then){this.hush();this.onend=then||null;const f=VFILES[id];if(!PREF.voice||!f){return false}
   const a=new Audio('audio/voice/'+(f.file||f));a.preload='auto';this.audio=a;this.id=id;
-  a.onended=()=>{if(this.audio===a){this.audio=null;this.id=null;if(hasMusic)this.safe(()=>Music.duck(false));const t=this.onend;this.onend=null;t&&t()}};
-  a.onerror=()=>{if(this.audio===a){this.audio=null;if(hasMusic)this.safe(()=>Music.duck(false));const t=this.onend;this.onend=null;t&&t()}};
+  a.onended=()=>{if(this.audio===a){this.audio=null;this.id=null;voiceUI();if(hasMusic)this.safe(()=>Music.duck(false));const t=this.onend;this.onend=null;t&&t()}};
+  a.onerror=()=>{if(this.audio===a){this.audio=null;this.id=null;voiceUI();if(hasMusic)this.safe(()=>Music.duck(false));const t=this.onend;this.onend=null;t&&t()}};
   if(hasMusic&&this.started)this.safe(()=>Music.duck(true));
   const p=a.play();if(p&&p.catch)p.catch(()=>{if(this.audio===a){this.audio=null;if(hasMusic)this.safe(()=>Music.duck(false))}});
   voiceUI();return true},

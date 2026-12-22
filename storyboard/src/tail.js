@@ -11,7 +11,26 @@ $('track').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b){s
 /* ---------- camera, pan and zoom ---------- */
 const svg=$('map');
 let cam=vb(world.view),busy=false;
-const setVB=v=>svg.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));
+let zsNow=1;
+/* labels and faces keep roughly the same size on screen when a step zooms in */
+const setVB=v=>{svg.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));
+ try{const sc=ALL[Math.max(cur,0)];if(!sc)return;const z=Math.max(.5,Math.min(1,v[2]/vb(sc.view)[2]));
+ if(Math.abs(z-zsNow)>.03||(z===1&&zsNow!==1)){zsNow=z;svg.style.setProperty('--zs',z.toFixed(3));svg.classList.toggle('zoomed',z<.78)}}catch(e){}};
+/* Speed: the illustrated base map (coasts, hundreds of mountains) is costly to redraw every frame.
+   Once, after load, it is painted into one picture; while the camera moves the picture stands in for it. */
+function bakeBase(){try{
+ const [x0,y0]=P(15.6,47.9),[x1,y1]=P(104.5,2.6),pad=16,bx=x0-pad,by=y0-pad,bw=x1-x0+pad*2,bh=y1-y0+pad*2;
+ const W=Math.min(4800,Math.round(bw*3)),H=Math.round(W*bh/bw);
+ const cs=getComputedStyle(document.documentElement);
+ const fix=s=>s.replace(/var\((--[\w-]+)\)/g,(m,k)=>cs.getPropertyValue(k).trim()||m);
+ const defs=svg.querySelector('defs').outerHTML,base=$('base').outerHTML;
+ const src=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="${bx} ${by} ${bw} ${bh}">${fix(defs)}${fix(base).replace(/ id="base"/,'')}</svg>`;
+ const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);
+  const url=c.toDataURL('image/jpeg',.86);const e=document.createElementNS('http://www.w3.org/2000/svg','image');
+  e.id='baseimg';e.setAttribute('href',url);e.setAttribute('x',bx);e.setAttribute('y',by);e.setAttribute('width',bw);e.setAttribute('height',bh);e.setAttribute('preserveAspectRatio','none');
+  $('base').after(e);svg.classList.add('baked')}catch(err){}};
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)}catch(err){}}
+setTimeout(()=>(window.requestIdleCallback||setTimeout)(bakeBase),1200);
 function scaleNow(){const r=svg.getBoundingClientRect();return Math.max(cam[2]/r.width,cam[3]/r.height)}
 function zoomAt(f,px,py){const r=svg.getBoundingClientRect(),s=scaleNow();
  const nw=Math.min(1400,Math.max(60,cam[2]*f)),k=nw/cam[2];
@@ -29,9 +48,9 @@ stage.addEventListener('wheel',e=>{if(busy)return;e.preventDefault();const r=svg
 $('zin').onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(1/1.35,r.width/2,r.height/2)};
 $('zout').onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(1.35,r.width/2,r.height/2)};
 $('zre').onclick=()=>{hidePop();let v=null;for(let k=0;k<done;k++)if(steps[k].view)v=steps[k].view;fly(vb(v||ALL[cur].view),700)};
-function fly(to,ms,each,done){const from=cam.slice(),dist=Math.hypot(from[0]-to[0],from[1]-to[1])+Math.abs(from[2]-to[2]);busy=true;
+function fly(to,ms,each,done){const from=cam.slice(),dist=Math.hypot(from[0]-to[0],from[1]-to[1])+Math.abs(from[2]-to[2]);busy=true;if(ms>0)svg.classList.add('flying');
  tween(ms,t=>{cam=from.map((a,k)=>a+(to[k]-a)*t);const z=1+0.16*Math.sin(Math.PI*t)*(dist>200?1:0.3),cw=cam[2]*z,ch=cam[3]*z;
-  setVB([cam[0]+(cam[2]-cw)/2,cam[1]+(cam[3]-ch)/2,cw,ch]);each&&each(t)},()=>{busy=false;setVB(cam);done&&done()})}
+  setVB([cam[0]+(cam[2]-cw)/2,cam[1]+(cam[3]-ch)/2,cw,ch]);each&&each(t)},()=>{busy=false;svg.classList.remove('flying');setVB(cam);done&&done()})}
 
 /* taps on the map */
 svg.addEventListener('click',e=>{if(moved>6)return;const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -96,6 +115,7 @@ function go(i,instant,atEnd,atStep){
   while(done<n)fastForward();
   paintPanelSteps(null);yearTo(sc);
   if(n){let v=null;for(let k=0;k<done;k++)if(steps[k].view)v=steps[k].view;if(v)fly(vb(v),800)}
+  {const c=$('chapcard');if(c.classList.contains('on')){clearTimeout(cardT);cardT=setTimeout(()=>c.classList.remove('on'),RM?900:1300)}}
   setTimeout(()=>{if(ALL[cur]===sc)paintDriver()},instant||n?100:500);
  });
  markSeen(sc.id);
@@ -104,7 +124,7 @@ function go(i,instant,atEnd,atStep){
 function snap(){try{window.claude?.hot?.snapshot?.(()=>({i:cur,k:done}))}catch(e){}}
 function startProg(ms){const p=$('prog');p.style.transition='none';p.style.width='0';void p.offsetWidth;p.style.transition=`width ${ms}ms linear`;p.style.width='100%'}
 function setNarrate(on){narrate=on;$('pl').innerHTML=on?'❚❚<span class="lbl"> Pause</span>':'▶<span class="lbl"> Narrate</span>';$('play').setAttribute('aria-pressed',on);clearTimeout(narrT);const p=$('prog');p.style.transition='none';p.style.width='0';
- if(on){if(cur===0){openScroll();return}narrT=setTimeout(advance,1500);startProg(1500)}}
+ if(on){if(cur===0){openScroll();return}narrWait(1500)}}
 $('play').onclick=()=>setNarrate(!narrate);
 $('prev').onclick=()=>{setNarrate(false);retreat()};
 $('next').onclick=()=>{setNarrate(false);advance()};
