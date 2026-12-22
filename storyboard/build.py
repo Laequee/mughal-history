@@ -17,7 +17,7 @@ script = (read("map.js").replace("__GEO__", read("geo.json")).replace("__DATA__"
           .replace("__PRELUDE__", read("prelude.js")).replace("__CHARS__", read("characters.js"))
           .replace("__STEPS__", steps).replace("__IMGS__", imgs))
 voice = opt(here / "audio" / "voice" / "manifest.json", "{}")
-extras = "".join(opt(src / f, "") + "\n" for f in ("music.js", "taj.js", "art.js"))
+extras = "".join(opt(src / f, "") + "\n" for f in ("music.js", "taj.js", "battle.js", "art.js"))
 page = (read("head.html").replace("__CSS__", read("style.css")) + script + "const VOICE=" + voice + ";\n" + extras
         + read("engine.js") + read("sound.js") + read("tail.js"))
 (here / "index.html").write_text(page, encoding="utf-8")

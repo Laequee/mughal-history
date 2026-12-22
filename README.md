@@ -16,12 +16,16 @@ A study of the Mughal Empire (Babur to Aurangzeb, 1483–1707, and the decline t
 
 **Live:** https://laequee.github.io/mughal-history/storyboard/
 
-- Opens on a parchment map of the world in 1483 lying on a desk. Tap baby Babur and a scroll unrolls: "Start the Mughal story".
-- 20 chapters, from Babur's birth in Andijan to the fall after 1707. The story is driven entirely by clicks: one person or place glows on the map, and tapping it unfolds the next line of the story as an illuminated card. Then the next one glows.
-- 134 story steps, 27 side stories (opened from a step), and 64 original paintings and photos (Baburnama, Akbarnama, Padshahnama, portraits, monuments) in the cards, side stories, character cards and a lightbox with credits.
+- An illuminated title page, then a parchment map of the world in 1483. Tap baby Babur and a scroll unrolls: "Start the Mughal story".
+- 21 chapters, from Babur's birth in Andijan to the fall after 1707, including **The builders**, a journey through Mughal architecture from Babur's gardens to the Taj Mahal and Bibi Ka Maqbara.
+- The story is driven by clicks: one person or place glows on the map; tapping it unfolds the next line as an illuminated card. The map changes with the story: borders grow and shrink at the turning-point step, rival powers appear when they enter the story, and the year follows.
+- **The Taj Mahal, up close**: an illustrated Taj at dusk with 12 hotspots (dome, calligraphy, pietra dura, minarets, cenotaphs, garden, river and the Black Taj legend).
+- **Panipat, phase by phase**: an animated battle diorama (carts, guns, the tulughma) opened from the Panipat chapter.
+- **Narrator**: every step, chapter intro and side story is read aloud (Kokoro-82M, Apache-2.0, generated locally). **Music**: raga-based Indo-Persian score synthesised live in the browser (Web Audio, no files), changing mood by chapter, ducking under the narrator. Both can be switched off and are remembered.
+- 143 story steps, 33 side stories, 77 original paintings and photos with credits.
+- Illustrated map art: miniature-style mountains, forts, tombs, mosques, gardens, battle marks, dhows, and armies that march along routes (cavalry, war elephants, foot soldiers).
 - Royal manuscript styling: lapis, crimson and gold, Cinzel and EB Garamond, a Nastaliq title, sunburst rosettes, chapter title cards, a seal stamped at the end of each chapter.
-- The empire border morphs between chapters, the camera follows the story, marches draw along routes. Drag and pinch the map; tap faces, places and lands for details.
-- Back / Next step through the story, Narrate plays it on its own, the timeline jumps between chapters, arrow keys work too.
+- Back / Next, Narrate (paced to the voice), timeline, arrow keys; keyboard and screen-reader friendly; phone layout.
 
 ### Editing
 
@@ -33,6 +37,12 @@ A study of the Mughal Empire (Babur to Aurangzeb, 1483–1707, and the decline t
 | Hand-drawn borders (lon/lat) | `src/scenes.js` and `src/prelude.js` (the `E` object) |
 | Characters: faces, bios, where they stand | `src/characters.js` (`C` and `CAST`) |
 | Page markup / styling | `src/head.html` / `src/style.css` |
+| The architecture chapter | `src/arch.js` |
+| Taj Mahal showpiece / Panipat battle diorama | `src/taj.js` / `src/battle.js` |
+| Map art (icons, terrain, ships, marchers) | `src/art.js` |
+| Music engine / sound controls and narrator | `src/music.js` / `src/sound.js` |
+| Where the map changes inside a chapter | `STAGE` in `src/engine.js` |
+| Narration | `tools/voice.py` regenerates only changed clips into `audio/voice/` (needs Kokoro-82M ONNX + kokoro-onnx + misaki; see the script's header) |
 | Map drawing; story engine; camera, chapters and opening | `src/map.js`; `src/engine.js`; `src/tail.js` |
 | Paintings | `img/` and `img/manifest.json` (title, artist, date, source, licence, caption). `tools/` has the scripts that fetched them from Wikimedia Commons |
 | Coastlines and rivers | `src/geo.json`. Regenerate it with `src/geo.py <natural-earth-geojson-dir> src/geo.json` from Natural Earth 50m land, lakes and rivers |

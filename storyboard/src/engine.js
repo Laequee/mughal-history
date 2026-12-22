@@ -106,7 +106,7 @@ function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{const h=$('hint');if(!
 
 /* the chronicle panel for a chapter */
 function folio(sc,k,isNew){const st=steps[k];const im=st.img&&IMG[st.img];
- return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.taj&&typeof openTaj==='function'?`<button class="tajbtn" data-taj="1"><span class="shamsa" aria-hidden="true"></span><span><b>Enter the Taj Mahal</b><small>Explore the monument, up close</small></span></button>`:''}${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
+ return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.battle&&typeof openBattle==='function'?`<button class="tajbtn btbtn" data-battle="${esc(st.battle)}"><span class="shamsa" aria-hidden="true"></span><span><b>Watch the battle unfold</b><small>Phase by phase, from above</small></span></button>`:''}${st.taj&&typeof openTaj==='function'?`<button class="tajbtn" data-taj="1"><span class="shamsa" aria-hidden="true"></span><span><b>Enter the Taj Mahal</b><small>Explore the monument, up close</small></span></button>`:''}${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
 const SIDEX=id=>typeof SIDE!=='undefined'?SIDE[id]:null;
 const miniFig=(m,cls)=>`<button class="mini ${cls||''}" data-img="${esc(m.file)}" aria-label="View painting: ${esc(m.title)}"><span class="fr"><img src="img/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></span><span class="cc">${esc(m.caption||m.title)}${credit(m)}</span></button>`;
 function panel(sc,i){
@@ -235,6 +235,7 @@ document.addEventListener('click',e=>{
  const im=e.target.closest('[data-img]');if(im){e.preventDefault();openImg(im.dataset.img);return}
  const sd=e.target.closest('[data-side]');if(sd){openSide(sd.dataset.side);return}
  const tj=e.target.closest('[data-taj]');if(tj){openTajOverlay();return}
+ const bt=e.target.closest('[data-battle]');if(bt){openBattleOverlay(bt.dataset.battle);return}
  const ch=e.target.closest('.panel [data-c]');if(ch){const st=$('stage');showPop({t:'char',id:ch.dataset.c},st.clientWidth/2,st.clientHeight*0.25);return}
  const pl=e.target.closest('.panel .chip');if(pl){const st=$('stage');showPop({t:'pol',k:pl.dataset.pol},st.clientWidth/2,st.clientHeight*0.3)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden)return closeImg();if(!$('sidew').hidden)return closeSide();hidePop();if(!$('scrollw').hidden)closeScroll()}});
@@ -245,3 +246,9 @@ function openTajOverlay(){if(typeof openTaj!=='function')return;hidePop();snd.hu
  w.innerHTML='';w.classList.toggle('rm',RM);w.hidden=false;try{openTaj(w)}catch(err){w.hidden=true;return}
  snd.mood('architecture');w.addEventListener('taj:close',closeTajOverlay,{once:true})}
 function closeTajOverlay(){const w=$('tajw');w.hidden=true;w.innerHTML='';snd.mood(ALL[cur].id);const b=document.querySelector('[data-taj]');b&&b.focus({preventScroll:true})}
+
+/* ---------- battle dioramas (battle.js) ---------- */
+function openBattleOverlay(id){if(typeof openBattle!=='function')return;hidePop();snd.hush();setNarrate(false);
+ const w=$('tajw');if(!$('btcss')&&typeof BATTLE_CSS!=='undefined'){const s=document.createElement('style');s.id='btcss';s.textContent=BATTLE_CSS;document.head.appendChild(s)}
+ w.innerHTML='';w.classList.toggle('rm',RM);w.hidden=false;try{openBattle(w,id)}catch(err){w.hidden=true;return}
+ snd.mood('panipat');w.addEventListener('battle:close',()=>{w.hidden=true;w.innerHTML='';snd.mood(ALL[cur].id);const b=document.querySelector('[data-battle]');b&&b.focus({preventScroll:true})},{once:true})}
