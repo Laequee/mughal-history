@@ -338,6 +338,9 @@ svg .selin{pointer-events:none;opacity:0;animation:fade .5s ease forwards}svg .h
 /* phone: the chronicle's Start button stays in reach */
 @media(max-width:900px){#scrollw #begin{position:sticky;bottom:10px;z-index:2;box-shadow:0 0 0 3px var(--gold),0 6px 18px rgba(0,0,0,.45)}}
 
+.folio .today{margin:-2px 0 8px;font:italic 15px/1.35 var(--serif);color:var(--mute)}.folio .today::before{content:'⌖ ';font-style:normal;color:var(--goldd)}
+svg text.today{pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -2539,7 +2542,7 @@ function mark(p,u,v,delay,sc){const [x,y]=P(p.x,p.y),r=u*4.8;let s;
  let l=p.a==='l';const dy=(p.dy||0)*S,w=p.n.length*u*20*0.53;
  if(l&&x-r*3-w<v[0])l=false;else if(!l&&x+r*3+w>v[0]+v[2])l=true;
  const pi=pops.push({t:'place',p,sc})-1;
- return `<g class="mk hit" data-pop="${pi}" style="animation-delay:${delay}s;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r*2.6}" fill="transparent"/>${s}${label(x+(l?-1:1)*r*3,y+u*6+dy,p.n,u*20,l?'end':'start','font-weight="700"')}</g>`}
+ return `<g class="mk hit" data-pop="${pi}" style="animation-delay:${delay}s;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r*2.6}" fill="transparent"/>${s}${label(x+(l?-1:1)*r*3,y+u*6+dy,p.n,u*20,l?'end':'start','font-weight="700"')}${todayLine(x+(l?-1:1)*r*3,y+u*21+dy,todayShort(p.n),u*12.5,l?'end':'start')}</g>`}
 function token(id,lon,lat,u,delay,hint){const [x,y]=P(lon,lat),sz=u*(hint?64:78),pi=pops.push({t:'char',id})-1;
  const tag=C[id].n.length*u*17*0.55+u*16;
  return `<g class="mk tok" data-pop="${pi}" style="animation-delay:${delay}s;transform-origin:${x}px ${y}px">${hint?`<circle class="pulse" cx="${x}" cy="${y}" r="${sz*.5}" fill="none" stroke="#f7d66e" stroke-width="${u*5}"/><circle class="pulse" cx="${x}" cy="${y}" r="${sz*.5}" fill="none" stroke="#fff" stroke-width="${u*2}" style="animation-delay:.9s"/>`:''}<ellipse cx="${x}" cy="${y+sz*.47}" rx="${sz*.36}" ry="${sz*.08}" fill="#3b2a1a" opacity=".25"/><use href="#c-${id}" x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz*1.06}"/>
@@ -4464,6 +4467,66 @@ function artInstall(svg){svg=svg||document.getElementById('map');if(!svg||docume
  const s=document.createElement('style');s.id='art-css';s.textContent=ART_CSS;document.head.appendChild(s)}
 if(typeof document!=='undefined'&&document.getElementById('map'))artInstall();
 
+/* modern.js - what each historical place and power is called today.
+   TODAY: place name (the part of a map label before ':' or ',') -> modern place and country.
+   TODAY_R: regions and powers (big map labels) -> the modern countries or states they cover. */
+const TODAY={
+'Agra':'Agra, Uttar Pradesh, India','Ahmadnagar':'Ahilyanagar (Ahmednagar), Maharashtra, India','Ahmedabad':'Ahmedabad, Gujarat, India',
+'Ajmer':'Ajmer, Rajasthan, India','Akhsi':'ruins of Akhsikent, near Namangan, Uzbekistan','Amber':'Amer, near Jaipur, India',
+'Amritsar':'Amritsar, Punjab, India','Anandpur':'Anandpur Sahib, Punjab, India','Andijan':'Andijan, Uzbekistan',
+'Asirgarh':'Asirgarh, Madhya Pradesh, India','Badshahi Mosque':'Lahore, Pakistan','Bagh-e Babur':'Kabul, Afghanistan',
+'Balkh':'Balkh, Afghanistan','Bengal':'Bangladesh and West Bengal, India','Bhera':'Bhera, Punjab, Pakistan',
+'Bibi Ka Maqbara':'Chhatrapati Sambhajinagar (Aurangabad), India','Bidar':'Bidar, Karnataka, India','Bijapur':'Vijayapura, Karnataka, India',
+'Bukhara':'Bukhara, Uzbekistan','Burhanpur':'Burhanpur, Madhya Pradesh, India','Cairo':'Cairo, Egypt',
+'Champaner':'Champaner, Gujarat, India','Chanderi':'Chanderi, Madhya Pradesh, India','Chausa':'Chausa, Bihar, India',
+'Chittagong':'Chattogram, Bangladesh','Chittor':'Chittorgarh, Rajasthan, India','Constantinople':'Istanbul, Türkiye',
+'Cuttack':'Cuttack, Odisha, India','Daulatabad':'Daulatabad, Maharashtra, India','Delhi':'Delhi, India',
+'Deorai':'near Ajmer, Rajasthan, India','Dhaka':'Dhaka, Bangladesh','Dharmat':'near Ujjain, Madhya Pradesh, India',
+'Dikh-kat':'hills near Istaravshan, Tajikistan','Fatehpur Sikri':'Fatehpur Sikri, Uttar Pradesh, India',
+'Gaur':'ruins near Malda, West Bengal, India','Ghaghra':'Ghaghra river, Bihar, India','Golconda':'Golconda, Hyderabad, India',
+'Gujarat':'Gujarat, India','Haldighati':'Haldighati, Rajasthan, India','Herat':'Herat, Afghanistan','Hisar':'Hisor, near Dushanbe, Tajikistan',
+"Humayun's Tomb":'Delhi, India','Hyderabad':'Hyderabad, Telangana, India','Itmad-ud-Daulah':'Agra, India',
+'Jinji':'Gingee, Tamil Nadu, India','Kabul':'Kabul, Afghanistan','Kalanaur':'Kalanaur, Punjab, India',
+'Kalinjar':'Kalinjar, Uttar Pradesh, India','Kandahar':'Kandahar, Afghanistan','Kangra':'Kangra, Himachal Pradesh, India',
+'Kannauj':'Kannauj, Uttar Pradesh, India','Karnal':'Karnal, Haryana, India','Kashmir':'Kashmir, divided between India, Pakistan and China',
+'Khajwa':'Khajuha, Uttar Pradesh, India','Khanwa':'Khanwa, Rajasthan, India','Khujand':'Khujand, Tajikistan',
+'Khuldabad':'Khuldabad, Maharashtra, India','Lahore':'Lahore, Pakistan','Mandu':'Mandu, Madhya Pradesh, India',
+'Mecca':'Mecca, Saudi Arabia','Orissa':'Odisha, India','Osh':'Osh, Kyrgyzstan','Panipat':'Panipat, Haryana, India',
+'Plassey':'Palashi, West Bengal, India','Pune':'Pune, Maharashtra, India','Purandar':'Purandar fort, near Pune, India',
+'Qazvin':'Qazvin, Iran','Raigad':'Raigad fort, Maharashtra, India','Rajmahal':'Rajmahal, Jharkhand, India',
+'Rajput revolt':'Rajasthan, India','Rangoon':'Yangon, Myanmar','Ranthambore':'Ranthambore, Rajasthan, India',
+'Red Fort':'Delhi, India','Rohtas Fort':'near Jhelum, Punjab, Pakistan','Samarkand':'Samarkand, Uzbekistan',
+'Samugarh':'near Agra, India','Saraighat':'Guwahati, Assam, India','Sasaram':'Sasaram, Bihar, India',
+'Shahjahanabad':'Old Delhi, India','Shalimar Bagh':'Srinagar, Kashmir, India','Sikandra':'Sikandra, Agra, India',
+"Akbar's tomb":'Sikandra, Agra, India','Sindh':'Sindh, Pakistan','Sirhind':'Sirhind, Punjab, India',
+'Srinagar':'Srinagar, Kashmir, India','Surat':'Surat, Gujarat, India','Tabriz':'Tabriz, Iran','Taj Mahal':'Agra, India',
+'Tashkent':'Tashkent, Uzbekistan','Thatta':'Thatta, Sindh, Pakistan','Tulapur':'Tulapur, near Pune, India',
+'Udaipur':'Udaipur, Rajasthan, India','Umerkot':'Umerkot, Sindh, Pakistan','Vijayanagara':'Hampi, Karnataka, India'
+};
+const TODAY_R={
+w_ottoman:'Türkiye and the Balkans',w_mamluk:'Egypt, Syria and the Levant',w_aqq:'Iran, Iraq and eastern Türkiye',
+w_timurid:'Uzbekistan, Tajikistan, Afghanistan, Turkmenistan',w_moghul:'Kyrgyzstan, SE Kazakhstan, Xinjiang (China)',w_uzbek:'Kazakhstan',
+w_delhi:'northern India',w_sindh:'Sindh, Pakistan',w_multan:'Punjab, Pakistan',w_gujarat:'Gujarat, India',w_malwa:'Madhya Pradesh, India',
+w_mewar:'Rajasthan, India',w_bengal:'Bangladesh and West Bengal',w_gajapati:'Odisha, India',w_bahmani:'Maharashtra, Telangana, Karnataka',
+w_vijay:'Karnataka, Andhra Pradesh, Tamil Nadu',
+'Ahom kingdom':'Assam, India','Ahoms':'Assam, India','Awadh':'Uttar Pradesh, India','Bengal under the EIC':'Bangladesh, West Bengal, Bihar',
+'Bijapur':'Karnataka and Maharashtra, India','Deccan sultanates':'the Deccan, India','Durrani Empire':'Afghanistan and Pakistan',
+'Golconda':'Telangana and Andhra Pradesh, India','Gujarat Sultanate':'Gujarat, India','Hyderabad (Nizam)':'Telangana and parts of Maharashtra',
+'Lodi Sultanate':'northern India','Maratha Confederacy':'Maharashtra and central India','Marathas':'Maharashtra, India','Mewar':'Rajasthan, India',
+'Mysore':'Karnataka, India','Rajput confederacy':'Rajasthan, India','Safavid Persia':'Iran','Shaybanid Uzbeks':'Uzbekistan','Uzbeks':'Uzbekistan',
+'Sur Empire':'northern India and Pakistan','Timurid Herat':'Afghanistan','Vijayanagara':'Karnataka, Andhra Pradesh, Tamil Nadu',
+FERGANA:'Uzbekistan · Kyrgyzstan · Tajikistan',KABUL:'Afghanistan'
+};
+/* full modern name for cards; short form for the map (drops the name when it has not changed) */
+function todayKey(n){return String(n).split(/[:,(]/)[0].trim().replace(/ (lost|sacked|falls)$/,'')}
+function todayOf(n){return TODAY[todayKey(n)]||''}
+const TODAY_MAP={'Akhsi':'Uzbekistan','Bibi Ka Maqbara':'Aurangabad, India','Ahmadnagar':'Ahilyanagar, India','Kashmir':'India · Pakistan · China',
+ 'Dikh-kat':'Tajikistan','Gaur':'Malda, India','Rohtas Fort':'Jhelum, Pakistan','Daulatabad':'Maharashtra, India','Bengal':'Bangladesh · West Bengal'};
+function todayShort(n){const k=todayKey(n),t=TODAY[k];if(!t)return '';if(TODAY_MAP[k])return TODAY_MAP[k];let s=t.startsWith(k+', ')?t.slice(k.length+2):t;
+ if(s.length>26)s=s.split(', ').slice(-2).join(', ');return s}
+/* a small italic "today" line for the map */
+function todayLine(x,y,t,fs,anchor){if(!t)return '';return `<text class="today" x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs.toFixed(1)}" text-anchor="${anchor}" font-style="italic" fill="#5b4a36" stroke="#f6ecd2" stroke-width="${(fs/4).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${esc(t)}</text>`}
+
 /* ======================================================================
    The click-driven story engine.
    Each chapter is a chain of steps. One person or place glows on the map;
@@ -4519,9 +4582,10 @@ function baseLayer(sc){
   const L=[[80.6,26.6,'1530: Babur','middle'],[80.6,21.8,'1605: Akbar','middle'],[78.2,13.6,'1707: Aurangzeb','middle'],[75.6,31.9,'1760: Delhi only','end']];
   s+=L.map(([a,b,tx,an],i)=>{const [x,y]=P(a,b);return `<g class="mk" style="animation-delay:${0.5+i*0.5}s">${label(x,y,tx,u*22,an,'font-weight="700"')}</g>`}).join('');
  }
- const sv=safeView(sc);s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,sv[0]+hw),sv[0]+sv[2]-hw);y=Math.min(Math.max(y,sv[1]+20*u),sv[1]+sv[3]);
+ const sv=safeView(sc),box=[];s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,sv[0]+hw),sv[0]+sv[2]-hw);y=Math.min(Math.max(y,sv[1]+20*u),sv[1]+sv[3]);
+  for(let g=0;g<6&&box.some(b=>Math.abs(b[0]-x)<b[2]+hw&&Math.abs(b[1]-y)<u*34);g++)y+=u*34;box.push([x,y,hw]);
   const g=stageOf(sc),rk=g&&g.rk&&g.rk[r.n]!=null?g.rk[r.n]:null;
-  return `<g class="rv${rk!=null?' rk':''}"${rk!=null?` data-rk="${rk}"`:''} style="pointer-events:none">${label(x,y,r.n.toUpperCase(),u*19,'middle','font-family="Montserrat,sans-serif" font-weight="800" fill-opacity=".85"').replace('fill="var(--ink)"','fill="#5e3a22"')}</g>`}).join('');
+  return `<g class="rv${rk!=null?' rk':''}"${rk!=null?` data-rk="${rk}"`:''} style="pointer-events:none">${label(x,y,r.n.toUpperCase(),u*19,'middle','font-family="Montserrat,sans-serif" font-weight="800" fill-opacity=".85"').replace('fill="var(--ink)"','fill="#5e3a22"')}${todayLine(x,y+u*15,TODAY_R[r.n]||'',u*12,'middle')}</g>`}).join('');
  let t=0.2;
  if(!steps.some(st=>st.route))sc.routes.forEach(r=>{s+=route(r,u,t,false);t+=1.3});
  s+=sc.pl.filter(p=>!tg.has('place:'+p.n)&&!shown.has(p.n)).map((p,i)=>mark(p,u,v,0.4+i*0.25,sc)).join('');
@@ -4584,7 +4648,7 @@ function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{const h=$('hint');if(!
 
 /* the chronicle panel for a chapter */
 function folio(sc,k,isNew){const st=steps[k];const im=st.img&&IMG[st.img];
- return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.battle&&typeof openBattle==='function'?`<button class="tajbtn btbtn" data-battle="${esc(st.battle)}"><span class="shamsa" aria-hidden="true"></span><span><b>Watch the battle unfold</b><small>Phase by phase, from above</small></span></button>`:''}${st.taj&&typeof openTaj==='function'?`<button class="tajbtn" data-taj="1"><span class="shamsa" aria-hidden="true"></span><span><b>Enter the Taj Mahal</b><small>Explore the monument, up close</small></span></button>`:''}${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
+ return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${(()=>{const t=target(sc,st);const m=t.kind==='place'&&todayOf(t.key);return m?`<p class="today">Today: ${esc(m)}</p>`:''})()}${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.battle&&typeof openBattle==='function'?`<button class="tajbtn btbtn" data-battle="${esc(st.battle)}"><span class="shamsa" aria-hidden="true"></span><span><b>Watch the battle unfold</b><small>Phase by phase, from above</small></span></button>`:''}${st.taj&&typeof openTaj==='function'?`<button class="tajbtn" data-taj="1"><span class="shamsa" aria-hidden="true"></span><span><b>Enter the Taj Mahal</b><small>Explore the monument, up close</small></span></button>`:''}${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
 const SIDEX=id=>typeof SIDE!=='undefined'?SIDE[id]:null;
 const miniFig=(m,cls)=>`<button class="mini ${cls||''}" data-img="${esc(m.file)}" aria-label="View painting: ${esc(m.title)}"><span class="fr"><img src="img/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></span><span class="cc">${esc(m.caption||m.title)}${credit(m)}</span></button>`;
 function panel(sc,i){
@@ -4687,9 +4751,9 @@ function chapterCard(sc,i){const c=$('chapcard');clearTimeout(cardT);
 function showPop(o,x,y){
  let h='';
  if(o.t==='char'){const c=C[o.id],pf=PORTRAIT[o.id]&&IMG[PORTRAIT[o.id]];h=`<div class="pf"><svg viewBox="-2 -6 104 110" aria-hidden="true"><use href="#c-${o.id}"/></svg><div><h4>${esc(c.n)}</h4><div class="k">${esc(c.d)} · ${esc(c.role)}</div></div></div><p style="margin:8px 0 0">${esc(c.bio)}</p>${pf?`<button class="pimg" data-img="${esc(pf.file)}" aria-label="View portrait"><img src="img/${esc(pf.file)}" alt="${esc(pf.title)}"></button>`:''}`}
- else if(o.t==='place'){const st=steps.find(s=>s.on==='place:'+o.p.n);h=`<h4>${esc(o.p.n)}</h4><div class="k">${KIND[o.p.k]||'Place'} · ${esc(o.sc.title)}</div><p style="margin:4px 0 0">${esc(st?st.t:(o.sc.beats.find(b=>o.p.n.split(/[,:(]/)[0].trim().split(' ').some(w=>w.length>3&&b.includes(w)))||o.sc.ost))}</p>`}
+ else if(o.t==='place'){const st=steps.find(s=>s.on==='place:'+o.p.n);h=`<h4>${esc(o.p.n)}</h4><div class="k">${KIND[o.p.k]||'Place'} · ${esc(o.sc.title)}</div>${todayOf(o.p.n)?`<div class="k">Today: ${esc(todayOf(o.p.n))}</div>`:''}<p style="margin:4px 0 0">${esc(st?st.t:(o.sc.beats.find(b=>o.p.n.split(/[,:(]/)[0].trim().split(' ').some(w=>w.length>3&&b.includes(w)))||o.sc.ost))}</p>`}
  else if(o.t==='emp'){h=`<h4>The Mughal Empire</h4><div class="k">${esc(o.sc.yr)} · ruled by ${esc(o.sc.ruler)}</div><p style="margin:4px 0 0">${esc(o.sc.ost)}</p>`}
- else if(o.t==='pol'){const q=POL1483[o.k];h=`<h4>${esc(polName(o.k))}</h4><div class="k">In 1483</div><p style="margin:4px 0 0">${esc(q.d)}</p>`}
+ else if(o.t==='pol'){const q=POL1483[o.k];h=`<h4>${esc(polName(o.k))}</h4><div class="k">In 1483${TODAY_R[o.k]?` · today ${esc(TODAY_R[o.k])}`:''}</div><p style="margin:4px 0 0">${esc(q.d)}</p>`}
  else if(o.t==='rival'){h=`<h4>${esc(RIVN[o.k])}</h4><div class="k">Rival power · ${esc(o.sc.yr)}</div>`}
  $('popc').innerHTML=h;const pp=$('pop'),st=$('stage');pp.hidden=false;
  const W=pp.offsetWidth,H=pp.offsetHeight;pp.style.left=Math.max(12,Math.min(st.clientWidth-W-12,x-W/2))+'px';pp.style.top=Math.max(12,Math.min(st.clientHeight-H-12,y+16))+'px';
@@ -4902,7 +4966,7 @@ function go(i,instant,atEnd,atStep){
   $('ghost').style.opacity=gk&&i?.9:0;
   $('elab').innerHTML=empLabel(sc,u);
   const wv=sc.id==='world',vv=safeView(sc);
-  $('plab').innerHTML=(sc.polities||[]).filter(k=>!(wv&&POL1483[k].s<.7)).map(k=>{const q=POL1483[k];let [x,y]=P(...q.at);const fs=u*(wv?19:30)*q.s,hw=q.n.length*fs*.36;x=Math.min(Math.max(x,vv[0]+hw),vv[0]+vv[2]-hw);y=Math.min(Math.max(y,vv[1]+fs),vv[1]+vv[3]-fs*.8);return `<g class="rv">`+[[q.n,0,fs],[q.t,fs*.78,fs*.6]].filter(a=>a[0]).map(([w,dy,f])=>`<text x="${x.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="${f.toFixed(1)}" fill="#5a2e16" stroke="#fffaf0" stroke-width="${(f/6).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${esc(w)}</text>`).join('')+`</g>`}).join('');
+  $('plab').innerHTML=(sc.polities||[]).filter(k=>!(wv&&POL1483[k].s<.7)).map(k=>{const q=POL1483[k];let [x,y]=P(...q.at);const fs=u*(wv?19:30)*q.s,hw=q.n.length*fs*.36;x=Math.min(Math.max(x,vv[0]+hw),vv[0]+vv[2]-hw);y=Math.min(Math.max(y,vv[1]+fs),vv[1]+vv[3]-fs*.8);return `<g class="rv">`+[[q.n,0,fs],[q.t,fs*.78,fs*.6]].filter(a=>a[0]).map(([w,dy,f])=>`<text x="${x.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="${f.toFixed(1)}" fill="#5a2e16" stroke="#fffaf0" stroke-width="${(f/6).toFixed(1)}" paint-order="stroke" stroke-linejoin="round">${esc(w)}</text>`).join('')+todayLine(x,y+(q.t?fs*1.32:fs*.72),TODAY_R[k]||'',Math.max(fs*(q.t?.34:.5),u*(wv?7:11)),'middle')+`</g>`}).join('');
   if(i===0){pops=[];$('lay').innerHTML=castOf('world').map(([id,a,b])=>token(id,a,b,u,0.3,true)).join('');onMap.add('char:babybabur');hint(null);turning=false;return}
   const n=atEnd?steps.length:(atStep||0);
   $('lay').innerHTML=n?`<g class="still">${baseLayer(sc)}</g>`:baseLayer(sc);

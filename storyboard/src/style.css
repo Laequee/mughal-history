@@ -327,3 +327,6 @@ svg .selin{pointer-events:none;opacity:0;animation:fade .5s ease forwards}svg .h
 #map [data-drv]:focus-visible .drvhit{stroke:#ffd45a;stroke-width:4;stroke-dasharray:6 4}
 /* phone: the chronicle's Start button stays in reach */
 @media(max-width:900px){#scrollw #begin{position:sticky;bottom:10px;z-index:2;box-shadow:0 0 0 3px var(--gold),0 6px 18px rgba(0,0,0,.45)}}
+
+.folio .today{margin:-2px 0 8px;font:italic 15px/1.35 var(--serif);color:var(--mute)}.folio .today::before{content:'⌖ ';font-style:normal;color:var(--goldd)}
+svg text.today{pointer-events:none}

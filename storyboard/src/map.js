@@ -79,7 +79,7 @@ function mark(p,u,v,delay,sc){const [x,y]=P(p.x,p.y),r=u*4.8;let s;
  let l=p.a==='l';const dy=(p.dy||0)*S,w=p.n.length*u*20*0.53;
  if(l&&x-r*3-w<v[0])l=false;else if(!l&&x+r*3+w>v[0]+v[2])l=true;
  const pi=pops.push({t:'place',p,sc})-1;
- return `<g class="mk hit" data-pop="${pi}" style="animation-delay:${delay}s;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r*2.6}" fill="transparent"/>${s}${label(x+(l?-1:1)*r*3,y+u*6+dy,p.n,u*20,l?'end':'start','font-weight="700"')}</g>`}
+ return `<g class="mk hit" data-pop="${pi}" style="animation-delay:${delay}s;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r*2.6}" fill="transparent"/>${s}${label(x+(l?-1:1)*r*3,y+u*6+dy,p.n,u*20,l?'end':'start','font-weight="700"')}${todayLine(x+(l?-1:1)*r*3,y+u*21+dy,todayShort(p.n),u*12.5,l?'end':'start')}</g>`}
 function token(id,lon,lat,u,delay,hint){const [x,y]=P(lon,lat),sz=u*(hint?64:78),pi=pops.push({t:'char',id})-1;
  const tag=C[id].n.length*u*17*0.55+u*16;
  return `<g class="mk tok" data-pop="${pi}" style="animation-delay:${delay}s;transform-origin:${x}px ${y}px">${hint?`<circle class="pulse" cx="${x}" cy="${y}" r="${sz*.5}" fill="none" stroke="#f7d66e" stroke-width="${u*5}"/><circle class="pulse" cx="${x}" cy="${y}" r="${sz*.5}" fill="none" stroke="#fff" stroke-width="${u*2}" style="animation-delay:.9s"/>`:''}<ellipse cx="${x}" cy="${y+sz*.47}" rx="${sz*.36}" ry="${sz*.08}" fill="#3b2a1a" opacity=".25"/><use href="#c-${id}" x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz*1.06}"/>

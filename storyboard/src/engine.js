@@ -53,9 +53,10 @@ function baseLayer(sc){
   const L=[[80.6,26.6,'1530: Babur','middle'],[80.6,21.8,'1605: Akbar','middle'],[78.2,13.6,'1707: Aurangzeb','middle'],[75.6,31.9,'1760: Delhi only','end']];
   s+=L.map(([a,b,tx,an],i)=>{const [x,y]=P(a,b);return `<g class="mk" style="animation-delay:${0.5+i*0.5}s">${label(x,y,tx,u*22,an,'font-weight="700"')}</g>`}).join('');
  }
- const sv=safeView(sc);s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,sv[0]+hw),sv[0]+sv[2]-hw);y=Math.min(Math.max(y,sv[1]+20*u),sv[1]+sv[3]);
+ const sv=safeView(sc),box=[];s+=sc.rivals.map(r=>{let [x,y]=P(...r.at);const hw=r.n.length*u*19*0.38;x=Math.min(Math.max(x,sv[0]+hw),sv[0]+sv[2]-hw);y=Math.min(Math.max(y,sv[1]+20*u),sv[1]+sv[3]);
+  for(let g=0;g<6&&box.some(b=>Math.abs(b[0]-x)<b[2]+hw&&Math.abs(b[1]-y)<u*34);g++)y+=u*34;box.push([x,y,hw]);
   const g=stageOf(sc),rk=g&&g.rk&&g.rk[r.n]!=null?g.rk[r.n]:null;
-  return `<g class="rv${rk!=null?' rk':''}"${rk!=null?` data-rk="${rk}"`:''} style="pointer-events:none">${label(x,y,r.n.toUpperCase(),u*19,'middle','font-family="Montserrat,sans-serif" font-weight="800" fill-opacity=".85"').replace('fill="var(--ink)"','fill="#5e3a22"')}</g>`}).join('');
+  return `<g class="rv${rk!=null?' rk':''}"${rk!=null?` data-rk="${rk}"`:''} style="pointer-events:none">${label(x,y,r.n.toUpperCase(),u*19,'middle','font-family="Montserrat,sans-serif" font-weight="800" fill-opacity=".85"').replace('fill="var(--ink)"','fill="#5e3a22"')}${todayLine(x,y+u*15,TODAY_R[r.n]||'',u*12,'middle')}</g>`}).join('');
  let t=0.2;
  if(!steps.some(st=>st.route))sc.routes.forEach(r=>{s+=route(r,u,t,false);t+=1.3});
  s+=sc.pl.filter(p=>!tg.has('place:'+p.n)&&!shown.has(p.n)).map((p,i)=>mark(p,u,v,0.4+i*0.25,sc)).join('');
@@ -118,7 +119,7 @@ function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{const h=$('hint');if(!
 
 /* the chronicle panel for a chapter */
 function folio(sc,k,isNew){const st=steps[k];const im=st.img&&IMG[st.img];
- return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.battle&&typeof openBattle==='function'?`<button class="tajbtn btbtn" data-battle="${esc(st.battle)}"><span class="shamsa" aria-hidden="true"></span><span><b>Watch the battle unfold</b><small>Phase by phase, from above</small></span></button>`:''}${st.taj&&typeof openTaj==='function'?`<button class="tajbtn" data-taj="1"><span class="shamsa" aria-hidden="true"></span><span><b>Enter the Taj Mahal</b><small>Explore the monument, up close</small></span></button>`:''}${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
+ return `<article class="folio${isNew?' new':''}" data-k="${k}"><div class="fh"><span class="fn">${k+1}</span><h4>${esc(st.h||'')}</h4></div>${(()=>{const t=target(sc,st);const m=t.kind==='place'&&todayOf(t.key);return m?`<p class="today">Today: ${esc(m)}</p>`:''})()}${im?miniFig(im):''}<p>${esc(st.t)}</p>${st.battle&&typeof openBattle==='function'?`<button class="tajbtn btbtn" data-battle="${esc(st.battle)}"><span class="shamsa" aria-hidden="true"></span><span><b>Watch the battle unfold</b><small>Phase by phase, from above</small></span></button>`:''}${st.taj&&typeof openTaj==='function'?`<button class="tajbtn" data-taj="1"><span class="shamsa" aria-hidden="true"></span><span><b>Enter the Taj Mahal</b><small>Explore the monument, up close</small></span></button>`:''}${st.side&&SIDEX(st.side)?`<button class="sidebtn" data-side="${esc(st.side)}">✦ Side story: ${esc(SIDEX(st.side).h)}</button>`:''}</article>`}
 const SIDEX=id=>typeof SIDE!=='undefined'?SIDE[id]:null;
 const miniFig=(m,cls)=>`<button class="mini ${cls||''}" data-img="${esc(m.file)}" aria-label="View painting: ${esc(m.title)}"><span class="fr"><img src="img/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></span><span class="cc">${esc(m.caption||m.title)}${credit(m)}</span></button>`;
 function panel(sc,i){
@@ -221,9 +222,9 @@ function chapterCard(sc,i){const c=$('chapcard');clearTimeout(cardT);
 function showPop(o,x,y){
  let h='';
  if(o.t==='char'){const c=C[o.id],pf=PORTRAIT[o.id]&&IMG[PORTRAIT[o.id]];h=`<div class="pf"><svg viewBox="-2 -6 104 110" aria-hidden="true"><use href="#c-${o.id}"/></svg><div><h4>${esc(c.n)}</h4><div class="k">${esc(c.d)} · ${esc(c.role)}</div></div></div><p style="margin:8px 0 0">${esc(c.bio)}</p>${pf?`<button class="pimg" data-img="${esc(pf.file)}" aria-label="View portrait"><img src="img/${esc(pf.file)}" alt="${esc(pf.title)}"></button>`:''}`}
- else if(o.t==='place'){const st=steps.find(s=>s.on==='place:'+o.p.n);h=`<h4>${esc(o.p.n)}</h4><div class="k">${KIND[o.p.k]||'Place'} · ${esc(o.sc.title)}</div><p style="margin:4px 0 0">${esc(st?st.t:(o.sc.beats.find(b=>o.p.n.split(/[,:(]/)[0].trim().split(' ').some(w=>w.length>3&&b.includes(w)))||o.sc.ost))}</p>`}
+ else if(o.t==='place'){const st=steps.find(s=>s.on==='place:'+o.p.n);h=`<h4>${esc(o.p.n)}</h4><div class="k">${KIND[o.p.k]||'Place'} · ${esc(o.sc.title)}</div>${todayOf(o.p.n)?`<div class="k">Today: ${esc(todayOf(o.p.n))}</div>`:''}<p style="margin:4px 0 0">${esc(st?st.t:(o.sc.beats.find(b=>o.p.n.split(/[,:(]/)[0].trim().split(' ').some(w=>w.length>3&&b.includes(w)))||o.sc.ost))}</p>`}
  else if(o.t==='emp'){h=`<h4>The Mughal Empire</h4><div class="k">${esc(o.sc.yr)} · ruled by ${esc(o.sc.ruler)}</div><p style="margin:4px 0 0">${esc(o.sc.ost)}</p>`}
- else if(o.t==='pol'){const q=POL1483[o.k];h=`<h4>${esc(polName(o.k))}</h4><div class="k">In 1483</div><p style="margin:4px 0 0">${esc(q.d)}</p>`}
+ else if(o.t==='pol'){const q=POL1483[o.k];h=`<h4>${esc(polName(o.k))}</h4><div class="k">In 1483${TODAY_R[o.k]?` · today ${esc(TODAY_R[o.k])}`:''}</div><p style="margin:4px 0 0">${esc(q.d)}</p>`}
  else if(o.t==='rival'){h=`<h4>${esc(RIVN[o.k])}</h4><div class="k">Rival power · ${esc(o.sc.yr)}</div>`}
  $('popc').innerHTML=h;const pp=$('pop'),st=$('stage');pp.hidden=false;
  const W=pp.offsetWidth,H=pp.offsetHeight;pp.style.left=Math.max(12,Math.min(st.clientWidth-W-12,x-W/2))+'px';pp.style.top=Math.max(12,Math.min(st.clientHeight-H-12,y+16))+'px';
