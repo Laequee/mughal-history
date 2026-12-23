@@ -283,6 +283,27 @@ function sched(e,until){
  let g=0;while(e.mn<until&&g++<20){if(e.mn>=e.secEnd)newSection(e,e.mn);e.mn=RUN[e.sec.run](e,e.mn)}
  if(e.cfg.perc){const cyc=e.cfg.beat*e.cfg.cycle;while(e.pn<until&&e.pn<e.mn){const s=secAt(e,e.pn);if(s&&s.perc)percCycle(e,e.pn,s.perc);e.pn+=cyc;e.cyc++}}}
 
+
+/* ---------- recorded score: shuffled clips of a mood, cross-faded (audio/music, see MUSIC_FILES) ---------- */
+const XF=5;
+function Player(G,name,t0,fade){
+ const c=G.ctx,files=MUSIC_FILES[name].slice(),p={G,ctx:c,player:true,dead:false,els:[],last:-1};
+ p.dry=c.createGain();p.wet=c.createGain();p.dry.gain.setValueAtTime(0,t0);p.dry.gain.linearRampToValueAtTime(1,t0+fade);
+ p.dry.connect(G.in);p.wet.connect(G.revIn);
+ function play(){
+  if(p.dead)return;let i;do i=Math.floor(R()*files.length);while(files.length>1&&i===p.last);p.last=i;
+  const a=new Audio('audio/music/'+files[i]);a.preload='auto';
+  const g=c.createGain(),n=c.currentTime;g.gain.setValueAtTime(0,n);
+  let src;try{src=c.createMediaElementSource(a);src.connect(g);g.connect(p.dry)}catch(_){}
+  const el={a,g,chained:false};p.els.push(el);
+  a.addEventListener('playing',()=>{const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(1,t+(p.els.length>1?XF:1.5))},{once:true});
+  a.ontimeupdate=()=>{if(!el.chained&&a.duration&&a.duration-a.currentTime<XF+.5){el.chained=true;play();const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+XF)}};
+  a.onended=()=>drop(el);a.onerror=()=>{drop(el);if(!el.chained){el.chained=true;setTimeout(play,1500)}};
+  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}
+ function drop(el){try{el.a.pause();el.g.disconnect()}catch(_){}p.els=p.els.filter(x=>x!==el)}
+ p.kill=()=>{p.els.slice().forEach(drop)};
+ play();return p}
+const make=(G,n,t0,f)=>typeof MUSIC_FILES!=='undefined'&&MUSIC_FILES[n]&&MUSIC_FILES[n].length?Player(G,n,t0,f):Engine(G,n,t0,f);
 /* ---------- master graph ---------- */
 function Graph(ctx){
  const G={ctx,kit:Kit(ctx),log:null,solo:null},g=v=>{const n=ctx.createGain();n.gain.value=v;return n};
@@ -320,8 +341,8 @@ let G=null,cur=null,mood='opening',started=false,muted=false,ducked=false,timer=
 try{const v=parseFloat(localStorage.getItem(VKEY));if(isFinite(v))vol=Math.min(1,Math.max(0,v))}catch(_){}
 const volGain=v=>2*v*v; // 0.5 -> 0.5 (-6 dB), 1 -> 2 (+6 dB); limiter catches peaks
 function retire(e,f){if(!e)return;e.dead=true;try{const now=e.ctx.currentTime;for(const g of [e.dry,e.wet]){g.gain.cancelScheduledValues(now);g.gain.setValueAtTime(g.gain.value,now);g.gain.linearRampToValueAtTime(0,now+f)}
- setTimeout(()=>{try{e.dry.disconnect();e.wet.disconnect()}catch(_){}},(f+.4)*1000)}catch(_){}}
-function tick(){try{if(G&&cur&&started)sched(cur,G.ctx.currentTime+3)}catch(_){}}
+ setTimeout(()=>{try{e.kill&&e.kill();e.dry.disconnect();e.wet.disconnect()}catch(_){}},(f+.4)*1000)}catch(_){}}
+function tick(){try{if(G&&cur&&started&&!cur.player)sched(cur,G.ctx.currentTime+3)}catch(_){}}
 const ramp=(p,v,tc)=>{try{const n=G.ctx.currentTime;p.cancelScheduledValues(n);p.setValueAtTime(p.value,n);p.setTargetAtTime(v,n,tc)}catch(_){}};
 const safe=f=>function(){try{return f.apply(null,arguments)}catch(_){}};
 return {
@@ -329,12 +350,12 @@ return {
   if(!G){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;G=Graph(new AC({latencyHint:'playback'}));G.vol.gain.value=volGain(vol);G.mute.gain.value=muted?0:1;G.duck.gain.value=ducked?.25:1}
   const p=G.ctx.resume&&G.ctx.resume();if(p&&p.catch)p.catch(()=>{});
   if(started)return;started=true;ramp(G.run.gain,1,.15);
-  if(!cur)cur=Engine(G,mood,G.ctx.currentTime+.1,2.5);
+  if(!cur)cur=make(G,mood,G.ctx.currentTime+.1,2.5);
   tick();clearInterval(timer);timer=setInterval(tick,250)}),
  stop:safe(()=>{if(!started)return;started=false;clearInterval(timer);timer=null;if(!G)return;ramp(G.run.gain,0,.15);
   const e=cur;cur=null;retire(e,.6);setTimeout(()=>{try{if(!started&&G.ctx.state==='running')G.ctx.suspend().catch(()=>{})}catch(_){}},900)}),
  setMood:safe(n=>{n=MOODS[n]?n:'court';if(n===mood&&(cur||!started))return;mood=n;
-  if(started&&G){retire(cur,FADE);cur=Engine(G,mood,G.ctx.currentTime+.05,FADE);tick()}}),
+  if(started&&G){retire(cur,FADE);cur=make(G,mood,G.ctx.currentTime+.05,FADE);tick()}}),
  setVolume:safe(v=>{v=+v;if(!isFinite(v))return;vol=Math.min(1,Math.max(0,v));try{localStorage.setItem(VKEY,String(vol))}catch(_){}if(G)ramp(G.vol.gain,volGain(vol),.08)}),
  getVolume:()=>vol,
  mute:safe(b=>{muted=!!b;if(G)ramp(G.mute.gain,muted?0:1,.12)}),

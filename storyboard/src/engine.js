@@ -78,20 +78,32 @@ function driverLayer(sc){
  if(done<steps.length){
   const t=target(sc,steps[done]),[x,y]=P(...t.at),r=(t.kind==='char'?u*46:u*22);
   let body='';if(!onMap.has(tkey(t)))body=t.kind==='char'?token(t.id,t.at[0],t.at[1],u,0):mark(t.p,u,v,0,sc);
-  return {html:`<g class="drvin"><circle class="glowb" cx="${x}" cy="${y}" r="${r*1.5}" fill="url(#glow)"/><g class="halo" style="opacity:.9">${t.kind==='char'?shamsa(x,y,r*1.08,12):rays(x,y,r*1.3,u)}</g><circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffe9a3" stroke-width="${u*4}"/></g><g class="drvbody">${body}</g><circle class="drvhit" data-drv="1" cx="${x}" cy="${y}" r="${Math.max(r*1.15,u*30)}" fill="transparent" role="button" tabindex="0" aria-label="Unfold the story: ${esc(t.name)}"/>`,x,y,r,t}}
+  /* while a card is being read its subject holds the gold halo; the next target only pulses, so the two never get confused */
+  const soft=!!selOf(sc);
+  return {html:`<g class="drvin${soft?' soft':''}"><circle class="glowb" cx="${x}" cy="${y}" r="${r*(soft?1.15:1.5)}" fill="url(#glow)"/>${soft?`<circle class="halo" cx="${x}" cy="${y}" r="${r*1.12}" fill="none" stroke="#fff3c4" stroke-width="${u*2.6}" stroke-dasharray="${u*7} ${u*6}"/>`:`<g class="halo" style="opacity:.9">${t.kind==='char'?shamsa(x,y,r*1.08,12):rays(x,y,r*1.3,u)}</g>`}<circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffe9a3" stroke-width="${u*4}"/></g><g class="drvbody">${body}</g><circle class="drvhit" data-drv="1" cx="${x}" cy="${y}" r="${Math.max(r*1.15,u*30)}" fill="transparent" role="button" tabindex="0" aria-label="Unfold the story: ${esc(t.name)}"/>`,x,y,r,t}}
  return {html:'',t:null}}
+/* the person or place the last opened card is about, if it is not also the next target */
+function selOf(sc){
+ if(!done||cur===0)return null;const t=target(sc,steps[done-1]);
+ if(done<steps.length&&tkey(target(sc,steps[done]))===tkey(t))return null;
+ const u=vb(sc.view)[2]/640,[x,y]=P(...t.at);return {t,x,y,r:t.kind==='char'?u*46:u*22,u}}
+function selLayer(sc){const S=selOf(sc);if(!S)return '';const {t,x,y,r,u}=S;
+ return `<g class="selin"><circle cx="${x}" cy="${y}" r="${r*1.7}" fill="url(#glow)"/><g class="halo slow">${t.kind==='char'?shamsa(x,y,r*1.08,12):rays(x,y,r*1.3,u)}</g><circle cx="${x}" cy="${y}" r="${r*(t.kind==='char'?.9:.75)}" fill="none" stroke="#E6C35C" stroke-width="${u*3.2}"/></g>`}
 function setSpot(x,y,r){const sp=$('spot'),R=cam[2]*2.2;sp.setAttribute('cx',x);sp.setAttribute('cy',y);sp.setAttribute('r',R);
  const a=Math.min(.5,(r*1.25)/R),b=Math.min(.8,(r*3.2)/R);$('sp1').setAttribute('offset',a.toFixed(3));$('sp2').setAttribute('offset',b.toFixed(3));sp.style.opacity=1}
 const hideSpot=()=>{$('spot').style.opacity=0};
 
 function paintDriver(){
- const sc=ALL[cur];const D=driverLayer(sc);$('drv').innerHTML=D.html;
+ const sc=ALL[cur];const D=driverLayer(sc);$('drv').innerHTML=D.html;$('sel').innerHTML=selLayer(sc);
  if(cur>0&&D.t){
   /* keep the glowing target in sight: pan to it if it sits outside the visible map */
   const r=svg.getBoundingClientRect(),s=scaleNow(),vw=r.width*s,vh=r.height*s,cx=cam[0]+cam[2]/2,cy=cam[1]+cam[3]/2,m=D.r*1.4;
-  const out=D.x<cx-vw/2+m||D.x>cx+vw/2-m||D.y<cy-vh/2+m||D.y>cy+vh/2-m*1.6;
-  const spot=()=>setTimeout(()=>{if(ALL[cur]===sc)setSpot(D.x,D.y,D.r)},RM?0:500);
-  if(out){const nx=cam[0]+(D.x-cx),ny=cam[1]+(D.y-cy);fly([nx,ny,cam[2],cam[3]],900,null,spot)}else spot()}
+  const S=selOf(sc),inV=(x,y,c)=>x>=c[0]-vw/2+m&&x<=c[0]+vw/2-m&&y>=c[1]-vh/2+m&&y<=c[1]+vh/2-m*1.6;
+  const L=S||D,spot=()=>setTimeout(()=>{if(ALL[cur]===sc)setSpot(L.x,L.y,L.r)},RM?0:500);
+  if(!inV(D.x,D.y,[cx,cy])){
+   /* bring the next target into view, keeping the subject just read on screen when both fit */
+   let c=[D.x,D.y];if(S){const mid=[(S.x+D.x)/2,(S.y+D.y)/2];if(inV(S.x,S.y,mid)&&inV(D.x,D.y,mid))c=mid}
+   fly([cam[0]+(c[0]-cx),cam[1]+(c[1]-cy),cam[2],cam[3]],900,null,spot)}else spot()}
  hint(D.t);idle();
  turning=false;
  if(kbd){const d=document.querySelector('#drv [data-drv]');(d||$('hint')).focus({preventScroll:true})}
@@ -152,7 +164,7 @@ function advance(){
  if(done>=steps.length){if(cur<ALL.length-1)go(cur+1);else{setNarrate(false);go(1)}return}
  const sc=ALL[cur],k=done,st=steps[k];done++;
  hideSpot();
- $('drv').innerHTML='';
+ $('drv').innerHTML='';$('sel').innerHTML='';
  $('stp').insertAdjacentHTML('beforeend',stepLayer(sc,k,true));
  $('stp').querySelectorAll(`[data-k="${k}"] [data-b]`).forEach(a=>{const b=+a.dataset.b;setTimeout(()=>{try{a.beginElement()}catch(e){}},b*1000)});
  paintPanelSteps(k);

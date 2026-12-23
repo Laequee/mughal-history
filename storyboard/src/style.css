@@ -176,6 +176,7 @@ svg .halo{transform-box:fill-box;transform-origin:center;animation:spin 14s line
 svg .glowb{animation:glowb 2.2s ease-in-out infinite}
 @keyframes glowb{50%{opacity:.55}}
 svg .drvin{opacity:0;animation:fade .6s ease .2s forwards}
+svg .selin{pointer-events:none;opacity:0;animation:fade .5s ease forwards}svg .halo.slow{animation-duration:40s}svg .drvin.soft .glowb{opacity:.7}
 
 /* ----- clouds over the desk at the opening ----- */
 .clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
@@ -254,7 +255,7 @@ svg .drvin{opacity:0;animation:fade .6s ease .2s forwards}
  footer{position:sticky;bottom:0}
  .tip{display:none}
 }
-@media(prefers-reduced-motion:reduce){.cloud,svg .pulse,svg .halo,svg .glowb,.hint,.shamsa.sm,.next .gl{animation:none}.sheet,.sheet .in,.chapcard{transition:none}.folio.new,.cap.new{animation:none}svg .mk,svg .rt,svg .rv,svg .drvin{animation:none;opacity:1;stroke-dashoffset:0}svg .ring{display:none}}
+@media(prefers-reduced-motion:reduce){.cloud,svg .pulse,svg .halo,svg .glowb,.hint,.shamsa.sm,.next .gl{animation:none}.sheet,.sheet .in,.chapcard{transition:none}.folio.new,.cap.new{animation:none}svg .mk,svg .rt,svg .rv,svg .drvin,svg .selin{animation:none;opacity:1;stroke-dashoffset:0}svg .ring{display:none}}
 /* the newest line is "inked" left to right after the card unfolds */
 .folio.new p,.cap.new{-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 58%);mask-image:linear-gradient(90deg,#000 42%,transparent 58%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:ink 1.5s .45s ease-out forwards}
 @keyframes ink{to{-webkit-mask-position:0 0;mask-position:0 0}}

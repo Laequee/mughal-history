@@ -84,7 +84,7 @@ function go(i,instant,atEnd,atStep){
  {const d=document.querySelector('.dot.on'),tr=d&&d.closest('footer');if(d&&tr&&tr.scrollWidth>tr.clientWidth+4)tr.scrollTo({left:d.offsetLeft-tr.clientWidth/2,behavior:RM?'auto':'smooth'})}
  $('head').style.left=pc(yearOf(sc))+'%';
  $('clouds').hidden=!(i===0&&!began);if(i!==0)$('clouds').classList.remove('part');
- $('plab').innerHTML='';$('drv').innerHTML='';$('stp').innerHTML='';$('cap').innerHTML='';$('hint').hidden=true;
+ $('plab').innerHTML='';$('drv').innerHTML='';$('sel').innerHTML='';$('stp').innerHTML='';$('cap').innerHTML='';$('hint').hidden=true;
  $('pol').innerHTML=(sc.polities||[]).map(k=>{const q=POL1483[k];return `<path d="${dOf(R[k])}" data-pol="${k}" class="hit rv" fill="${q.c}" fill-opacity=".82" stroke="#fffaf0" stroke-width="${(u*2.2).toFixed(2)}" stroke-dasharray="${(u*2).toFixed(2)} ${(u*4).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('');
  $('pin').classList.add('out');
  setTimeout(()=>{panel(sc,i);paintPanelSteps(null);$('panel').scrollTop=0;$('pin').classList.remove('out')},instant?0:300);
